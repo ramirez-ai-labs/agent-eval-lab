@@ -20,7 +20,7 @@ agent:
   workers_ai_model: "@cf/openai/gpt-oss-120b"
   workers_ai_api: chat_completions
   workers_ai_fallback: "@cf/openai/gpt-oss-20b"   # about half the cost per case
-  openai_model: TODO            # a small, pinned snapshot; pick at the M2 reference run
+  openai_model: gpt-6-luna      # current cost-efficient model; override after verifying project access
   openai_api: responses
   temperature: 0
   # gpt-oss is a reasoning model: hidden reasoning counts toward this limit.

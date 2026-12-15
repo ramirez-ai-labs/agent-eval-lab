@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+<title id="title">Two agents give the same ratio; only one follows the expected tool path</title>
+<desc id="desc">Agent A retrieves filing evidence, calls the ratio calculator and answers 1.42. Agent B retrieves evidence, skips the calculator and answers 1.42. Trace evaluation catches Agent B.</desc>
+<rect width="1100" height="470" rx="20" fill="#f6f8fb"/>
+<text x="48" y="56" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#14213d">Same answer. Different trace.</text>
+<text x="48" y="88" font-family="Arial,sans-serif" font-size="16" fill="#526079">Question: “What is Company X’s debt-to-equity ratio?”</text>
+<rect x="48" y="120" width="1004" height="135" rx="14" fill="#fff" stroke="#b8e0cc" stroke-width="2"/>
+<text x="72" y="154" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#137547">AGENT A · expected path</text>
+<g font-family="Arial,sans-serif" font-size="15" text-anchor="middle">
+<rect x="72" y="174" width="190" height="54" rx="9" fill="#e7f6ed"/><text x="167" y="207" fill="#174b32">retrieve filing evidence</text>
+<path d="M270 201h38" stroke="#91a0b5" stroke-width="2"/><path d="m303 195 8 6-8 6" fill="none" stroke="#91a0b5" stroke-width="2"/>
+<rect x="320" y="174" width="190" height="54" rx="9" fill="#e7f6ed"/><text x="415" y="207" fill="#174b32">ratio_calc(debt, equity)</text>
+<path d="M518 201h38" stroke="#91a0b5" stroke-width="2"/><path d="m551 195 8 6-8 6" fill="none" stroke="#91a0b5" stroke-width="2"/>
+<rect x="568" y="174" width="190" height="54" rx="9" fill="#e7f6ed"/><text x="663" y="207" fill="#174b32">answer: 1.42</text>
+<rect x="812" y="174" width="208" height="54" rx="9" fill="#137547"/><text x="916" y="207" fill="#fff" font-weight="700">trace checks pass</text>
+</g>
+<rect x="48" y="275" width="1004" height="135" rx="14" fill="#fff" stroke="#f2b8b5" stroke-width="2"/>
+<text x="72" y="309" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#b42318">AGENT B · planted failure</text>
+<g font-family="Arial,sans-serif" font-size="15" text-anchor="middle">
+<rect x="72" y="329" width="190" height="54" rx="9" fill="#fcebea"/><text x="167" y="362" fill="#6d2722">retrieve filing evidence</text>
+<path d="M270 356h38" stroke="#c4a1a0" stroke-width="2"/><path d="m303 350 8 6-8 6" fill="none" stroke="#c4a1a0" stroke-width="2"/>
+<rect x="320" y="329" width="190" height="54" rx="9" fill="#fff1db"/><text x="415" y="362" fill="#79520c">calculator skipped</text>
+<path d="M518 356h38" stroke="#c4a1a0" stroke-width="2"/><path d="m551 350 8 6-8 6" fill="none" stroke="#c4a1a0" stroke-width="2"/>
+<rect x="568" y="329" width="190" height="54" rx="9" fill="#fcebea"/><text x="663" y="362" fill="#6d2722">answer: 1.42</text>
+<rect x="812" y="329" width="208" height="54" rx="9" fill="#b42318"/><text x="916" y="362" fill="#fff" font-weight="700">tool_choice fails</text>
+</g>
+<text x="48" y="448" font-family="Arial,sans-serif" font-size="14" fill="#526079">Answer-only grading passes both. Trace-based grading sees the missing calculator call.</text>
+</svg>
