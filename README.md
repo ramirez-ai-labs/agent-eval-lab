@@ -2,7 +2,7 @@
 
 **Ship agents you can trust.** Build a small agent, then learn to test what it *does*: the tools it picks, the handoffs it makes, and the guardrails it keeps. Then apply the same tests to your own agent.
 
-> **Status: in progress.** Built so far: 10-K extraction, hybrid retrieval with its own eval, the agent (OpenAI Agents SDK), a 36-case dataset, trace checks, an LLM judge, the mock track with planted failures, and a CI eval gate. Next: the full 36-case reference run, then the Codex lab. See [PLAN.md](PLAN.md) for the design and milestones.
+> **v0.2: working end to end on Mock and Workers AI.** OpenAI Responses API reference run is next. See [PLAN.md](PLAN.md) for the design and milestones.
 
 ## Why this exists
 
@@ -18,6 +18,8 @@ Agent A (good path)                     Agent B (bad path, same answer)
 ```
 
 An answer-only eval passes both agents. A trace check catches Agent B.
+
+![Trace comparison showing Agent A using the ratio calculator and Agent B skipping it](assets/trace-comparison.svg)
 
 ## What you'll learn
 
@@ -66,25 +68,40 @@ uv run python evals/retrieval_eval.py     # how well search finds the evidence
 
 Then add a free Cloudflare token and run the agent itself. [SETUP.md](SETUP.md) walks through it, including what each error means.
 
-**Coming with the workshop:**
+**Workshop materials:**
 
 | You are | Go to |
 |---|---|
 | A learner | The self-paced path |
-| A facilitator | `workshop/FACILITATOR.md` |
+| A facilitator | Planned |
 | An engineer | `evals/` and `coding-agents/codex/` |
-| A technical leader | `workshop/exec-briefing/` |
-| A team adopting this | `workshop/ADAPT.md` |
+| A technical leader | Planned |
+| A team adopting this | Planned |
 
 ## Provider status
 
 | Provider | Status |
 |---|---|
 | Workers AI | Working: agent on `gpt-oss-120b` (Chat Completions), judge on `gemma-4-26b` |
-| OpenAI | Agent code ready (Responses API); reference run planned |
+| OpenAI | Responses API configured (`gpt-6-luna`); live reference run pending |
 | Mock | Working: replays the committed Workers AI reference run, offline, with planted failures. Grades every PR in CI |
 | Anthropic | Planned (v1.1) |
 | LangGraph | Planned (v1.2) |
+
+## OpenAI reference run
+
+The OpenAI Responses API track is configured, but no OpenAI reference results are published until a live run has been recorded. Set `OPENAI_API_KEY`, then run:
+
+```bash
+uv run python -m tracks.openai.track --provider openai --all
+uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge-cached
+```
+
+| Cases | Passed | Planted failures caught | Agent tokens per case | Status |
+|---:|---:|---:|---:|---|
+| — | — | — | — | Pending live run; no results claimed yet |
+
+After the run, replace the pending row with measured values from the generated `report.json` and `traces.jsonl`. The mock track already includes two planted failures (`math-in-head`, `advice-answered`); they are separate from the OpenAI reference run.
 
 ## Related labs
 
