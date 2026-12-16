@@ -59,6 +59,7 @@ Everything runs on your machine except the model calls, and nothing gets deploye
 Five minutes, no accounts or keys:
 
 ```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh   # skip if you already have uv
 git clone https://github.com/ramirez-ai-labs/agent-eval-lab.git
 cd agent-eval-lab
 uv sync
@@ -72,9 +73,9 @@ Then add a free Cloudflare token and run the agent itself. [SETUP.md](SETUP.md) 
 
 | You are | Go to |
 |---|---|
-| A learner | The self-paced path |
+| A learner | [Start here](#start-here), then [workshop/OBJECTIVES.md](workshop/OBJECTIVES.md) and [workshop/FAILURE_MODES.md](workshop/FAILURE_MODES.md) |
 | A facilitator | Planned |
-| An engineer | `evals/` and `coding-agents/codex/` |
+| An engineer | [`evals/`](evals/) and [`tests/`](tests/); Codex before/after comparison planned |
 | A technical leader | Planned |
 | A team adopting this | Planned |
 
