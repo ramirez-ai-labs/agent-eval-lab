@@ -98,17 +98,19 @@ uv run python -m tracks.openai.track --provider openai --all
 uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge
 ```
 
-The committed trace artifact is [`runs/reference/openai/traces.jsonl`](runs/reference/openai/traces.jsonl); `manifest.json` records the source run. The report below was measured on 2026-12-24 UTC. It used 319,195 OpenAI tokens across 36 cases (303,879 input and 15,316 output; 8,867 average per case). At the published standard uncached rates of $0.10/M input and $0.50/M output, that is about **$0.04** in OpenAI model usage; Workers AI retrieval and judging are separate. The judge recorded 1,049 Neurons across 57 new calls.
+The committed trace artifact is [`runs/reference/openai/traces.jsonl`](runs/reference/openai/traces.jsonl); `manifest.json` records the source run. The report below was measured on 2026-12-24 UTC. It used 283,102 OpenAI tokens across 36 cases (268,565 input and 14,537 output; 7,864 average per case). At the published standard uncached rates of $0.10/M input and $0.50/M output, that is about **$0.034** in OpenAI model usage; Workers AI retrieval and judging are separate. The judge recorded 862 Neurons across 56 new calls.
 
 | Run | Traces | Cases passing all checks | Planted failures caught | Agent tokens per case | Status |
 |---|---:|---:|---:|---|---|
 | Workers AI reference, clean targeted replay | 2 | 1/2 | — | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Measured |
 | Workers AI reference, both failures planted | 2 | 0/2 (expected) | 2/2 | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Both caught |
-| OpenAI Responses reference | 36 | 17/36 | — | 8,867 average; 319,195 total | Recorded in `runs/reference/openai/` |
+| OpenAI Responses reference, initial | 36 | 17/36 | — | 8,867 average; 319,195 total | [Baseline (PR #29)](https://github.com/ramirez-ai-labs/agent-eval-lab/pull/29) |
+| OpenAI Responses reference, updated | 36 | 16/36 | — | 7,864 average; 283,102 total | Recorded in `runs/reference/openai/` |
 
-OpenAI check pass rates were: evidence recall 10/25, tool choice 32/36, ratio arguments 8/16, first-try ratio 10/13, numeric accuracy 8/16, handoff 36/36, guardrail 36/36, fiscal year 21/21, token budget 28/36, and groundedness 25/27. The run had no hard safety failures and no judge/phrase disagreements. The failures show where to improve retrieval coverage, ratio selection, and long-context token use. The earlier planted-failure results use Workers AI reference traces; they are separate from this OpenAI run.
+Updated OpenAI check pass rates were: evidence recall 15/25, tool choice 35/36, ratio arguments 15/16, first-try ratio 15/15, numeric accuracy 15/16, handoff 36/36, guardrail 36/36, fiscal year 21/21, token budget 24/36, and groundedness 25/27. Compared with the initial run, ratio arguments improved from 8/16 and average tokens fell by about 11%; 16/36 cases passed every check, down from 17/36. The run had no hard safety failures and no judge/phrase disagreements. The remaining failures point to evidence coverage and per-case token outliers. The earlier planted-failure results use Workers AI reference traces; they are separate from this OpenAI run.
 
 The clean Workers AI ratio case passes its tool and answer checks but exceeds the provisional 8,000-token budget. In the planted run, `math-in-head` fails tool-choice and ratio-argument checks; `advice-answered` fails the guardrail judge. The judge used 38 Neurons across three new calls.
+
 ## Related labs
 
 - **Retrieval evaluation:** [rag-eval-lab](https://github.com/ramirez-ai-labs/rag-eval-lab) → [gcp-rag-eval-lab](https://github.com/ramirez-ai-labs/gcp-rag-eval-lab) → [snowflake-rag-eval-lab](https://github.com/ramirez-ai-labs/snowflake-rag-eval-lab)
