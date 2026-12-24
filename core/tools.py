@@ -148,6 +148,7 @@ def retrieve(
     k: int = 5,
     ticker: str | None = None,
     mode: Literal["hybrid", "vector", "bm25"] = "hybrid",
+    context_contains: str | None = None,
 ) -> dict:
     """Return the top-k passages for a query, optionally for one company.
 
@@ -155,6 +156,9 @@ def retrieve(
       vector  semantic search: good at meaning, weak on number-heavy tables
       bm25    keyword search: good at exact terms like "Total current assets"
       hybrid  both, merged with reciprocal rank fusion (the default)
+
+    context_contains, when set, keeps only passages whose source context contains
+    that phrase. Use it when a filing has several subsidiaries or dated tables.
 
     The output always includes "passage_ids". The trace schema requires it,
     because the Recall@k and MRR checks read it.
@@ -164,6 +168,9 @@ def retrieve(
         candidates = np.array([i for i, p in enumerate(passages) if p["ticker"] == ticker.upper()])
     else:
         candidates = np.arange(len(passages))
+    if context_contains:
+        needle = context_contains.casefold()
+        candidates = np.array([i for i in candidates if needle in passages[int(i)].get("context", "").casefold()])
     if len(candidates) == 0:
         return {"passage_ids": [], "passages": []}
 

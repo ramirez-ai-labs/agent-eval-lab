@@ -2,8 +2,10 @@
 
 **Ship agents you can trust. One scenario, one eval suite, any agent framework, and a free way to run all of it.**
 
-Status: Planning. v1 target is ~10.5 working days.
-Last updated: Nov 21, 2026
+Status: v0.2 is working end to end on Mock and Workers AI. OpenAI Responses has a
+committed 36-case reference run: guardrails passed 36/36; 16/36 cases passed every
+check. Next priorities are evidence coverage and per-case token outliers.
+Last updated: Dec 24, 2026
 
 ---
 
@@ -145,7 +147,7 @@ The same agent code runs three ways.
 | Provider | How | Cost | Used for |
 |---|---|---|---|
 | **Workers AI** (default) | OpenAI's open-weight `gpt-oss-120b` on Cloudflare's OpenAI-compatible Chat Completions endpoint, through a small compatibility client (`tracks/openai/workers_ai.py`). Agent code is identical to the OpenAI provider; only the model class differs. | Free within 10,000 Neurons per day | Day-to-day runs, weekly live CI, live workshop tier |
-| **OpenAI** | `api.openai.com` with the Responses API | A full run on a small model costs about $1–2 | Reference results; learners with their own key |
+| **OpenAI** | `api.openai.com` with the Responses API (`gpt-6-luna`) | About $0.034 for the measured 36-case run at standard uncached token rates; Workers AI retrieval and judging are separate | Reference results; learners with their own key |
 | **Mock** | Replays committed traces | Free, offline | PR checks in CI, offline workshop tier, Lab 2's planted failures |
 
 Every model is pinned in `config/models.yaml`:
@@ -163,7 +165,7 @@ tested_on: <date>
 
 | Role | Model | Notes |
 |---|---|---|
-| Agent + risk agent | `gpt-oss-120b` on Workers AI (fallback `gpt-oss-20b`), or a small OpenAI model | Function calling supported; 128k context |
+| Agent + risk agent | `gpt-oss-120b` on Workers AI (fallback `gpt-oss-20b`) or `gpt-6-luna` on OpenAI Responses | Function calling supported; 128k context on Workers AI |
 | Judge (groundedness) | `gemma-4-26b-a4b-it` on Workers AI, a different family from the agent | Same judge for every track; results cached; 10 judgments checked by hand |
 | Embeddings | `bge-base-en-v1.5` on Workers AI | Computed once and committed, so offline still works |
 | Coding agent | Codex | Used in Lab 3 to make a change the evals then measure |
@@ -173,7 +175,7 @@ tested_on: <date>
 | Provider | Status |
 |---|---|
 | Workers AI | ✅ Live-tested on `<date>` |
-| OpenAI | ✅ Live-tested on `<date>`, reference traces committed |
+| OpenAI | ✅ `gpt-6-luna` live-tested on Dec 24, 2026; 36 reference traces committed |
 | Mock | ✅ Offline, deterministic |
 | Anthropic (v1.1) | ⚙️ Implemented, contract-tested |
 

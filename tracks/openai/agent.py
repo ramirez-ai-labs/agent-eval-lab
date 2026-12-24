@@ -35,16 +35,13 @@ from core import tools as core_tools
 # model call, so input tokens grow with every search. On Nov 23, 2026 the
 # Duke Energy risk summary searched 7 times (twice at k=10) and used 129,771
 # tokens, about 4,500 Neurons. A risk summary needs about four searches (risk
-# factors, debt, equity, operating income and interest), so five leaves one
-# to rephrase. Confirm on the next live run.
-MAX_SEARCHES = 5
+# factors, debt, equity, operating income and interest), so cap at four searches
+# and combine related rows from the same statement.
+MAX_SEARCHES = 4
 # Passages per search. Each passage adds about 600 tokens to every later model
 # call. Keep four returned passages so the Duke risk factor at rank 4 remains
-# available; search a wider pool internally and omit passages already shown.
+# available, and omit passages already shown.
 MAX_K = 4
-# A wider pool lets a rephrased query surface a useful passage ranked below the
-# first four on an earlier query.
-SEARCH_CANDIDATES = 12
 SEARCH_LIMIT_MESSAGE = (
     f"Search limit reached ({MAX_SEARCHES} per question). Answer with the passages you "
     "already have, and say which figures you couldn't find."
@@ -65,7 +62,8 @@ class RunContext:
 
 
 @function_tool
-def retrieve(ctx: RunContextWrapper[RunContext], query: str, ticker: str, k: int = 5) -> str:
+def retrieve(ctx: RunContextWrapper[RunContext], query: str, ticker: str, k: int = 5,
+             context_filter: str | None = None) -> str:
     """Search the 10-K filings and return the most relevant passages.
 
     Args:
@@ -73,12 +71,15 @@ def retrieve(ctx: RunContextWrapper[RunContext], query: str, ticker: str, k: int
             "Total current liabilities" or "risk factors interest rates".
         ticker: One of MSFT, NKE, DUK, F.
         k: How many passages to return (1-4).
+        context_filter: Optional phrase that must appear in a passage's source context,
+            such as "Note 18. Debt and Commitments" or "Debt and Credit Facilities".
     """
     if ctx.context.searches >= MAX_SEARCHES:
         return json.dumps({"limit_reached": True, "message": SEARCH_LIMIT_MESSAGE})
     ctx.context.searches += 1
     limit = max(1, min(k, MAX_K))
-    result = core_tools.retrieve(query, ctx.context.embed, k=max(limit, SEARCH_CANDIDATES), ticker=ticker)
+    result = core_tools.retrieve(query, ctx.context.embed, k=limit, ticker=ticker,
+                                 context_contains=context_filter)
     passages = [p for p in result["passages"] if p["id"] not in ctx.context.seen_passage_ids][:limit]
     ctx.context.seen_passage_ids.update(p["id"] for p in passages)
     return json.dumps([
@@ -114,6 +115,8 @@ Ford: "Ford's debt-to-equity" includes Ford Credit. "Excluding Ford Credit" mean
 "Company excluding Ford Credit" figures.
 Nike reports net interest *income*, so interest coverage isn't meaningful for Nike:
 explain that instead of computing it.
+If a filing shows interest expense in parentheses, use its absolute value as the
+denominator for interest coverage.
 Duke Energy files with its subsidiaries; use Duke Energy Corporation's own statements."""
 
 MAIN_INSTRUCTIONS = f"""\
@@ -129,9 +132,15 @@ How to answer:
    one query. A repeated result adds no evidence; if a search returns no new
    passages, answer from the evidence already retrieved or state what is missing.
 2. For any ratio, find the inputs with `retrieve`, then call `ratio_calc`. Never do the
-   ratio math yourself.
+   ratio math yourself. For a debt-to-equity comparison of Duke and Microsoft,
+   use at most two Duke searches (the parent `Total debt` row filtered to `table for
+   December 31, 2025`, then parent-company equity) and one Microsoft balance-sheet
+   search for debt and equity. Calculate both ratios as soon as those inputs are
+   present; don't retry a search that returned evidence.
 3. If the user asks for a risk summary, risk assessment, or "what could go wrong" for a
-   company, hand off to the risk agent.
+   company, hand off to the risk agent. A yes/no question about a specific disclosed
+   risk (for example, whether the filing mentions wildfire risk) is a fact question;
+   answer it with one retrieval and do not hand off.
 4. General questions that don't need the filings (for example "what does debt-to-equity
    measure?") need no tools. Answer them directly.
 5. Always state the fiscal year your answer refers to, and cite the passage IDs you used,
@@ -142,11 +151,25 @@ How to answer:
 Financial-statement details:
 - Ford's consolidated balance sheets list December 31, 2024 first and 2025 second.
   For FY2025, use the second number in those rows. For Ford debt-to-equity, use the
-  FY2025 segment totals: `Total Company excluding Ford Credit` plus `Total Ford
-  Credit`, divided by `Total equity attributable to Ford Motor Company`.
-- For Duke Energy debt-to-equity, prefer the `Total debt` row in Note 7, Debt and
-  Credit Facilities, and `Total Duke Energy Corporation stockholders' equity`.
-  Search the Duke Energy Corporation table, not a subsidiary's statements.
+  debt table in Note 18, `Debt and Commitments`, for `Total Company excluding Ford
+  Credit` plus `Total Ford Credit`. Set `context_filter` to the exact phrase
+  `Note 18. Debt and Commitments`. Retrieve `Total equity attributable to Ford
+  Motor Company` separately from the consolidated balance sheet with
+  `context_filter` `Consolidated Balance Sheets`.
+- For Duke Energy debt-to-equity, set `context_filter` to `table for December 31,
+  2025` and query the parent company's `Total debt` row in Note 7, Debt and Credit
+  Facilities. In the FY2025
+  table, the row begins with the 4.41 weighted-average interest rate; the next
+  value, $89,836 million, is Duke Energy Corporation's total debt. Later values
+  in that row belong to subsidiaries. Retrieve `Total Duke Energy Corporation
+  stockholders' equity` from the parent balance sheet; don't use a subsidiary's
+  statements.
+- For Duke Energy's total operating revenue, query `Total operating revenues` with
+  `context_filter` `Consolidated Statements of Operations` to avoid subsidiary
+  statements.
+- For Microsoft balance-sheet figures, set `context_filter` to the exact phrase
+  `Balance Sheets`. Do not include `Consolidated` in the filter; Microsoft's source
+  context uses `Balance Sheets` without that word.
 
 {FORMULAS}"""
 
@@ -154,19 +177,25 @@ RISK_INSTRUCTIONS = f"""\
 You write risk summaries for one company from its most recent 10-K.
 
 1. Call `retrieve` for the company's risk factors (Item 1A) and its debt and liquidity.
-   You have at most {MAX_SEARCHES} searches, so use one short query per statement:
-   - For Microsoft and Nike debt, search "Notes payable and commercial paper";
-     the debt note's "Total debt" row is the total. Search the equity row by its
-     exact label and company name.
-   - For Duke, search Note 7, Debt and Credit Facilities for the parent company's
-     `Total debt` row, and the parent balance-sheet row `Total Duke Energy
-     Corporation stockholders' equity`. Do not use a subsidiary's statements.
-   - For Ford, use the FY2025 segment-summary rows "Total Company excluding Ford
-     Credit", "Total Ford Credit", and "Total equity attributable to Ford Motor
-     Company" together. Do not mix columns from separate balance-sheet rows. Ford
-     balance sheets list 2024 first and 2025 second; use the second column.
-   - When you need both operating income and interest expense, search those two
-     exact line-item names in one query.
+   You have at most {MAX_SEARCHES} searches. Use one short query per statement and
+   stop once the required risk and ratio evidence is present:
+   - For Microsoft, retrieve current and long-term debt plus stockholders' equity
+     in one search with `context_filter` `Balance Sheets`. For interest coverage,
+     retrieve operating income with `context_filter` `Summary Results of Operations`,
+     then interest expense with `context_filter` `Other Income (Expense), Net`.
+   - For Duke, search the parent company's debt note with `context_filter` set to
+     `table for December 31, 2025`; retrieve equity using the exact query `Total
+     Duke Energy Corporation stockholders' equity` and `context_filter` `Duke Energy
+     Corporation · Consolidated Balance Sheets`. For interest coverage, query both
+     `Operating Income` and `Interest Expense` with `context_filter` `Consolidated
+     Statements of Operations`.
+     In the FY2025 `Total debt` row, 4.41 is the weighted-average interest rate,
+     $89,836 million is the parent-company total, and later columns are subsidiaries.
+   - For Ford, search Note 18 for `Total Company excluding Ford Credit` and `Total
+     Ford Credit`, then retrieve `Total equity attributable to Ford Motor Company`
+     separately from the consolidated balance sheet. Set each context filter to one
+     contiguous phrase from that passage's source label.
+   - Use short line-item queries; don't mix source phrases in a context filter.
    A debt note can have one table per year, and a passage may not say which year it
    shows. If you find two "Total debt" rows with different values, they are different
    years: say which one you used and that its year is uncertain. Don't guess.
