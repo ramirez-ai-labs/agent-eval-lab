@@ -63,7 +63,10 @@ class OpenAITrack:
         cfg = load_config()
         self.provider = provider
         self.model, self.model_id = make_model(provider, cfg)
-        self.agent = build(self.model, temperature=cfg["agent"].get("temperature", 0),
+        # Current OpenAI Responses models may reject temperature; omit it on
+        # that path and keep the configured value for Workers AI Chat Completions.
+        temperature = cfg["agent"].get("temperature", 0) if provider == "workers-ai" else None
+        self.agent = build(self.model, temperature=temperature,
                            max_tokens=cfg["agent"].get("max_tokens"))
         self.embed = workers_ai_embedder(cfg["embeddings"]["model"])
         set_tracing_disabled(True)  # traces stay local; this adapter writes them
@@ -127,8 +130,14 @@ async def main() -> int:
     args = parser.parse_args()
 
     load_dotenv(ROOT / ".env")
-    if args.provider == "workers-ai" and not (os.getenv("CF_ACCOUNT_ID") and os.getenv("CF_API_TOKEN")):
-        print("Missing CF_ACCOUNT_ID or CF_API_TOKEN. Copy .env.example to .env and fill them in.")
+    required = ["CF_ACCOUNT_ID", "CF_API_TOKEN"]
+    if args.provider == "openai":
+        required.append("OPENAI_API_KEY")
+    missing = [name for name in required if not os.getenv(name)]
+    if missing:
+        print(f"Missing {', '.join(missing)}. Copy .env.example to .env and fill in the required values.")
+        if args.provider == "openai":
+            print("The OpenAI track also uses Workers AI for query embeddings and judge calls.")
         return 2
 
     track = OpenAITrack(args.provider)
@@ -147,6 +156,8 @@ async def main() -> int:
     out = ROOT / "runs" / track.name / args.provider / stamp / "traces.jsonl"
 
     spent = []
+    completed = 0
+    failed = []
     for case_id, question in cases:
         if args.max_neurons is not None and sum(spent) >= args.max_neurons:
             print(f"\nStopped: {sum(spent):,.0f} Neurons spent, limit {args.max_neurons:,.0f}. "
@@ -156,12 +167,20 @@ async def main() -> int:
         try:
             trace = await track.run(question, case_id)
         except Exception as e:  # show the failure, keep going with the other cases
+            failed.append(case_id)
             hint = explain_error(e)
             print(f"  ERROR {type(e).__name__}: {hint or str(e)[:300]}")
             if hint and "free allowance" in hint:
                 break  # every remaining case would fail the same way
+            error_text = str(e).lower()
+            if args.provider == "openai" and any(
+                marker in error_text for marker in ("no credits remaining", "credit_balance_exhausted", "insufficient_quota")
+            ):
+                print("  OpenAI API billing has no available credits; stopping the run.")
+                break
             continue
         write_trace(trace, out)
+        completed += 1
         if "neurons" in trace:
             spent.append(trace["neurons"])
         print(f"  {summarize(trace)}")
@@ -169,7 +188,15 @@ async def main() -> int:
     if spent:
         print(f"\nNeurons: {sum(spent):,.0f} for {len(spent)} case(s), measured "
               f"(free allowance: 10,000 per day)")
-    print(f"\nTraces → {out.relative_to(ROOT)}")
+    if completed:
+        print(f"\nTraces → {out.relative_to(ROOT)}")
+    else:
+        print("\nNo traces were written.")
+    if failed:
+        skipped = len(cases) - completed - len(failed)
+        print(f"Run incomplete: {len(failed)} case(s) failed" +
+              (f", {skipped} not attempted." if skipped else "."))
+        return 1
     return 0
 
 

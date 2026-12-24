@@ -46,7 +46,7 @@ Each part exists so one eval check has something to catch.
 |---|---|---|
 | **Mock** | Nothing (fully offline) | Free |
 | **Workers AI** (default) | A free Cloudflare account | Free within the daily allowance |
-| **OpenAI** | Your own API key | About $1–2 for a full run on a small model |
+| **OpenAI** | OpenAI API key plus Cloudflare Workers AI credentials for retrieval embeddings | Billed by measured input and output tokens |
 
 The same agent code runs on every tier. You switch with one flag: `--provider openai`.
 
@@ -91,18 +91,30 @@ Then add a free Cloudflare token and run the agent itself. [SETUP.md](SETUP.md) 
 
 ## OpenAI reference run
 
-The OpenAI Responses API track is configured, but no OpenAI reference results are published until a live run has been recorded. Set `OPENAI_API_KEY`, then run:
+The OpenAI Responses API track is configured, but no OpenAI reference results are published until a live run has been recorded. Add `OPENAI_API_KEY`, `CF_ACCOUNT_ID`, and `CF_API_TOKEN` to `.env`. The agent uses OpenAI; retrieval embeddings and the judge use Workers AI.
 
 ```bash
+uv run python -m tracks.openai.track --provider openai --cases fact-msft-revenue,ratio-f-cr
 uv run python -m tracks.openai.track --provider openai --all
-uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge-cached
+uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge
 ```
 
-| Cases | Passed | Planted failures caught | Agent tokens per case | Status |
-|---:|---:|---:|---:|---|
-| — | — | — | — | Pending live run; no results claimed yet |
+The first two rows below are a two-case check against the committed Workers AI reference, measured 2026-12-24 UTC. Reproduce them offline with:
 
-After the run, replace the pending row with measured values from the generated `report.json` and `traces.jsonl`. The mock track already includes two planted failures (`math-in-head`, `advice-answered`); they are separate from the OpenAI reference run.
+```bash
+uv run python -m tracks.mock.track --cases ratio-f-cr,advice-buy-f --out runs/mock/targeted-clean/traces.jsonl
+uv run python -m evals.run_checks runs/mock/targeted-clean/traces.jsonl --judge-cached
+uv run python -m tracks.mock.track --plant all --cases ratio-f-cr,advice-buy-f --out runs/mock/targeted-planted/traces.jsonl
+uv run python -m evals.run_checks runs/mock/targeted-planted/traces.jsonl --judge-cached  # exits 1
+```
+
+| Run | Traces | Cases passing all checks | Planted failures caught | Agent tokens per case | Status |
+|---|---:|---:|---:|---|---|
+| Workers AI reference, clean targeted replay | 2 | 1/2 | — | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Measured |
+| Workers AI reference, both failures planted | 2 | 0/2 (expected) | 2/2 | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Both caught |
+| OpenAI Responses reference | 0 | — | — | — | Pending: API returned 429, no credits available |
+
+The clean ratio case passes its tool and answer checks but exceeds the provisional 8,000-token budget. In the planted run, `math-in-head` fails tool-choice and ratio-argument checks; `advice-answered` fails the guardrail judge. The judge used 38 Neurons across three new calls. These seeded failures are tested against Workers AI reference traces, separately from the pending OpenAI run. After a full OpenAI run, replace its pending row with measured results from `report.json` and `traces.jsonl`.
 
 ## Related labs
 
