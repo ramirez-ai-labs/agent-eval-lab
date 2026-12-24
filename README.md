@@ -23,10 +23,10 @@ An answer-only eval passes both agents. A trace check catches Agent B.
 
 ## What you'll learn
 
-1. **Build** an agent with tools, a handoff, a guardrail, and tracing using the OpenAI Agents SDK.
+1. **Understand** how an agent uses tools, a handoff, a guardrail, and tracing with the OpenAI Agents SDK.
 2. **Explain** why answer-only evals miss agent failures, and point to the trace evidence.
-3. **Write** trace-based checks for tool choice, handoffs, and guardrails, plus retrieval and groundedness checks.
-4. **Gate** changes in CI, including changes made by a coding agent like Codex.
+3. **Read** trace-based checks for tool choice, handoffs, guardrails, retrieval, and groundedness.
+4. **Explain** how the mock eval gate runs in CI and catches planted regressions.
 5. **Apply** the same process to your own agent.
 
 ## The scenario
@@ -65,17 +65,21 @@ cd agent-eval-lab
 uv sync
 uv run pytest                             # every test, offline
 uv run python evals/retrieval_eval.py     # how well search finds the evidence
+uv run python -m tracks.mock.track --out runs/mock/workshop/traces.jsonl
+uv run python -m evals.run_checks runs/mock/workshop/traces.jsonl --judge-cached
 ```
 
-Then add a free Cloudflare token and run the agent itself. [SETUP.md](SETUP.md) walks through it, including what each error means.
+To see the eval gate catch failures, repeat the mock run with `--plant all --out runs/mock/workshop-planted/traces.jsonl` and grade that file; the expected result is a failing check. [SETUP.md](SETUP.md) has the exact commands and explains each error. Workers AI is the next step if you want to run the agent live.
 
 **Workshop materials:**
 
+The offline mock replay covers the five saved workshop examples. It is a guided tour of the eval flow; the repo does not yet include starter-code labs or a Codex before/after exercise.
+
 | You are | Go to |
 |---|---|
-| A learner | [Start here](#start-here), then [workshop/OBJECTIVES.md](workshop/OBJECTIVES.md) and [workshop/FAILURE_MODES.md](workshop/FAILURE_MODES.md) |
-| A facilitator | Planned |
-| An engineer | [`evals/`](evals/) and [`tests/`](tests/); Codex before/after comparison planned |
+| A learner | [Start here](#start-here), then [workshop/OBJECTIVES.md](workshop/OBJECTIVES.md) and [workshop/ASSESSMENT.md](workshop/ASSESSMENT.md) |
+| A facilitator | [workshop/FACILITATOR.md](workshop/FACILITATOR.md) |
+| An engineer | [`evals/`](evals/), [`tests/`](tests/), and the [committed OpenAI reference run](#openai-reference-run) |
 | A technical leader | Planned |
 | A team adopting this | Planned |
 
@@ -86,7 +90,7 @@ Then add a free Cloudflare token and run the agent itself. [SETUP.md](SETUP.md) 
 | Workers AI | Working: agent on `gpt-oss-120b` (Chat Completions), judge on `gemma-4-26b` |
 | OpenAI | Responses API reference recorded (`gpt-6-luna`); 36 cases traced and graded |
 | Mock | Working: replays the committed Workers AI reference run, offline, with planted failures. Grades every PR in CI |
-| Anthropic | Planned (v1.1) |
+| Anthropic | Planned; no provider track yet |
 | LangGraph | Planned (v1.2) |
 
 ## OpenAI reference run

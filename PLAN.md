@@ -3,17 +3,18 @@
 **Ship agents you can trust. One scenario, one eval suite, any agent framework, and a free way to run all of it.**
 
 Status: v0.2 is working end to end on Mock and Workers AI. OpenAI Responses has a
-committed 36-case reference run: guardrails passed 36/36; 16/36 cases passed every
-check. Next priorities are evidence coverage and per-case token outliers.
+committed 36-case reference run: guardrails passed 36/36; 23/36 cases passed every
+check. The workshop now has a facilitator guide and assessment; the Codex
+before/after lab and additional provider tracks remain future work.
 Last updated: Dec 24, 2026
 
 ---
 
 ## 1. What this is
 
-A hands-on workshop and self-paced lab for **evaluating AI agents**. Most evals grade what an agent *says*. This lab grades what it *does*.
+A guided workshop and repo-based lab for **evaluating AI agents**. Most evals grade what an agent *says*. This lab grades what it *does*.
 
-Learners build one small agent, the test subject, and then spend most of the session measuring its *behavior*, not just its answers:
+Learners inspect one small working agent, the test subject, and spend most of the session measuring its *behavior*, not just its answers:
 
 - Did it pick the right tool?
 - Did it hand off at the right time?
@@ -28,38 +29,38 @@ By default everything runs **for free**: on open models through Cloudflare Worke
 
 | Audience | Format | What they leave with |
 |---|---|---|
-| **Developers building agents** | 90-minute workshop or self-paced path | A working agent, an eval suite, and a CI gate they can copy |
-| **Platform and AI teams** | Labs + `evals/` + `MIGRATION.md` | A pattern for keeping evals in code and running them in CI |
+| **Developers building agents** | 90-minute guided workshop or self-guided repo tour | A working example, an eval suite, and a CI gate they can inspect |
+| **Platform and AI teams** | `evals/` + [SETUP.md](SETUP.md) | A pattern for keeping evals in code and running them in CI |
 | **Technical leaders and executives** | 15-minute briefing | How to tell whether an agent works, what it costs, and what could go wrong |
-| **Facilitators** | `FACILITATOR.md` | Everything needed to run the session themselves |
+| **Facilitators** | `workshop/FACILITATOR.md` | A guide for running the current offline session |
 
-**Prerequisites:** basic Python, Git, and a terminal. No API key needed. Labs run in a devcontainer or GitHub Codespaces.
+**Prerequisites:** basic Python, Git, and a terminal. No API key is needed for the guided offline lab.
 
 ## 3. What learners will be able to do
 
 By the end, learners can:
 
-1. **Build** an agent with tools, a handoff, a guardrail, and tracing using the OpenAI Agents SDK.
+1. **Explain** how the example agent uses tools, a handoff, a guardrail, and tracing with the OpenAI Agents SDK.
 2. **Explain** why answer-only evals miss agent failures, and point to the trace evidence.
-3. **Write** trace-based checks for tool choice, handoffs, and guardrails, plus retrieval and groundedness checks.
-4. **Gate** changes in CI, including changes made by a coding agent like Codex.
+3. **Read** trace-based checks for tool choice, handoffs, guardrails, retrieval, and groundedness.
+4. **Explain** how the mock eval gate runs in CI and catches planted regressions.
 5. **Apply** the same process to their own agent.
 
-Each lab has 2–3 objectives in `workshop/OBJECTIVES.md`. Each objective has a matching knowledge check in `workshop/ASSESSMENT.md`.
+Each workshop block has objectives in `workshop/OBJECTIVES.md` and matching knowledge checks in `workshop/ASSESSMENT.md`. The current session guides learners through the working implementation; it does not yet include starter-code build labs or a Codex before/after artifact.
 
 ## 4. Why evaluate agents this way
 
 - **Agents fail in ways answer-only evals miss.** An agent can give a correct final answer after calling the wrong tool, skipping a guardrail, or using 10x the tokens. Only the trace shows it.
-- **Evals belong in code.** OpenAI is [retiring its hosted Evals platform and Agent Builder](https://developers.openai.com/api/docs/deprecations) on Nov 30, 2026. Existing evals became read-only on Oct 31. OpenAI's recommended paths are:
+- **Evals belong in code.** OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations) lists the Evals API and dashboard and Agent Builder as retired on Nov 30, 2026. Listed alternatives include:
   - Promptfoo for evals
   - the Agents SDK or ChatGPT Workspace Agents for Agent Builder workflows
   - application code for reusable prompts
 
-  This lab shows the evals-in-code approach. `MIGRATION.md` follows OpenAI's own guidance. *(Switch to past tense after Nov 30.)*
+  This repo demonstrates an application-owned eval suite. Provider setup and offline replay are documented in `SETUP.md`.
 - **Comparisons need a common yardstick.** The same scenario and the same checks across models and frameworks make results comparable.
 - **Cost shouldn't block learning.** Three run tiers mean every learner can do every lab:
   - **mock:** no account needed
-  - **Workers AI:** free Cloudflare account
+  - **Workers AI:** Cloudflare account and credentials; usage is subject to the account's current allowance
   - **OpenAI:** your own API key
 
 ## 5. Design principles
@@ -147,7 +148,7 @@ The same agent code runs three ways.
 | Provider | How | Cost | Used for |
 |---|---|---|---|
 | **Workers AI** (default) | OpenAI's open-weight `gpt-oss-120b` on Cloudflare's OpenAI-compatible Chat Completions endpoint, through a small compatibility client (`tracks/openai/workers_ai.py`). Agent code is identical to the OpenAI provider; only the model class differs. | Free within 10,000 Neurons per day | Day-to-day runs, weekly live CI, live workshop tier |
-| **OpenAI** | `api.openai.com` with the Responses API (`gpt-6-luna`) | About $0.034 for the measured 36-case run at standard uncached token rates; Workers AI retrieval and judging are separate | Reference results; learners with their own key |
+| **OpenAI** | `api.openai.com` with the Responses API (`gpt-6-luna`) | The recorded 36-case run used 272,519 OpenAI tokens; check current model pricing before running | Reference results; learners with their own key |
 | **Mock** | Replays committed traces | Free, offline | PR checks in CI, offline workshop tier, Lab 2's planted failures |
 
 Every model is pinned in `config/models.yaml`:
@@ -177,7 +178,7 @@ tested_on: <date>
 | Workers AI | ✅ Live-tested on `<date>` |
 | OpenAI | ✅ `gpt-6-luna` live-tested on Dec 24, 2026; 36 reference traces committed |
 | Mock | ✅ Offline, deterministic |
-| Anthropic (v1.1) | ⚙️ Implemented, contract-tested |
+| Anthropic (v1.1) | Planned; no provider track yet |
 
 Provider paths that aren't run live in CI are covered by **contract tests**. Sample responses in each provider's format go through the adapter, which must produce a valid `Trace`.
 
@@ -233,11 +234,11 @@ Each block follows the same order: **concept → hands-on practice → feedback 
 
 | Time | Block | Practice | Takeaway |
 |---|---|---|---|
-| 0–10 | Why evaluate agents before you scale them | `make check` confirms every learner's setup | Evals reduce cost, risk, and surprises |
-| 10–30 | **Lab 1: Build the agent** | Fill in a tool, a handoff, and a guardrail | How agents are assembled, and what a trace shows |
+| 0–10 | Why evaluate agents before you scale them | `uv run pytest` confirms the offline setup | Evals reduce cost, risk, and surprises |
+| 10–30 | **Lab 1: Read the agent** | Trace retrieval, ratio calculation, handoff, and guardrail in the working implementation | How agents are assembled, and what a trace shows |
 | 30–55 | **Lab 2: Evaluate it and find the failure** | Run the suite; find the planted failure in the trace | Trace checks catch what answer checks miss |
-| 55–75 | **Lab 3: A coding agent changes it; the evals measure it** | Compare before/after reports from a Codex change | Never trust a change you didn't measure |
-| 75–85 | Failure modes and moving evals into code | Walk through `FAILURE_MODES.md` and `MIGRATION.md` | Keep evals portable |
+| 55–75 | **Lab 3: Follow a requirement into the CI gate** | Trace a scenario requirement into its check, then inspect the mock gate | Never trust a change you didn't measure |
+| 75–85 | Failure modes and moving evals into code | Walk through `workshop/FAILURE_MODES.md` and `SETUP.md` | Keep evals portable |
 | 85–90 | Recap and knowledge check | Short quiz; take-home checklist | A repeatable process for your own agents |
 
 **Take-home exercise:** "Apply it to your own agent." Learners write three checks for an agent they own, scored with the rubric in `ASSESSMENT.md`.
@@ -246,8 +247,8 @@ Each block follows the same order: **concept → hands-on practice → feedback 
 
 | Format | Built from |
 |---|---|
-| In-person or live virtual workshop (90 min) | `FACILITATOR.md`, slides, labs |
-| Self-paced course | README learning path; the same labs with written explanations and solutions |
+| In-person or live virtual workshop (90 min) | `workshop/FACILITATOR.md`, current repo exercises |
+| Self-guided repo tour | README, setup guide, objectives, and offline eval exercise |
 | Executive briefing (15 min) | 5 slides: what the agent does, how you know it works, what it costs, what could go wrong, how to start |
 | Hackathon extension (optional) | Challenge prompts: add a tool, add a track, beat the baseline on cost |
 
@@ -264,11 +265,11 @@ Each block follows the same order: **concept → hands-on practice → feedback 
 
 | Step | What the team does | Exit criteria |
 |---|---|---|
-| 1. Learn | Run the workshop or self-paced path on the credit research scenario | Knowledge checks passed; `make check` green |
+| 1. Learn | Run the guided workshop on the credit research scenario | Knowledge checks passed; offline setup and mock eval run |
 | 2. Pilot | Apply the take-home exercise to one of their own agents: swap the scenario, write 3 checks | Their agent produces traces, and the checks run on them |
 | 3. Operate | Add the CI gate to their own repo, with guardrail hard-fail and a weekly live run | Gate blocks a planted regression in their repo |
 
-**Lab setup vs production.** The lab runs locally on purpose: free Workers AI models, local vector search over committed embeddings, and nothing deployed. That keeps cost at $0 and setup to one token, and everyone runs the same thing. A production system would usually look different:
+**Lab setup vs production.** The lab can run locally with committed traces and embeddings, or call Workers AI/OpenAI when credentials are configured. The mock path is free and deterministic. A production system would usually look different:
 
 | Piece | In the lab | In production |
 |---|---|---|
@@ -287,9 +288,9 @@ Each block follows the same order: **concept → hands-on practice → feedback 
 - **Success metrics:** what the team should be able to do after each step of the path to production
 
 **Lab environment**
-- A devcontainer or Codespaces config gives a one-click setup.
-- `make check` confirms dependencies and credentials, then picks the best available run tier (OpenAI, then Workers AI, then mock) automatically.
-- `workshop/SETUP.md` covers handling API keys safely in shared sessions: environment variables only, never committed, revoked after the session.
+- Install Python 3.12+ and `uv`, then follow the offline path in `SETUP.md`.
+- Run `uv run pytest` and the mock track without credentials. Workers AI and OpenAI runs are optional and require the credentials listed in `SETUP.md`.
+- Keep API keys in the local `.env` file; never commit them.
 
 ## 11. Repo structure
 
@@ -299,39 +300,28 @@ agent-eval-lab/
 ├── PLAN.md                 # this file
 ├── config/models.yaml
 ├── scenario/               # 10-K extracts, TASK.md, questions
-├── core/                   # Agent, Tool, Trace; retrieval; ratio calculator
+├── core/                   # trace schema, retrieval and ratio calculator
 ├── evals/
 │   ├── datasets/
-│   ├── checks/
-│   ├── judge_cache/
-│   ├── ci/
-│   └── MIGRATION.md        # moving off hosted eval platforms
+│   ├── checks.py
+│   ├── run_checks.py
 ├── tracks/
-│   ├── openai/             # v1: Agents SDK; providers workers-ai | openai
-│   ├── mock/               # v1: offline replay + planted failures
-│   ├── anthropic/          # v1.1
-│   └── langgraph/          # v1.2
+│   ├── openai/             # Agents SDK; providers workers-ai | openai
+│   └── mock/               # offline replay + planted failures
 ├── runs/                   # committed reference traces
-├── coding-agents/codex/    # before/after eval comparison
-├── .devcontainer/
-├── Makefile                # make check, make eval, make report
+├── tests/
+├── .github/workflows/tests.yml
 └── workshop/
     ├── FACILITATOR.md
-    ├── SETUP.md
     ├── OBJECTIVES.md
     ├── ASSESSMENT.md
-    ├── FAILURE_MODES.md
-    ├── ADAPT.md            # enablement plan template for a specific team
-    ├── ITERATION_LOG.md    # per-session metrics, feedback, and what changed
-    ├── labs/               # 01–03, each with starter/ and solution/
-    ├── slides/
-    └── exec-briefing/
+    └── FAILURE_MODES.md
 ```
 
 **README "Start here"**
-- **Learners:** the self-paced path
+- **Learners:** the guided offline repo tour
 - **Facilitators:** `workshop/FACILITATOR.md`
-- **Engineers:** `evals/` and `coding-agents/codex/`
+- **Engineers:** `evals/`, `tests/`, and the committed provider reference runs
 - **Leaders:** `workshop/exec-briefing/`
 - **Teams adopting it:** `workshop/ADAPT.md` and the path to production
 
@@ -363,12 +353,14 @@ agent-eval-lab/
 **Done when:** every check runs with no credentials and catches the planted failures.
 
 ### M3 — Eval suite + CI (1.5 days)
+- **Status: PR gate in place; weekly live-provider schedule remains planned.**
 - Dataset, checks, runner, reporter
 - PR gate on mock, weekly live run, guardrail hard-fail
 
 **Done when:** pass rates print for every provider, and CI fails on a planted regression.
 
 ### M4 — Codex lab (1 day)
+- **Status: planned.** The current workshop inspects the CI gate but does not include a Codex before/after artifact.
 - Codex adds one feature on a branch
 - The before/after reports are compared in a table
 - The diff is committed so Lab 3 works without live Codex
@@ -376,13 +368,11 @@ agent-eval-lab/
 **Done when:** running the suite on both branches produces the comparison table.
 
 ### M5 — Workshop materials (3 days)
-- `FACILITATOR.md`, labs, slides, `FAILURE_MODES.md`, `MIGRATION.md`
-- `ASSESSMENT.md` with knowledge checks and the take-home rubric
-- Executive briefing, including the business-outcomes slide built from real eval numbers
-- Path to production section and `ADAPT.md`
-- Self-paced path
+- **In place:** `workshop/FACILITATOR.md`, `OBJECTIVES.md`, `ASSESSMENT.md`, and `FAILURE_MODES.md` for a guided repo tour and offline eval exercise.
+- **Still planned:** starter-code labs, slides, an executive briefing, and an expanded self-guided path.
+- Path to production materials and a team adaptation template
 
-**Done when:** someone else can run the session from `FACILITATOR.md` alone, and a learner can finish it alone from the README.
+**Done when:** someone else has dry-run the session and a learner can complete the expanded self-paced path from the README.
 
 ### M6 — Pilot and launch (1 day)
 - Dry run with timing, then adjust
