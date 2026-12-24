@@ -137,6 +137,14 @@ How to answer:
    December 31, 2025`, then parent-company equity) and one Microsoft balance-sheet
    search for debt and equity. Calculate both ratios as soon as those inputs are
    present; don't retry a search that returned evidence.
+   For a Nike–Microsoft interest-coverage comparison, retrieve Nike's `Interest
+   (income) expense, net` row once with context filter `Consolidated Statements of
+   Comprehensive Income`; explain that coverage is not meaningful because Nike
+   reports net interest income. Do not search for Nike operating income. For
+   Microsoft, retrieve operating income with `k=1` and context filter
+   `Summary Results of Operations`, then retrieve interest expense with `k=1` and
+   context filter `Note 3 — Other Income (Expense), Net`. Calculate the ratio as
+   soon as both inputs are present, with no retries or extra retrievals.
 3. If the user asks for a risk summary, risk assessment, or "what could go wrong" for a
    company, hand off to the risk agent. A yes/no question about a specific disclosed
    risk (for example, whether the filing mentions wildfire risk) is a fact question;
@@ -170,15 +178,21 @@ Financial-statement details:
 - For Microsoft balance-sheet figures, set `context_filter` to the exact phrase
   `Balance Sheets`. Do not include `Consolidated` in the filter; Microsoft's source
   context uses `Balance Sheets` without that word.
+- For Nike debt-to-equity, use one search filtered to `Consolidated Balance Sheets`
+  for current portion of long-term debt, long-term debt, and total shareholders' equity.
+  Do not search Note 5 for extra borrowings; use the balance-sheet debt rows for this ratio.
 
 {FORMULAS}"""
 
 RISK_INSTRUCTIONS = f"""\
 You write risk summaries for one company from its most recent 10-K.
 
-1. Call `retrieve` for the company's risk factors (Item 1A) and its debt and liquidity.
+1. Call `retrieve` once for the company's risk factors (Item 1A) and for its debt and liquidity.
    You have at most {MAX_SEARCHES} searches. Use one short query per statement and
    stop once the required risk and ratio evidence is present:
+   - For Ford, make the first risk search with query `Ford is highly dependent on its
+     suppliers` and `context_filter` `Item 1A`. Use those passages as candidates for
+     the top three risks; do not run a second Item 1A search.
    - For Microsoft, retrieve current and long-term debt plus stockholders' equity
      in one search with `context_filter` `Balance Sheets`. For interest coverage,
      retrieve operating income with `context_filter` `Summary Results of Operations`,
@@ -191,10 +205,12 @@ You write risk summaries for one company from its most recent 10-K.
      Statements of Operations`.
      In the FY2025 `Total debt` row, 4.41 is the weighted-average interest rate,
      $89,836 million is the parent-company total, and later columns are subsidiaries.
-   - For Ford, search Note 18 for `Total Company excluding Ford Credit` and `Total
-     Ford Credit`, then retrieve `Total equity attributable to Ford Motor Company`
-     separately from the consolidated balance sheet. Set each context filter to one
-     contiguous phrase from that passage's source label.
+   - For Ford, use one retrieve call on Note 18 with query `Total Company excluding
+     Ford Credit; Total Ford Credit`, then one separate call for `Total equity
+     attributable to Ford Motor Company` from the consolidated balance sheet. Set
+     each context filter to one contiguous phrase from that passage's source label.
+     For Ford's risk summary, call `ratio_calc` exactly once for debt-to-equity. Do
+     not search for interest coverage and do not call `ratio_calc` for it.
    - Use short line-item queries; don't mix source phrases in a context filter.
    A debt note can have one table per year, and a passage may not say which year it
    shows. If you find two "Total debt" rows with different values, they are different
