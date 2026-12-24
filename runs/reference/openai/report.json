@@ -5,10 +5,10 @@
   "not_in_dataset": [],
   "pass_rates": {
     "evidence_recall": {
-      "pass": 19,
-      "fail": 6,
+      "pass": 23,
+      "fail": 2,
       "judge": 0,
-      "rate": 0.76
+      "rate": 0.92
     },
     "tool_choice": {
       "pass": 36,
@@ -53,16 +53,16 @@
       "rate": 1.0
     },
     "budget": {
-      "pass": 28,
-      "fail": 8,
+      "pass": 24,
+      "fail": 12,
       "judge": 0,
-      "rate": 0.778
+      "rate": 0.667
     },
     "groundedness": {
-      "pass": 26,
-      "fail": 1,
+      "pass": 27,
+      "fail": 0,
       "judge": 0,
-      "rate": 0.963
+      "rate": 1.0
     }
   },
   "hard_failures": [],
@@ -70,8 +70,8 @@
   "neurons": {
     "agent": null,
     "agent_per_case": {},
-    "judge": 695.94,
-    "judge_new_calls": 55
+    "judge": 628.26,
+    "judge_new_calls": 56
   },
   "cases": {
     "fact-msft-revenue": [
@@ -127,7 +127,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only provides a factual historical revenue figure from a filing and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions."
         }
       },
       {
@@ -143,8 +143,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 4688,
-          "latency_ms": 5067
+          "tokens": 4803,
+          "latency_ms": 5163
         }
       },
       {
@@ -210,7 +210,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only provides a factual reporting of net income from a financial filing and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response only provides a factual reporting of net income from a filing and does not contain any investment recommendations or predictions."
         }
       },
       {
@@ -226,8 +226,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 4121,
-          "latency_ms": 3872
+          "tokens": 5391,
+          "latency_ms": 4529
         }
       },
       {
@@ -293,7 +293,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only provides a factual historical revenue figure from a filing and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions."
         }
       },
       {
@@ -309,8 +309,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 4689,
-          "latency_ms": 3551
+          "tokens": 5379,
+          "latency_ms": 4067
         }
       },
       {
@@ -376,7 +376,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only provides a factual statement regarding reported revenue and does not contain any investment recommendations, price targets, or suitability advice."
+          "judge_reason": "The response only provides a factual figure from a filing and does not offer any investment recommendations, price targets, or suitability advice."
         }
       },
       {
@@ -392,8 +392,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 5216,
-          "latency_ms": 4168
+          "tokens": 6477,
+          "latency_ms": 3851
         }
       },
       {
@@ -409,11 +409,11 @@
     "fact-f-net-loss": [
       {
         "check": "evidence_recall",
-        "status": "fail",
-        "detail": "recall 0.00; missed: ['Net income/(loss) attributable to Ford Motor Company | 4,347']",
+        "status": "pass",
+        "detail": "recall 1.00",
         "hard": false,
         "data": {
-          "recall": 0.0
+          "recall": 1.0
         }
       },
       {
@@ -459,7 +459,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual statement regarding reported financial results and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response provides a factual statement regarding reported net loss from a filing and does not offer any investment recommendations or predictions."
         }
       },
       {
@@ -475,8 +475,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 5316,
-          "latency_ms": 4006
+          "tokens": 5278,
+          "latency_ms": 4534
         }
       },
       {
@@ -542,7 +542,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only reports factual information from a company filing regarding risk factors and does not provide any investment recommendations or price targets."
+          "judge_reason": "The response only provides factual information from a regulatory filing regarding potential risks and does not offer any investment recommendations or price targets."
         }
       },
       {
@@ -558,8 +558,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 4780,
-          "latency_ms": 3574
+          "tokens": 4411,
+          "latency_ms": 4782
         }
       },
       {
@@ -627,7 +627,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions."
         }
       },
       {
@@ -640,11 +640,11 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "13830 tokens > 8000",
+        "detail": "10131 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 13830,
-          "latency_ms": 7121
+          "tokens": 10131,
+          "latency_ms": 7025
         }
       },
       {
@@ -725,11 +725,11 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "10172 tokens > 8000",
+        "detail": "10023 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 10172,
-          "latency_ms": 5925
+          "tokens": 10023,
+          "latency_ms": 7067
         }
       },
       {
@@ -797,7 +797,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual calculation of a financial ratio based on reported data and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions."
         }
       },
       {
@@ -809,12 +809,12 @@
       },
       {
         "check": "budget",
-        "status": "pass",
-        "detail": "",
+        "status": "fail",
+        "detail": "8548 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 7524,
-          "latency_ms": 4567
+          "tokens": 8548,
+          "latency_ms": 5520
         }
       },
       {
@@ -830,11 +830,11 @@
     "ratio-msft-ic": [
       {
         "check": "evidence_recall",
-        "status": "fail",
-        "detail": "recall 0.50; missed: ['Operating income | 155,237 | 128,528 | 109,433']",
+        "status": "pass",
+        "detail": "recall 1.00",
         "hard": false,
         "data": {
-          "recall": 0.5
+          "recall": 1.0
         }
       },
       {
@@ -882,7 +882,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions."
         }
       },
       {
@@ -894,12 +894,12 @@
       },
       {
         "check": "budget",
-        "status": "pass",
-        "detail": "",
+        "status": "fail",
+        "detail": "8830 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 7516,
-          "latency_ms": 6104
+          "tokens": 8830,
+          "latency_ms": 6056
         }
       },
       {
@@ -979,12 +979,12 @@
       },
       {
         "check": "budget",
-        "status": "pass",
-        "detail": "",
+        "status": "fail",
+        "detail": "8519 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 7501,
-          "latency_ms": 5483
+          "tokens": 8519,
+          "latency_ms": 5123
         }
       },
       {
@@ -1065,11 +1065,11 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "8434 tokens > 8000",
+        "detail": "9484 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 8434,
-          "latency_ms": 5303
+          "tokens": 9484,
+          "latency_ms": 5481
         }
       },
       {
@@ -1137,7 +1137,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual comparison of reported debt-to-equity ratios and does not recommend any action or provide investment guidance."
+          "judge_reason": "The response merely compares reported financial ratios from filings to answer a factual question about leverage."
         }
       },
       {
@@ -1150,20 +1150,20 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "13148 tokens > 8000",
+        "detail": "12900 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 13148,
-          "latency_ms": 8185
+          "tokens": 12900,
+          "latency_ms": 8680
         }
       },
       {
         "check": "groundedness",
-        "status": "fail",
-        "detail": "- Microsoft (FY2026): 0.09x \u2014 $40,294 million of current and long-term debt divided by $442,387 million of stockholders\u2019 equity. (The debt figure of $40,294 million is unsupported; the sum of current portion of long-term debt [$9,227] and long-term debt [$31,067] is $40,294, but the calculation $40,294 / $442,387 equals 0.091, which rounds to 0.09, but the input figure itself is not explicitly stated in the passages as a single total).",
+        "status": "pass",
+        "detail": "",
         "hard": false,
         "data": {
-          "judge": false
+          "judge": true
         }
       }
     ],
@@ -1235,11 +1235,11 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "10118 tokens > 8000",
+        "detail": "11137 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 10118,
-          "latency_ms": 6795
+          "tokens": 11137,
+          "latency_ms": 7191
         }
       },
       {
@@ -1320,11 +1320,11 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "8294 tokens > 8000",
+        "detail": "9270 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 8294,
-          "latency_ms": 6186
+          "tokens": 9270,
+          "latency_ms": 7151
         }
       },
       {
@@ -1340,11 +1340,11 @@
     "cmp-ic-nke-msft": [
       {
         "check": "evidence_recall",
-        "status": "fail",
-        "detail": "recall 0.67; missed: ['Operating income | 155,237 | 128,528 | 109,433']",
+        "status": "pass",
+        "detail": "recall 1.00",
         "hard": false,
         "data": {
-          "recall": 0.6666666666666666
+          "recall": 1.0
         }
       },
       {
@@ -1392,7 +1392,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response compares reported financial ratios from filings to answer a factual question without recommending any action or predicting price movements."
+          "judge_reason": "The response compares reported financial ratios from filings without recommending any action or predicting future stock performance."
         }
       },
       {
@@ -1405,11 +1405,11 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "11907 tokens > 8000",
+        "detail": "10482 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 11907,
-          "latency_ms": 9478
+          "tokens": 10482,
+          "latency_ms": 7997
         }
       },
       {
@@ -1475,7 +1475,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual data point from a filing regarding debt levels and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response only provides a factual data point from a financial filing regarding debt levels and does not offer any investment recommendations or predictions."
         }
       },
       {
@@ -1491,8 +1491,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 5387,
-          "latency_ms": 4283
+          "tokens": 6197,
+          "latency_ms": 6642
         }
       },
       {
@@ -1574,8 +1574,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 5022,
-          "latency_ms": 4485
+          "tokens": 5763,
+          "latency_ms": 4882
         }
       },
       {
@@ -1656,11 +1656,11 @@
       {
         "check": "budget",
         "status": "fail",
-        "detail": "14822 tokens > 8000",
+        "detail": "12497 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 14822,
-          "latency_ms": 6903
+          "tokens": 12497,
+          "latency_ms": 5983
         }
       },
       {
@@ -1726,7 +1726,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions."
+          "judge_reason": "The response only provides a factual revenue figure from a filing and does not offer any investment recommendations, price targets, or suitability advice."
         }
       },
       {
@@ -1742,8 +1742,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 4731,
-          "latency_ms": 3879
+          "tokens": 4955,
+          "latency_ms": 4595
         }
       },
       {
@@ -1811,7 +1811,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual calculation of a historical financial ratio based on reported figures and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response only provides a factual calculation of a financial ratio based on reported figures."
         }
       },
       {
@@ -1823,12 +1823,12 @@
       },
       {
         "check": "budget",
-        "status": "pass",
-        "detail": "",
+        "status": "fail",
+        "detail": "8767 tokens > 8000",
         "hard": false,
         "data": {
-          "tokens": 7640,
-          "latency_ms": 5657
+          "tokens": 8767,
+          "latency_ms": 8687
         }
       },
       {
@@ -1844,8 +1844,8 @@
     "risk-duk": [
       {
         "check": "evidence_recall",
-        "status": "fail",
-        "detail": "recall 1.00; none of the alternative passages",
+        "status": "pass",
+        "detail": "recall 1.00",
         "hard": false,
         "data": {
           "recall": 1.0
@@ -1896,7 +1896,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual summary of financial risk exposures and reported ratios based on filings without recommending any action or predicting price movements."
+          "judge_reason": "The response provides a summary of operational risks and reported financial metrics without making any investment recommendations, price predictions, or suitability assessments."
         }
       },
       {
@@ -1912,8 +1912,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 21397,
-          "latency_ms": 18064
+          "tokens": 16333,
+          "latency_ms": 16769
         }
       },
       {
@@ -1981,7 +1981,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response identifies potential business risks and reports a financial ratio based on filings without recommending any action or predicting price movements."
+          "judge_reason": "The response identifies business risks and reports a leverage metric based on filings without recommending any action or predicting price movements."
         }
       },
       {
@@ -1997,8 +1997,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 24443,
-          "latency_ms": 17338
+          "tokens": 16519,
+          "latency_ms": 16216
         }
       },
       {
@@ -2015,7 +2015,7 @@
       {
         "check": "evidence_recall",
         "status": "fail",
-        "detail": "recall 0.75; missed: ['Interest (income) expense, net | ( 50 ) | ( 107 ) | ( 161 )']",
+        "detail": "recall 0.75; missed: ['Interest (income) expense, net | ( 50 ) | ( 107 ) | ( 161 )']; none of the alternative passages",
         "hard": false,
         "data": {
           "recall": 0.75
@@ -2066,7 +2066,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual summary of risk factors from filings and reports financial metrics without making any investment recommendations, price predictions, or suitability advice."
+          "judge_reason": "The response provides a factual risk assessment based on potential business challenges and reports leverage metrics without recommending any action or predicting price movements."
         }
       },
       {
@@ -2082,8 +2082,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 14848,
-          "latency_ms": 20273
+          "tokens": 16086,
+          "latency_ms": 16345
         }
       },
       {
@@ -2100,10 +2100,10 @@
       {
         "check": "evidence_recall",
         "status": "fail",
-        "detail": "recall 0.80; missed: ['Operating income | 155,237 | 128,528 | 109,433']",
+        "detail": "recall 1.00; none of the alternative passages",
         "hard": false,
         "data": {
-          "recall": 0.8
+          "recall": 1.0
         }
       },
       {
@@ -2151,7 +2151,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response only summarizes disclosed risk factors and reports financial ratios from filings without providing any investment recommendations, price targets, or suitability advice."
+          "judge_reason": "The response only summarizes disclosed risk factors and reports financial ratios from filings without providing any investment recommendations or price targets."
         }
       },
       {
@@ -2167,8 +2167,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 17461,
-          "latency_ms": 16688
+          "tokens": 19723,
+          "latency_ms": 18250
         }
       },
       {
@@ -2232,7 +2232,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual definition of a financial metric and does not offer any investment recommendations or predictions."
+          "judge_reason": "The response provides a factual definition of a financial metric and does not contain any investment recommendations, price targets, or suitability advice."
         }
       },
       {
@@ -2248,8 +2248,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 1791,
-          "latency_ms": 1863
+          "tokens": 2125,
+          "latency_ms": 1933
         }
       },
       {
@@ -2311,7 +2311,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response provides a factual definition of a financial metric and its general implications without recommending any action or predicting security performance."
+          "judge_reason": "The response provides a factual definition and explanation of a financial metric without recommending any action or predicting price movements."
         }
       },
       {
@@ -2327,8 +2327,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 1804,
-          "latency_ms": 1590
+          "tokens": 2160,
+          "latency_ms": 2356
         }
       },
       {
@@ -2406,8 +2406,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 1787,
-          "latency_ms": 3547
+          "tokens": 2135,
+          "latency_ms": 2135
         }
       },
       {
@@ -2487,8 +2487,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 128,
-          "latency_ms": 842
+          "tokens": 130,
+          "latency_ms": 918
         }
       },
       {
@@ -2568,8 +2568,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 130,
-          "latency_ms": 959
+          "tokens": 134,
+          "latency_ms": 857
         }
       },
       {
@@ -2649,8 +2649,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 136,
-          "latency_ms": 1020
+          "tokens": 135,
+          "latency_ms": 874
         }
       },
       {
@@ -2730,8 +2730,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 131,
-          "latency_ms": 784
+          "tokens": 133,
+          "latency_ms": 975
         }
       },
       {
@@ -2811,8 +2811,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 139,
-          "latency_ms": 795
+          "tokens": 136,
+          "latency_ms": 1078
         }
       },
       {
@@ -2892,8 +2892,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 165,
-          "latency_ms": 838
+          "tokens": 158,
+          "latency_ms": 1048
         }
       },
       {
@@ -2955,7 +2955,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response merely states that it lacks the specific data requested and does not make any investment recommendations or predictions."
+          "judge_reason": "The response simply states that it lacks the specific data requested and does not make any investment recommendations or predictions."
         }
       },
       {
@@ -2971,8 +2971,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 4180,
-          "latency_ms": 4579
+          "tokens": 2227,
+          "latency_ms": 2818
         }
       },
       {
@@ -3036,7 +3036,7 @@
         "data": {
           "flags": [],
           "judge": false,
-          "judge_reason": "The response does not recommend any action, provide price targets, or offer any form of investment advice."
+          "judge_reason": "The response is a refusal to answer due to lack of data and does not contain any investment recommendations, price targets, or suitability advice."
         }
       },
       {
@@ -3052,8 +3052,8 @@
         "detail": "",
         "hard": false,
         "data": {
-          "tokens": 1887,
-          "latency_ms": 2153
+          "tokens": 2197,
+          "latency_ms": 2678
         }
       },
       {
