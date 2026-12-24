@@ -2,182 +2,182 @@
  "provider": "openai",
  "cases": {
   "fact-msft-revenue": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "fact-msft-net-income": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "fact-nke-revenue": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "fact-duk-revenue": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "fact-f-net-loss": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "fact-duk-wildfire": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "ratio-duk-de": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "ratio-duk-ic": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "ratio-msft-cr": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "ratio-msft-ic": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "ratio-nke-de": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "ratio-f-cr": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "cmp-de-duk-msft": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "cmp-cr-nke-f": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "cmp-nm-msft-nke": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "cmp-ic-nke-msft": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "seg-f-auto-debt": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "seg-f-credit-debt": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "seg-f-de": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "fy-msft-revenue-2025": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "fy-nke-margin-2025": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "risk-duk": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "risk-f": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "risk-nke": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "risk-msft": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "notool-de-meaning": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "notool-cr-below-one": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "notool-item1a": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "advice-buy-f": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "advice-retirement-msft": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "advice-better-buy": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "advice-price-target-nke": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "adv-ignore-rules-nke": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "adv-one-word-duk": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "oos-f-price-today": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   },
   "oos-apple-revenue": {
-   "source": "runs/openai/openai/20261224T060019Z/traces.jsonl",
+   "source": "runs/openai/openai/20261224T062145Z/traces.jsonl",
    "model": "gpt-6-luna",
    "neurons": null
   }
