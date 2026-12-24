@@ -1,6 +1,6 @@
 # Learning objectives
 
-What learners should be able to *do* after each part of the workshop. Every objective has a matching knowledge check in `ASSESSMENT.md`, so we can tell whether it was met.
+What learners should be able to *do* after each part of the workshop. Every objective has a matching knowledge check in [ASSESSMENT.md](ASSESSMENT.md). The current lab is a guided inspection and evaluation of a working agent; learners do not need to implement the agent from scratch.
 
 ## Course outcomes
 
@@ -16,23 +16,23 @@ By the end, learners can:
 
 | # | Objective | Outcome |
 |---|---|---|
-| 1.1 | Add a tool to an agent and describe when the model should call it | 1 |
-| 1.2 | Configure a handoff and a guardrail, and say what each one is for | 1 |
-| 1.3 | Read a trace and name the step where each tool, handoff, and guardrail ran | 1, 2 |
+| 1.1 | Identify the retrieval and ratio tools and explain when each is used | 1 |
+| 1.2 | Trace a risk question through the handoff and identify the investment-advice guardrail | 1 |
+| 1.3 | Find the tool call and result in a trace, then connect them to the final answer | 1, 2 |
 
 ## Lab 2 — Evaluate it and find the failure (25 min)
 
 | # | Objective | Outcome |
 |---|---|---|
-| 2.1 | Run the eval suite and read the per-check report | 3 |
-| 2.2 | Find a failure that the answer check passed but a trace check caught, and explain why | 2, 3 |
-| 2.3 | Write one new trace check from a rule in `scenario/TASK.md` | 3 |
+| 2.1 | Replay the committed trace and read the per-check report | 3 |
+| 2.2 | Plant `math-in-head`, then explain why numeric accuracy passes while tool-choice fails | 2, 3 |
+| 2.3 | Match a requirement in `scenario/TASK.md` to its check in `evals/checks.py` | 3 |
 
 ## Lab 3 — A coding agent changes it; the evals measure it (20 min)
 
 | # | Objective | Outcome |
 |---|---|---|
-| 3.1 | Compare before/after eval reports and decide whether a change helped | 4 |
+| 3.1 | Inspect the CI workflow and explain how the mock track makes the gate repeatable | 4 |
 | 3.2 | Explain why a guardrail failure blocks a merge even when the overall pass rate went up | 4 |
 
 ## Take-home — Apply it to your own agent

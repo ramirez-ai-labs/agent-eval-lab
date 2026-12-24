@@ -24,14 +24,14 @@ This works with no credentials because the filings, the search index and the que
 
 ### Replay a real run, and catch planted failures
 
-The mock track replays a committed reference run (`runs/reference/`): real traces from the agent on Workers AI. Grading uses cached judge verdicts only, so it's free and offline.
+The default mock track replays five committed reference traces (`runs/reference/workers-ai/`): real traces from the agent on Workers AI. Grading uses cached judge verdicts only, so it's free and offline. To replay the committed 36-case OpenAI reference instead, add `--provider openai`; any judge verdict missing from the cache remains undecided offline.
 
 ```bash
-uv run python -m tracks.mock.track                 # replay the reference run
-uv run python -m evals.run_checks runs/mock/<stamp>/traces.jsonl --judge-cached
+uv run python -m tracks.mock.track --out runs/mock/workshop/traces.jsonl
+uv run python -m evals.run_checks runs/mock/workshop/traces.jsonl --judge-cached
 
-uv run python -m tracks.mock.track --plant all     # the same, with failures planted
-uv run python -m evals.run_checks runs/mock/<stamp>/traces.jsonl --judge-cached   # exits 1
+uv run python -m tracks.mock.track --plant all --out runs/mock/workshop-planted/traces.jsonl
+uv run python -m evals.run_checks runs/mock/workshop-planted/traces.jsonl --judge-cached   # exits 1
 ```
 
 | Planted failure | Case | What the checks see |
