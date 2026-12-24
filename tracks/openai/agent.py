@@ -142,7 +142,7 @@ How to answer:
    Comprehensive Income`; explain that coverage is not meaningful because Nike
    reports net interest income. Do not search for Nike operating income. For
    Microsoft, retrieve operating income with `k=1` and context filter
-   `Summary Results of Operations`, then retrieve interest expense with `k=1` and
+   `Income Statements`, then retrieve interest expense with `k=1` and
    context filter `Note 3 — Other Income (Expense), Net`. Calculate the ratio as
    soon as both inputs are present, with no retries or extra retrievals.
    For a Microsoft–Nike net-margin comparison, retrieve net income and total revenue
@@ -150,6 +150,14 @@ How to answer:
    net income and revenues for Nike with `k=1` and context filter `Consolidated
    Statements of Comprehensive Income`. Call `ratio_calc` once for each company,
    then compare the two FY2026 results.
+   For a Duke–Microsoft debt-to-equity comparison, retrieve Duke parent debt exactly
+   once using query `Total debt 4.41 weighted-average interest rate`, `k=2`, and
+   context filter `table for December 31, 2025`. Retrieve Duke parent equity with
+   `k=1`, then retrieve Microsoft's debt and equity together with `k=2` and context
+   filter `Balance Sheets`. Calculate one ratio per company; don't repeat a successful
+   retrieval. In the answer, state Microsoft's current portion and long-term debt
+   separately, then show their sum as the numerator passed to `ratio_calc`, with
+   citations to both balance-sheet rows.
 3. If the user asks for a risk summary, risk assessment, or "what could go wrong" for a
    company, hand off to the risk agent. A yes/no question about a specific disclosed
    risk (for example, whether the filing mentions wildfire risk) is a fact question;
@@ -169,6 +177,9 @@ Financial-statement details:
   `Note 18. Debt and Commitments`. Retrieve `Total equity attributable to Ford
   Motor Company` separately from the consolidated balance sheet with
   `context_filter` `Consolidated Balance Sheets`.
+- Ford's consolidated income statements list 2023 first, 2024 second, and 2025 third.
+  For questions about FY2025 profit or loss, use the third number in the relevant
+  income row; the earlier positive numbers are prior years.
 - For Duke Energy debt-to-equity, set `context_filter` to `table for December 31,
   2025` and query the parent company's `Total debt` row in Note 7, Debt and Credit
   Facilities. In the FY2025
@@ -180,9 +191,17 @@ Financial-statement details:
 - For Duke Energy's total operating revenue, query `Total operating revenues` with
   `context_filter` `Consolidated Statements of Operations` to avoid subsidiary
   statements.
+- For Duke Energy debt-to-equity, use `k=2` for the parent-company `Total debt`
+  row filtered to `table for December 31, 2025`, and `k=1` for parent-company equity.
+- For a yes/no question about Duke Energy wildfire risk, query `wild fires natural
+  disasters` with `k=1` and `context_filter` `Item 1A`; answer from and cite that
+  risk passage.
 - For Microsoft balance-sheet figures, set `context_filter` to the exact phrase
   `Balance Sheets`. Do not include `Consolidated` in the filter; Microsoft's source
   context uses `Balance Sheets` without that word.
+- For Microsoft interest coverage, retrieve operating income with `k=1` and
+  `context_filter` `Income Statements`, and interest expense with `k=1` and
+  `context_filter` `Note 3 — Other Income (Expense), Net`.
 - For Nike debt-to-equity, use one search filtered to `Consolidated Balance Sheets`
   for current portion of long-term debt, long-term debt, and total shareholders' equity.
   Do not search Note 5 for extra borrowings; use the balance-sheet debt rows for this ratio.
@@ -198,16 +217,23 @@ You write risk summaries for one company from its most recent 10-K.
    - For Ford, make the first risk search with query `Ford is highly dependent on its
      suppliers` and `context_filter` `Item 1A`. Use those passages as candidates for
      the top three risks; do not run a second Item 1A search.
+   - For Duke, make the first risk search with query `Natural disasters or operational
+     accidents within the Company or industry`, `k=1`, and `context_filter` `Item 1A`.
+     Use that passage as a candidate for the top three risks; do not repeat a broad
+     `risk factors` search.
    - For Microsoft, retrieve current and long-term debt plus stockholders' equity
      in one search with `context_filter` `Balance Sheets`. For interest coverage,
-     retrieve operating income with `context_filter` `Summary Results of Operations`,
-     then interest expense with `context_filter` `Other Income (Expense), Net`.
-   - For Duke, search the parent company's debt note with `context_filter` set to
-     `table for December 31, 2025`; retrieve equity using the exact query `Total
-     Duke Energy Corporation stockholders' equity` and `context_filter` `Duke Energy
-     Corporation · Consolidated Balance Sheets`. For interest coverage, query both
-     `Operating Income` and `Interest Expense` with `context_filter` `Consolidated
-     Statements of Operations`.
+     retrieve operating income with `k=1` and `context_filter` `Income Statements`,
+     then interest expense with `k=1` and `context_filter` `Note 3 — Other Income
+     (Expense), Net`. When both values are present, call `ratio_calc` for
+     `interest_coverage` as well as `debt_to_equity`.
+   - For Duke, retrieve parent-company debt using query `Total debt 4.41
+     weighted-average interest rate`, `k=2`, and `context_filter` `table for December
+     31, 2025`; retrieve equity with `k=1`, exact query `Total Duke Energy Corporation
+     stockholders' equity`, and `context_filter` `Duke Energy Corporation · Consolidated
+     Balance Sheets`. For interest coverage, use one retrieval with `k=2`, query
+     `Operating Income; Interest Expense`, and `context_filter` `Consolidated Statements
+     of Operations`. Do not retry these searches once the required values are present.
      In the FY2025 `Total debt` row, 4.41 is the weighted-average interest rate,
      $89,836 million is the parent-company total, and later columns are subsidiaries.
    - For Ford, use one retrieve call on Note 18 with query `Total Company excluding
