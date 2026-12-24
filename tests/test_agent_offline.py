@@ -97,7 +97,13 @@ def test_search_cap_stops_a_looping_risk_agent():
     calls = spans(trace, "tool_call")
     assert len(calls) == MAX_SEARCHES + 2
     searched, refused = calls[:MAX_SEARCHES], calls[MAX_SEARCHES:]
-    assert all(0 < len(c["output"]["passage_ids"]) <= MAX_K for c in searched)  # k=10 is capped
+    seen = set()
+    for call in searched:
+        ids = call["output"]["passage_ids"]
+        assert len(ids) <= MAX_K  # k=10 is capped
+        assert not seen.intersection(ids)  # previously returned passages aren't sent twice
+        seen.update(ids)
+    assert searched[0]["output"]["passage_ids"]  # first search returns evidence
     assert all(c["output"].get("limit_reached") and c["output"]["passage_ids"] == [] for c in refused)
 
 
