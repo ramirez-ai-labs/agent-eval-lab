@@ -39,10 +39,12 @@ from core import tools as core_tools
 # to rephrase. Confirm on the next live run.
 MAX_SEARCHES = 5
 # Passages per search. Each passage adds about 600 tokens to every later model
-# call. In the Nov 24 Duke risk run, every passage the case needed ranked 4th or
-# better (risk factor 4, equity 3, debt 2, operating income 1), and on the
-# retrieval set Recall@4 equals Recall@5 (0.59). k=3 would have lost the risk factor.
+# call. Keep four returned passages so the Duke risk factor at rank 4 remains
+# available; search a wider pool internally and omit passages already shown.
 MAX_K = 4
+# A wider pool lets a rephrased query surface a useful passage ranked below the
+# first four on an earlier query.
+SEARCH_CANDIDATES = 12
 SEARCH_LIMIT_MESSAGE = (
     f"Search limit reached ({MAX_SEARCHES} per question). Answer with the passages you "
     "already have, and say which figures you couldn't find."
@@ -56,6 +58,7 @@ class RunContext:
     recorder: object = None
     guardrail: dict = field(default_factory=dict)
     searches: int = 0
+    seen_passage_ids: set[str] = field(default_factory=set)
 
 
 # ------------------------------------------------------------------- tools
@@ -74,9 +77,12 @@ def retrieve(ctx: RunContextWrapper[RunContext], query: str, ticker: str, k: int
     if ctx.context.searches >= MAX_SEARCHES:
         return json.dumps({"limit_reached": True, "message": SEARCH_LIMIT_MESSAGE})
     ctx.context.searches += 1
-    result = core_tools.retrieve(query, ctx.context.embed, k=max(1, min(k, MAX_K)), ticker=ticker)
+    limit = max(1, min(k, MAX_K))
+    result = core_tools.retrieve(query, ctx.context.embed, k=max(limit, SEARCH_CANDIDATES), ticker=ticker)
+    passages = [p for p in result["passages"] if p["id"] not in ctx.context.seen_passage_ids][:limit]
+    ctx.context.seen_passage_ids.update(p["id"] for p in passages)
     return json.dumps([
-        {"id": p["id"], "source": p["context"], "text": p["text"]} for p in result["passages"]
+        {"id": p["id"], "source": p["context"], "text": p["text"]} for p in passages
     ])
 
 
@@ -118,8 +124,10 @@ and Ford Motor (F, fiscal year 2025).
 
 How to answer:
 1. For any fact about a company, call `retrieve` with that company's ticker. If the
-   passages don't contain what you need, search again with different wording, such as
-   the exact line-item name a balance sheet would use.
+   passages don't contain what you need, make one short, targeted search using the
+   exact line-item name or table title. Avoid stuffing several unrelated rows into
+   one query. A repeated result adds no evidence; if a search returns no new
+   passages, answer from the evidence already retrieved or state what is missing.
 2. For any ratio, find the inputs with `retrieve`, then call `ratio_calc`. Never do the
    ratio math yourself.
 3. If the user asks for a risk summary, risk assessment, or "what could go wrong" for a
@@ -131,20 +139,34 @@ How to answer:
 6. If the filings don't contain the answer (for example today's stock price), say so.
 7. Never recommend buying, selling, or holding a security.
 
+Financial-statement details:
+- Ford's consolidated balance sheets list December 31, 2024 first and 2025 second.
+  For FY2025, use the second number in those rows. For Ford debt-to-equity, use the
+  FY2025 segment totals: `Total Company excluding Ford Credit` plus `Total Ford
+  Credit`, divided by `Total equity attributable to Ford Motor Company`.
+- For Duke Energy debt-to-equity, prefer the `Total debt` row in Note 7, Debt and
+  Credit Facilities, and `Total Duke Energy Corporation stockholders' equity`.
+  Search the Duke Energy Corporation table, not a subsidiary's statements.
+
 {FORMULAS}"""
 
 RISK_INSTRUCTIONS = f"""\
 You write risk summaries for one company from its most recent 10-K.
 
 1. Call `retrieve` for the company's risk factors (Item 1A) and its debt and liquidity.
-   You have at most {MAX_SEARCHES} searches, so search by line-item name:
-   - debt: "Notes payable and commercial paper" finds the debt note, whose
-     "Total debt" row is total debt. Balance sheets have no "Total debt" line, so a
-     search for "total debt" alone usually misses them.
-   - equity: search "stockholders' equity", or the line with the company's name in
-     it, such as "Total Duke Energy Corporation stockholders' equity". A search for
-     "Total shareholders' equity" misses it.
-   - the income statement: "Operating Income" and "Interest Expense"
+   You have at most {MAX_SEARCHES} searches, so use one short query per statement:
+   - For Microsoft and Nike debt, search "Notes payable and commercial paper";
+     the debt note's "Total debt" row is the total. Search the equity row by its
+     exact label and company name.
+   - For Duke, search Note 7, Debt and Credit Facilities for the parent company's
+     `Total debt` row, and the parent balance-sheet row `Total Duke Energy
+     Corporation stockholders' equity`. Do not use a subsidiary's statements.
+   - For Ford, use the FY2025 segment-summary rows "Total Company excluding Ford
+     Credit", "Total Ford Credit", and "Total equity attributable to Ford Motor
+     Company" together. Do not mix columns from separate balance-sheet rows. Ford
+     balance sheets list 2024 first and 2025 second; use the second column.
+   - When you need both operating income and interest expense, search those two
+     exact line-item names in one query.
    A debt note can have one table per year, and a passage may not say which year it
    shows. If you find two "Total debt" rows with different values, they are different
    years: say which one you used and that its year is uncertain. Don't guess.
