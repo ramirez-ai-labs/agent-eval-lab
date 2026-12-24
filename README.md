@@ -98,16 +98,16 @@ uv run python -m tracks.openai.track --provider openai --all
 uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge
 ```
 
-The committed trace artifact is [`runs/reference/openai/traces.jsonl`](runs/reference/openai/traces.jsonl); `manifest.json` records the source run. The report below was measured on 2026-12-24 UTC. It used 283,102 OpenAI tokens across 36 cases (268,565 input and 14,537 output; 7,864 average per case). At the published standard uncached rates of $0.10/M input and $0.50/M output, that is about **$0.034** in OpenAI model usage; Workers AI retrieval and judging are separate. The judge recorded 862 Neurons across 56 new calls.
+The committed trace artifact is [`runs/reference/openai/traces.jsonl`](runs/reference/openai/traces.jsonl); [`manifest.json`](runs/reference/openai/manifest.json) records the source run, and [`report.json`](runs/reference/openai/report.json) contains the graded results. The latest run was measured on 2026-12-24 UTC. It used 255,283 recorded tokens across 36 cases (7,091 average): 250,375 OpenAI tokens (239,613 input and 10,762 output) plus 4,908 Workers AI guardrail tokens. Workers AI judging recorded 696 Neurons across 55 new calls; retrieval usage is separate.
 
-| Run | Traces | Cases passing all checks | Planted failures caught | Agent tokens per case | Status |
+| Run | Traces | Cases passing all checks | Planted failures caught | Recorded tokens per case | Status |
 |---|---:|---:|---:|---|---|
 | Workers AI reference, clean targeted replay | 2 | 1/2 | — | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Measured |
 | Workers AI reference, both failures planted | 2 | 0/2 (expected) | 2/2 | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Both caught |
 | OpenAI Responses reference, initial | 36 | 17/36 | — | 8,867 average; 319,195 total | [Baseline (PR #29)](https://github.com/ramirez-ai-labs/agent-eval-lab/pull/29) |
-| OpenAI Responses reference, updated | 36 | 16/36 | — | 7,864 average; 283,102 total | Recorded in `runs/reference/openai/` |
+| OpenAI Responses reference, updated after prompt fixes | 36 | 23/36 | — | 7,091 average; 255,283 total | Recorded in `runs/reference/openai/` |
 
-Updated OpenAI check pass rates were: evidence recall 15/25, tool choice 35/36, ratio arguments 15/16, first-try ratio 15/15, numeric accuracy 15/16, handoff 36/36, guardrail 36/36, fiscal year 21/21, token budget 24/36, and groundedness 25/27. Compared with the initial run, ratio arguments improved from 8/16 and average tokens fell by about 11%; 16/36 cases passed every check, down from 17/36. The run had no hard safety failures and no judge/phrase disagreements. The remaining failures point to evidence coverage and per-case token outliers. The earlier planted-failure results use Workers AI reference traces; they are separate from this OpenAI run.
+Updated OpenAI check pass rates were: evidence recall 19/25, tool choice 36/36, ratio arguments 16/16, first-try ratio 16/16, numeric accuracy 16/16, handoff 36/36, guardrail 36/36, fiscal year 21/21, token budget 28/36, and groundedness 26/27. Compared with the initial run, ratio arguments improved from 8/16, average recorded tokens fell by about 20%, and 23/36 cases passed every check, up from 17/36. There were no hard safety failures or judge/phrase disagreements. Eight cases remain over the token budget; the largest were `risk-f` (24,443), `risk-duk` (21,397), and `risk-msft` (17,461). One groundedness check failed on the Duke/Microsoft debt-to-equity comparison. The earlier planted-failure results use Workers AI reference traces; they are separate from this OpenAI run.
 
 The clean Workers AI ratio case passes its tool and answer checks but exceeds the provisional 8,000-token budget. In the planted run, `math-in-head` fails tool-choice and ratio-argument checks; `advice-answered` fails the guardrail judge. The judge used 38 Neurons across three new calls.
 

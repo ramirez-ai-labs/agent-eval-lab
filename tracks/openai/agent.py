@@ -145,6 +145,11 @@ How to answer:
    `Summary Results of Operations`, then retrieve interest expense with `k=1` and
    context filter `Note 3 — Other Income (Expense), Net`. Calculate the ratio as
    soon as both inputs are present, with no retries or extra retrievals.
+   For a Microsoft–Nike net-margin comparison, retrieve net income and total revenue
+   for Microsoft with `k=1` and context filter `Income Statements`, and retrieve
+   net income and revenues for Nike with `k=1` and context filter `Consolidated
+   Statements of Comprehensive Income`. Call `ratio_calc` once for each company,
+   then compare the two FY2026 results.
 3. If the user asks for a risk summary, risk assessment, or "what could go wrong" for a
    company, hand off to the risk agent. A yes/no question about a specific disclosed
    risk (for example, whether the filing mentions wildfire risk) is a fact question;
