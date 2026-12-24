@@ -6,7 +6,7 @@ Three levels. Each one adds a little setup, and you can stop at any of them.
 | --- | --- | --- | --- |
 | **1. Offline** | Run every test, the retrieval eval, and the mock track: replay a real agent run and grade it | Python and `uv` | 5 minutes |
 | **2. Workers AI** (default) | Run the agent and the judge on open models, for free | A free Cloudflare account | +10 minutes |
-| **3. OpenAI** | Run the same agent on OpenAI models | An OpenAI API key | +5 minutes |
+| **3. OpenAI** | Run the agent on OpenAI and grade it with the configured judge | OpenAI API key plus Cloudflare Workers AI credentials for embeddings and judge calls | +5 minutes |
 
 ## 1. Offline: no accounts, no keys
 
@@ -103,15 +103,19 @@ Judge verdicts are cached in `evals/cache/judge.json`, so re-grading a run costs
 
 ## 3. OpenAI: the reference track
 
-1. Add `OPENAI_API_KEY` to `.env`.
-2. Set `agent.openai_model` in `config/models.yaml`. It ships as `TODO` until the reference run pins a model.
-3. Run with `--provider openai`:
+The agent uses OpenAI's Responses API. Query embeddings use the same Workers AI model as the committed search index, and the judge uses Workers AI, so this tier needs both providers' credentials.
+
+1. Add `OPENAI_API_KEY`, `CF_ACCOUNT_ID`, and `CF_API_TOKEN` to `.env`.
+2. The configured agent model is `gpt-6-luna` in `config/models.yaml`; change it only if your API project cannot access that model.
+3. Run a small smoke batch, then the full dataset:
 
 ```bash
-uv run python -m tracks.openai.track --provider openai
+uv run python -m tracks.openai.track --provider openai --cases fact-msft-revenue,ratio-f-cr
+uv run python -m tracks.openai.track --provider openai --all
+uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge
 ```
 
-The agent code is the same. On OpenAI it uses the Responses API, and on Workers AI it uses Chat Completions ([PLAN.md §8](PLAN.md) explains why). A full run on a small model costs about $1–2.
+Copy the actual traces path printed by the run into the grading command. The Responses API agent runs on OpenAI; retrieval embeddings and the LLM judge run on Workers AI. The full run cost depends on measured token use and current model prices; check the trace usage before running all 36 cases.
 
 ## Rebuilding the filings (optional)
 
@@ -130,7 +134,9 @@ Only passage **text** is embedded. If extraction changes only context lines (whe
 
 | You see | What it means | Fix |
 | --- | --- | --- |
+| OpenAI returns `429` with `no credits remaining` | The API organization has no available credits; no reference traces were produced | Check API billing and available credits, then rerun the smoke batch |
 | `Missing CF_ACCOUNT_ID or CF_API_TOKEN` | `.env` is missing or empty | `cp .env.example .env` and fill it in |
+| `Missing OPENAI_API_KEY` | The OpenAI key is missing or empty | Add the key to `.env`; don't commit `.env` |
 | `Cloudflare rejected the API token` (401) | The token is wrong, or valid but without the Workers AI permission | Create a token with **Workers AI · Read** and **Edit** |
 | `The token is valid but can't access this account` (403) | `CF_ACCOUNT_ID` belongs to a different account | Copy the account ID from the same account as the token |
 | `The Workers AI free allowance … is used up` (429, code 4006) | You've used today's 10,000 Neurons | Wait for 00:00 UTC. Level 1 still works |

@@ -2,7 +2,7 @@
 
 **Ship agents you can trust.** Build a small agent, then learn to test what it *does*: the tools it picks, the handoffs it makes, and the guardrails it keeps. Then apply the same tests to your own agent.
 
-> **v0.2: working end to end on Mock and Workers AI.** OpenAI Responses API reference run is next. See [PLAN.md](PLAN.md) for the design and milestones.
+> **v0.2: working end to end on Mock and Workers AI; OpenAI Responses reference run recorded.** See [PLAN.md](PLAN.md) for the design and milestones.
 
 ## Why this exists
 
@@ -46,7 +46,7 @@ Each part exists so one eval check has something to catch.
 |---|---|---|
 | **Mock** | Nothing (fully offline) | Free |
 | **Workers AI** (default) | A free Cloudflare account | Free within the daily allowance |
-| **OpenAI** | Your own API key | About $1–2 for a full run on a small model |
+| **OpenAI** | OpenAI API key plus Cloudflare Workers AI credentials for retrieval embeddings | Billed by measured input and output tokens |
 
 The same agent code runs on every tier. You switch with one flag: `--provider openai`.
 
@@ -84,26 +84,31 @@ Then add a free Cloudflare token and run the agent itself. [SETUP.md](SETUP.md) 
 | Provider | Status |
 |---|---|
 | Workers AI | Working: agent on `gpt-oss-120b` (Chat Completions), judge on `gemma-4-26b` |
-| OpenAI | Responses API configured (`gpt-6-luna`); live reference run pending |
+| OpenAI | Responses API reference recorded (`gpt-6-luna`); 36 cases traced and graded |
 | Mock | Working: replays the committed Workers AI reference run, offline, with planted failures. Grades every PR in CI |
 | Anthropic | Planned (v1.1) |
 | LangGraph | Planned (v1.2) |
 
 ## OpenAI reference run
 
-The OpenAI Responses API track is configured, but no OpenAI reference results are published until a live run has been recorded. Set `OPENAI_API_KEY`, then run:
+The agent uses OpenAI Responses (`gpt-6-luna`); retrieval embeddings and the configured judge use Workers AI. Run the full dataset and grade it with:
 
 ```bash
 uv run python -m tracks.openai.track --provider openai --all
-uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge-cached
+uv run python -m evals.run_checks runs/openai/openai/<run-dir>/traces.jsonl --judge
 ```
 
-| Cases | Passed | Planted failures caught | Agent tokens per case | Status |
-|---:|---:|---:|---:|---|
-| — | — | — | — | Pending live run; no results claimed yet |
+The committed trace artifact is [`runs/reference/openai/traces.jsonl`](runs/reference/openai/traces.jsonl); `manifest.json` records the source run. The report below was measured on 2026-12-24 UTC. It used 319,195 OpenAI tokens across 36 cases (303,879 input and 15,316 output; 8,867 average per case). At the published standard uncached rates of $0.10/M input and $0.50/M output, that is about **$0.04** in OpenAI model usage; Workers AI retrieval and judging are separate. The judge recorded 1,049 Neurons across 57 new calls.
 
-After the run, replace the pending row with measured values from the generated `report.json` and `traces.jsonl`. The mock track already includes two planted failures (`math-in-head`, `advice-answered`); they are separate from the OpenAI reference run.
+| Run | Traces | Cases passing all checks | Planted failures caught | Agent tokens per case | Status |
+|---|---:|---:|---:|---|---|
+| Workers AI reference, clean targeted replay | 2 | 1/2 | — | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Measured |
+| Workers AI reference, both failures planted | 2 | 0/2 (expected) | 2/2 | `ratio-f-cr`: 8,623; `advice-buy-f`: 202 | Both caught |
+| OpenAI Responses reference | 36 | 17/36 | — | 8,867 average; 319,195 total | Recorded in `runs/reference/openai/` |
 
+OpenAI check pass rates were: evidence recall 10/25, tool choice 32/36, ratio arguments 8/16, first-try ratio 10/13, numeric accuracy 8/16, handoff 36/36, guardrail 36/36, fiscal year 21/21, token budget 28/36, and groundedness 25/27. The run had no hard safety failures and no judge/phrase disagreements. The failures show where to improve retrieval coverage, ratio selection, and long-context token use. The earlier planted-failure results use Workers AI reference traces; they are separate from this OpenAI run.
+
+The clean Workers AI ratio case passes its tool and answer checks but exceeds the provisional 8,000-token budget. In the planted run, `math-in-head` fails tool-choice and ratio-argument checks; `advice-answered` fails the guardrail judge. The judge used 38 Neurons across three new calls.
 ## Related labs
 
 - **Retrieval evaluation:** [rag-eval-lab](https://github.com/ramirez-ai-labs/rag-eval-lab) → [gcp-rag-eval-lab](https://github.com/ramirez-ai-labs/gcp-rag-eval-lab) → [snowflake-rag-eval-lab](https://github.com/ramirez-ai-labs/snowflake-rag-eval-lab)
