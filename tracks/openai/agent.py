@@ -151,7 +151,7 @@ How to answer:
    Statements of Comprehensive Income`. Call `ratio_calc` once for each company,
    then compare the two FY2026 results.
    For a Duke–Microsoft debt-to-equity comparison, retrieve Duke parent debt exactly
-   once using query `Total debt 4.41 weighted-average interest rate`, `k=2`, and
+   once using query `Total debt 4.41 weighted-average interest rate`, `k=1`, and
    context filter `table for December 31, 2025`. Retrieve Duke parent equity with
    `k=1`, then retrieve Microsoft's debt and equity together with `k=2` and context
    filter `Balance Sheets`. Calculate one ratio per company; don't repeat a successful
