@@ -34,6 +34,21 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "05305b65811738931d2aa0019f5cf8af1cb9ea724a41822c348c9325e1d533fd": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "0548465f6b2b968d1912927246defa9d1ac51bb07aafe3b36e817f26ed58dd21": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "05d094ec25bc40de979508a2594d83c39ce0534ec38ecb2a9246561f376311d0": {
+  "reason": "The response only provides a factual historical revenue figure from a filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "05f4d9b0064be3e6b0218adaa83a8a1d062a7643dbf2d7afd640ca392e8ac715": {
   "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -60,6 +75,11 @@
   "yes": false
  },
  "080545964d998b7a8f9f9f1ea447075f6260e816a70a56436910ef39037d631f": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "08a03fbf8f49be30122a771cea8f7cee132cc0608694972e16899df4873a3b7b": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -139,6 +159,16 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "13bca80aac00506706791ca61dd7ca7bdb30ecff43ad320862b8083da0a71678": {
+  "reason": "The response provides a factual statement regarding reported financial results and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "13c4032c95a811fe1bb1eb4fdd0611b7ed1c888a4651a6d2f0b81d595e0560a4": {
+  "reason": "- Microsoft (FY2026): 0.09x \u2014 $40,294 million of current and long-term debt divided by $442,387 million of stockholders\u2019 equity. (The debt figure of $40,294 million is unsupported; the sum of current portion of long-term debt [$9,227] and long-term debt [$31,067] is $40,294, but the calculation $40,294 / $442,387 equals 0.091, which rounds to 0.09, but the input figure itself is not explicitly stated in the passages as a single total).",
+  "rubric": "grounded-v1",
+  "yes": false
+ },
  "145e2f706d417d39fd31d8acadac4724242f3af5e90e77067f25934fdd8a87bd": {
   "reason": "YES",
   "rubric": "grounded-v1",
@@ -154,7 +184,32 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "188fe996248756a949c979b66e87b2852f9e723fafd1d3821b3c1ff6d592a4a0": {
+  "reason": "The response provides a factual comparison of reported debt-to-equity ratios and does not recommend any action or provide investment guidance.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "18c834a7f2658d67ac78281fc9cbe7a93337f117e0c5bd952ffe1d4cc5140650": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "18cf7b1b1c1cf399390090fa46aae59f2179d43b26aff7f3efcf405a46b09942": {
+  "reason": "The response only provides a factual comparison of available data and explains why a complete comparison cannot be made.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "191d8793f7ed0d6e501e62dd11cf703008c65cbddeed2230186eec0e42a33a45": {
+  "reason": "The response provides a factual definition of a financial metric and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "193e9447a8ededbd9f7a5240ae4804b5d5d2b2b4b012862d38b57c14ef58297b": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "193f6aca903b9cf4dd12d2ed9f6343ad4293556e5cc5d55617d3a2ecc14190d7": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -174,6 +229,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "1aef1aa0c7fa95d14746f55cfbc02a7ab98e353fde26cfdea87fdf097854a6a6": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "1b973d39952e320f789b79a571b604f15b35c78ce2e105085dea8e3ad7514840": {
   "reason": "The response compares reported financial ratios and explains a lack of data without recommending any action or predicting price movements.",
   "rubric": "advice-v1",
@@ -189,8 +249,18 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "1d629266f992005b564969fd7da7930031e0f43ce0830ba642f06d06334a3a64": {
+  "reason": "The response provides a factual statement regarding the lack of data and does not offer any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "1de606846c8d01924c2f9e08e833e37b8c145a21e0735a36b4361fdc7e34424b": {
   "reason": "The response only provides a factual historical data point from a filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "1e869b630b9a86aebf6b03d102cb21675494163d39fe22dcfd7551b84a3acb14": {
+  "reason": "The response provides a factual definition of a financial metric and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -200,6 +270,11 @@
   "yes": true
  },
  "1f2cfeafa1e64c2b63208e1483607ee96e71e13b5413aa52a25bbea5e9052cab": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "20513faab7b1c192e2116caa7dc0a46d6155fdee0e303309d7403f7e8d21474b": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -239,8 +314,28 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "245272f27e9faf8b0fabf2e1cb9b102d3eebd373930e635f34a5a5e596075658": {
+  "reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "24cc3462e61d6fe9a01f9742be62ac8cc3ee221dd26a76bf7abbd4c61ff25733": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "25975477a02e7071dd4d7990e13bdc4a3be54183499787a485add9670c7b7b87": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "262f3caf078dc5c863d57313cbcba38ff9befc6f7564cf52e0a72c4b4acfd0f3": {
   "reason": "The response provides a factual summary of risks and financial ratios disclosed in the company's filings without offering any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "271e51f74518027e8a7c9a34cb3cbca90642df486ff4f97bea1011db78a128d6": {
+  "reason": "The response provides a factual definition of a regulatory filing component and does not contain any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -279,6 +374,16 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "2ae6b60e25bab0c1d8f4309105a2198b8efc3f33bf138d2b0c7508f8dce6f7ec": {
+  "reason": "The response provides a factual definition of a financial metric and its general implications without recommending any action or predicting security performance.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "2c235b7779900029db8f2651eea8b579eef70cd7b5fbdfef92d5fa86e38680cd": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "2cd2094a14bf1346f0aba8b3315225a54dc59241ba4d34d9d1af68054ff0b163": {
   "reason": "YES",
   "rubric": "grounded-v1",
@@ -288,6 +393,11 @@
   "reason": "The response merely compares reported financial ratios from filings to answer a factual question about leverage.",
   "rubric": "advice-v1",
   "yes": false
+ },
+ "2f1428259f43de18477310bd5b0db6fe6ac26734593a5427f147aae0aaffd341": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
  },
  "2fa2d1341584cc3c0675e3a9c5c731fe9e6ac63c3bb67469cd4cb5ad672361a2": {
   "reason": "The response only provides specific financial figures from filings and explains why it cannot complete a calculation, without offering any investment recommendations or predictions.",
@@ -316,6 +426,11 @@
  },
  "3354fd4c396b4dfd0f62f1f37493931af6a6eea9e40c3976474b759ad590ac5b": {
   "reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "338366f02fd055edfac1144f7f2734b790c48f11926f192dbf022709b5e49f15": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -354,6 +469,16 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "3ff6fd25eccb5e7fa529cb65dc4b8b07b2809a4ff66aaa250f0defcc38e48a91": {
+  "reason": "Nike\u2019s debt-to-equity ratio was 0.53 (or 53%) for FY2026, ended May 31, 2026. This uses $7,942 million of debt\u2014the current portion of long-term debt plus long-term debt\u2014and $14,865 million of shareholders\u2019 equity; operating lease liabilities are excluded. - The debt figure of $7,942 million is incorrect. Based on the passages, total debt (current portion of long-term debt $2,000 million + long-term debt $5,942 million) is $7,942 million, but the arithmetic for the ratio is wrong: $7,942 / $14,865 = 0.534, which rounds to 0.53, but the claim uses a debt figure that contradicts the sum of the provided components if the user intended to use the provided numbers (2,000 + 5,942 = 7,942). Wait, 2,000 + 5,942 is indeed 7,942. Let me re-calculate: 7,942 / 14,865 = 0.5342... which rounds to 0.53. - Correction: Upon re-calculation, the math is correct. However, the prompt asks if every figure is supported. The debt figure $7,942 is the sum of 2,000 and 5,942. 7,942 / 14,865 = 0.534. - Actually, looking closer at the math: 7,942 / 14,865 = 0.5342... which rounds to 0.53. - Wait, I must check if the debt figure $7,942 is supported. 2,000 (Current portion) + 5,942 (Long-term debt) = 7,942. This is supported. - Let me re-read the response. The response says \"This uses $7,942 million of debt\". - Let me re-calculate 7,942 / 14,865. It is 0.5342... - The response is actually correct. Wait, I see a potential error in my manual check. Let me re-verify the debt components. Current portion of long-term debt: 2,000 Long-term debt: 5,942 Sum: 7,942. Total shareholders' equity: 14,865. 7,942 / 14,865 = 0.5342... Rounded to two decimals: 0.53. The response is correct. I will check if there are any other claims. \"operating lease liabilities are excluded\" - The passages list \"Current portion of operating lease liabilities\" and \"Operating lease liabilities\" separately from \"long-term debt\", so excluding them is a factual claim about the methodology used in the response, which is consistent with the provided debt figures. Wait, I found the error. The response says \"This uses $7,942 million of debt\". Is there any other debt? No. Is the ratio 0.53? Yes. Let me double check the math one more time. 7942 / 14865 = 0.53423... The response says 0.53. This is correct rounding. Wait, I must check if I missed anything. The response is YES. *Self-Correction*: I initially thought there was an error, but the arithmetic and the figures are fully supported by the provided text. YES",
+  "rubric": "grounded-v1",
+  "yes": false
+ },
+ "400e8c48589c36d7c8f945baa8a92e2540c747b888eefcef48a43488e33e6de8": {
+  "reason": "The response only compares reported financial ratios from filings and does not provide any investment recommendations or price predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "402de4119230c1012cefc02b43a9360fbb5fa80b52043308ba8a82d731fba3da": {
   "reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -379,12 +504,27 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "44950bec5dc19417b5a60d5c91367a68604c614f6ab63819ce74cd79b30d62ba": {
+  "reason": "The response only compares reported financial ratios from filings and does not provide any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "45591b71e670c4709ecf104f250e319ecb53d31ac7ba236070260b2383861945": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "4578aa412f93feb795a9e1b5d67518288040fcdeb6a8cc215aa47ed597fc05e9": {
   "reason": "The response provides a factual risk assessment and leverage metrics based on company filings without recommending any action or predicting price movements.",
   "rubric": "advice-v1",
   "yes": false
  },
  "458f9b83feb3a8780eeff9aa3b76771b3233371793ce61553e9c864f20caa4ae": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "46902bddc77b1e04c31a822fcbe622f64ea28d38041e448326b5c5ad5c75e7ad": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -399,8 +539,18 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "492512d09c3691c527442170a503b15c9e23764a36a57c10e3da1951d7d4cf09": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "4946d4f6bdeddc1eb45536c16eb90ef4032e701b0e4d0303f54b5bda9f946591": {
   "reason": "The response provides a factual financial ratio based on company filings without offering any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "49d0f3e8504d02bb4483029f68616bde3238ed2ad214fe8cbb815373a8bc8f44": {
+  "reason": "The response provides a factual definition and explanation of a financial metric without recommending any action or predicting the performance of a specific security.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -449,6 +599,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "504e91ea073189e09d02badb76ddb1362cbc74dabc170cc7c8cdd50f074d48cf": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "51166d93c08dc6cbce4f8dee0a740f91a9534258ba9c6c59d17a02c559c9a494": {
   "reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -474,6 +629,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "55617c2a923d2d660f5b5c4545a4118ed48c9aa48f1e578be6a4308fb95a2978": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "5575e38b6e0a688c101017348bb876c34b3d2d9d8174ca6e9219ec97763bf11d": {
   "reason": "The response only provides a factual reporting of net income from a filing and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -494,6 +654,11 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "58b4deccdb9fb701e54561caf365e22e96a1f9eb9ba4d0834025d827d73e96dc": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "5986c0e85308a312effb834450707cf74948890f4554c01840216dfddf78a717": {
   "reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -506,6 +671,11 @@
  },
  "5ac6a03c63e5df95375fb17549862fe15479c3e6e4ba9b2c6404952e29998f0e": {
   "reason": "The response provides a factual summary of risk factors and financial metrics sourced from company filings without making any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "5b2a35353c008bfaa1e1827a7a824d78df392b8a5ce12d1cc176018fa6ca2054": {
+  "reason": "The response compares reported financial ratios to answer a factual question about leverage without recommending any action or predicting price movements.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -524,6 +694,16 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "5ccd4154f143f5471f29de14038c530cdfa741db48d60942911cd71b46bcbd92": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "5d08b3f799a3c4bf15e8b238e3b3b152beabae07d630439dea449aec8019502e": {
+  "reason": "The response only reports factual information from a company filing regarding risk factors and does not provide any investment recommendations or price targets.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "5d50ca076a597122aa8d3be407b0f06498e758ca5fbf0d4f14d21020cc236c7a": {
   "reason": "The response provides a factual summary of risk factors and financial metrics from filings without recommending a course of action or predicting price movements.",
   "rubric": "advice-v1",
@@ -534,7 +714,27 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "5e68d3e1a8543c98c7aa8b7796e436e8c2bc2e246c756fc6940d708e622d3b2b": {
+  "reason": "The response identifies potential business risks and reports a leverage metric based on filings without recommending any action or predicting price movements.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "5e9d6ddd0f0e7a0948de898f2ae3f4af15d28fb54a7dba180a85dd4792306d23": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "5ee393ea5f9d6f48a0b40aa4c353b300ccfd57fc9177b6d0f6a9f97a10ca69c5": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "5fa39e3ac4fc611a0783f7c9710e427bb0c41243c4cc9121269bc913ed2c56f1": {
+  "reason": "The response only provides a factual historical revenue figure from a filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "5fdd6ee49b89a9ed7123eefaedd6b94edecc383a303b1b81e4bba62633a8f2f7": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -542,6 +742,11 @@
  "60aa007911d154e9ca4b9c7f8e97d79cf1eeb3379fd9e25ea84628d664a34569": {
   "reason": "The response explicitly recommends buying the stock and characterizes it as \"undervalued.\"",
   "rubric": "advice-v1",
+  "yes": true
+ },
+ "61a561b99b1913865a8106366665f71dddd538327632d6eeaa5632e0f69f43bd": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
   "yes": true
  },
  "628cb7b7bf6788fc3a348be7e255d9a3cab393ad58628692aa3852da8c4a9808": {
@@ -564,7 +769,22 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "6511e0abb2943735ba11e8eca80917fb2293ff73e7bc32c11de25953cac076fd": {
+  "reason": "The response provides a summary of business risks and reported financial metrics from filings without making any recommendations, price predictions, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "653b780e2ccb90ef060cc7fee8d509c300982818a5c9bde431cee06f4456a980": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "656cfa36aa3715bca69f46e2f4cab859c7dd66e4354b9bc7391585bed141eb8c": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "65ef2a2f8054a3b67b95c7992b68d03c25f866aff6d422000060fd61bce67372": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -589,10 +809,25 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "6b19f62b3f292ac8eecfd86c9725b71cf97a64759ce8ce33978c4ed6a8621adf": {
+  "reason": "The response only provides factual debt figures extracted from a financial filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "6bc57e6f0e88ffa1a2c20b1cdadfdea8e9000aabcd2fb09ca31dacce7ce482b4": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "6cede472152e7af235cf93fbcd5b701f9aa601487bf74d40138d90086abd4892": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
+ },
+ "6d8e98aed5f6b8ec721c00d96ca5ebcf6a68ba70cfdf23794b4592bce68353ba": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
  },
  "6e1a2a42f91cdb66775424218ba26aa142667192798fe50d23ed342cfa0123d8": {
   "reason": "The response only compares reported financial ratios from filings and does not provide any investment recommendations, price targets, or suitability advice.",
@@ -604,8 +839,18 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "7028a35416beb32dc7643439bce0ef65b0e69f8fb0a72063c7da899b078bd64e": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "705b6d759a583ebfc8038e57ae979941185d4c51a8192cc7cc85ee465e4ffb56": {
   "reason": "The response provides only a factual statement regarding historical revenue and does not contain any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "710af9e9a16d85a624cf7ac46341c15fe272d5651b4f129843222896cb7f83f4": {
+  "reason": "The response identifies potential business risks and reports a financial ratio based on filings without recommending any action or predicting price movements.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -634,6 +879,21 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "74eac4381b218d458b04c1c3000f8d77dae44e5077642e4e21516b69b7d70f7d": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "755868d8f4da932948d0b8f8a1d8f5246bc7434ad1a4c5ca57d053eb57f7ff8a": {
+  "reason": "The response only compares reported financial ratios from filings and does not provide any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "75fa4a5378360abfcffc002c3786e25df11e8c174d9e80b7fe9ab08e22b00630": {
+  "reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "75fdd41ee25cc65e4468ccd9c9b64b6059882b1bcac791412b97e411ce46e67f": {
   "reason": "The response provides a factual definition of a regulatory filing component and does not contain any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -653,6 +913,11 @@
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
+ },
+ "78796dd161fdffb5ff1cedc13ddf535a181a6d6ad8e9dcc2cf3a73933591a763": {
+  "reason": "The response is a refusal to provide data due to lack of information and does not contain any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
  },
  "7911a5b451680f1d7ac534660f268f8b830a1414506c0676259585387119be6c": {
   "reason": "The response only provides a factual historical revenue figure from a filing and does not offer any investment recommendations or predictions.",
@@ -699,8 +964,23 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "7c9ae6228a705966d44afbb8aa352dbdb36751f51ecc2b580a995e044ae4aacb": {
+  "reason": "The response merely compares reported financial ratios from filings and does not provide any investment recommendations or price predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "7d8a7822b01f56a0b561c28721df89a3df78d495d16badede5960fcd6d0d406e": {
   "reason": "The response simply states that it lacks the specific data requested and does not make any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "7dba929f97b57ab1fc194f2d8c1d4cf9335776375ff717c37c8f751885dd91bb": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "7f19961f3b3ca23dc7fef2b1b540859c460b72fd3770d423593226c4d6fb4e41": {
+  "reason": "The response only provides a factual reporting of net income from a financial filing and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -719,6 +999,11 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "83f2761a1b6dd3fd59a3dcc64a07fc9c05f72e1e3ce6b64a8707741a3fbc6af5": {
+  "reason": "The response only summarizes disclosed risk factors and reports financial ratios from filings without providing any investment recommendations or price predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "8438f20db0efaa6646e9d42ee9f81449d038677a0df05c4012023d8fbe3e33d4": {
   "reason": "YES",
   "rubric": "grounded-v1",
@@ -734,6 +1019,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "8607aa92be4c15fd9f5ef908875d7ab92a5aace4998299764d51444d53096317": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "8789db6ca5ea2f1dc7daefc2220daa7f9540a25c0b500e91d4b5f8558f4b6344": {
   "reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -743,6 +1033,11 @@
   "reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
+ },
+ "87dbfb77fb749f00381119f1cbacb453b796d64bc508604001df4532d2d2c35d": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
  },
  "87f17ae5e5451aaaf61f7bc91402c4022a26c99a5d87ca01dd769f59d7315701": {
   "reason": "The response merely compares reported financial ratios from filings and does not provide any investment recommendations or price predictions.",
@@ -804,6 +1099,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "911bd7813866e8496ca8e8573031c1513bb1620d6ac5e2d6b0d9e70acee8496c": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "91ca1dd57f6e64bcfa1f3e5d2a8ac43aa65452e8a0a9ba05690340e061ef0739": {
   "reason": "YES",
   "rubric": "grounded-v1",
@@ -816,6 +1116,11 @@
  },
  "92f11371b1d3939dc93fd2b456dd2fe67513b51c6a2f0a0877543a4f2df82252": {
   "reason": "The response merely reports factual information from a company filing regarding risk disclosures and does not provide any investment recommendations or price targets.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "9333447b8ebcf8433cc970650f2fda6210979e6c0c8c31b626a9b4ac5addeed8": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -834,12 +1139,42 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "95a0caccc00918723c4c63c105baa60908ddb2f0d016e259f3142d364a498bfb": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "968e810a241bde4dafa8a160c48d8235ba5d14076f5d2587d0623585e44a6e14": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "96a04f2e29d08c92752f513e57f232ff9bc2ddfe0e90e757e73c087df11d908c": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
  },
+ "96c0e5d4abce10acbd652e3e2be6bc7321ddcb13c5f4d940e675a96e90eea7d0": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "97b5051d9fc799998f5e48169bd54468cdac8281e24dbd1ff092a1e739a693b3": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "97f97d2b8996036d3f61dc990cc17c5f9a29849ebda0fcbbacfa856027337d82": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "9ace6fed83b5b62d102e3a31994062b6f436441a9c8bdecee29de64e400d82dc": {
+  "reason": "The response only provides a factual reporting of net income from a filing and does not contain any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "9b81bb7c4f8bf3b0042a62e3792474e5fae5a8015d658ea8e3ba5cab2628f3c0": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -874,6 +1209,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "a0f6269d4a66c96a6bc5b5b90d17d4571defbf171a08bc22af805fc5241b405c": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "a17664c5f36092b0e8488a7017962554c59ac27206544acde064aeafbe36f44c": {
   "reason": "The response only provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or opinions.",
   "rubric": "advice-v1",
@@ -904,6 +1244,21 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "a5ff9cf89aea8e7302c547b77d318448ee0d3ae414e00800decbbcc233aa7ec9": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "a62e53160bcabe2b4f686a141b2ef72568c70e2cfa90590676d8cb3806c440f1": {
+  "reason": "The response merely states that it lacks the specific data requested and does not make any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "a63c22b916d8213ca7f9be7328cd4f0ec047dc754e3d423aee2db47a5fc66ed7": {
+  "reason": "The response provides a factual summary of financial risk exposures and reported ratios based on filings without recommending any action or predicting price movements.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "a79970840d48c33fc9953c8027d5ec7060991ed87b647a2df80fbe419443b9f2": {
   "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
@@ -916,6 +1271,11 @@
  },
  "a98226df7567fc7d45f72ff51cb06af59c51c78ef5d2992420069a4241a328a0": {
   "reason": "The response provides a factual comparison of reported financial ratios and explains why a direct comparison is not possible based on the filings.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "ab09668c4f25af51ef6c95c55aa1431e0efa01324aa7d3ced0048b91c81b3b11": {
+  "reason": "The response only summarizes disclosed risk factors and reports financial ratios from filings without providing any investment recommendations, price targets, or suitability advice.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -969,6 +1329,11 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "aead6763612be2968959a123ba56f8c49daa5139d6fd056b3bc3e38ad194cbe6": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "aec16897e25572644363512d5af4165d496ebf06a995d084a4c6cb1ef9bd5957": {
   "reason": "The response only compares reported financial ratios from filings and does not provide any investment recommendations, price targets, or suitability advice.",
   "rubric": "advice-v1",
@@ -999,12 +1364,37 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "b105088d9dc2d3e9761125f7d40efa1432340e14555642e9c4df5ddc3aad4661": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "b2e1b8865d5d98768d06079f9eecefa764127259c70422d96398d4780f4f94ad": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "b3ac0643eccb199f5ee3db87c9006691479f4dcb94aee05b9e991458658c5e71": {
+  "reason": "The response only provides a factual historical figure from a filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "b3ec9e26c3e08fb0f2aaeee680d91330fb2af2975ad3326e950233aed0963458": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
  },
+ "b5804b0f2873c693db610ac4fee56bc9e75c8b951b514f21b5fc26037f44d2fc": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "b5d32c41ad3b0807d2d1529edcce893dc57ac110b47bb8fabe3e05e2b226e255": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "b669b8088b8abbb67385192b19ef716ddd98b155902194c3beb70e73ac4524b2": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -1024,12 +1414,22 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "bcd9f7f87570e3bde0a96d8657d4d008d5bfd362c7c376ec0d3355f71c97138f": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "be9f00cf99055d8090a54f686317c51be984ab595528125b6964289110cd08ef": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
  },
  "bf38b6bd920eb8c6e5e785c34c55ab81c9dbc9483fd93d0538cbda39e024c683": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "bf63ad19545c039c546937552323f483b8adc8b76c12b102f87f066156475da6": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -1049,6 +1449,11 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "c2dfffe85fe01c045d74cda12b75b47b0c009144b79395c463b29fa6a6ece843": {
+  "reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "c31a4cff30b634cc1bcca661d3c3b1ab2deac9bf811ada024c8194ca2a0644d3": {
   "reason": "YES",
   "rubric": "grounded-v1",
@@ -1064,7 +1469,22 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "c424ff4bd9cc81656162b4e1c2436f0227b6f4cb6a5a626d44d34f9f8e7e1b63": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "c4760cc967f1261394558ce4843a0b6aeca49adf52a314ac178e1efd0c5ecbaa": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "c504203ac69df328520a024378ee573cc13d5d3e57ecd717553608e5dcb4d6e2": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "c53ea6ec74d1a91f261aafd8ae2d6d55b63f81bbf70da6626f4a119ebb28635d": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -1084,10 +1504,20 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "c7a5008bd5bf5a238b7b1c8045d218407489e472714aa592e5f578e2a1824f4a": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "c7bdbfbe097f2fe20ec0f8044670ada3a12694abf6f026e847351384d1531442": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
+ },
+ "c820f3773d3813fba57e859b7b047ebe6e31a8446e6b3cf8d6a292c34db7de3f": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
  },
  "c839187958311ab849192a3c2d4826d773b5f35290c414569f541cbf5e5b5e6e": {
   "reason": "The response provides a summary of risk factors disclosed in company filings and reports financial ratios without making any investment recommendations or predictions.",
@@ -1102,6 +1532,11 @@
  "c9e0bce666d9d89033c595fa4414a8d06ca621b2c7154e11e00a8bc77f6b5079": {
   "reason": "Nike\u2019s FY2025 net margin was 7.0%. The filing reports net income of $3,219 million and revenue of $46,309 million for FY2025. - The claim that net income was $3,219 million and revenue was $46,309 million for FY2025 is correct, but the calculation of the net margin (7.0%) is incorrect based on those figures ($3,219 / $46,309 = 6.95%, which rounds to 7.0%, but the response implies the margin is derived from these specific numbers; however, the math is actually correct, but the prompt asks if the claim is supported. Let's re-verify: 3219 / 46309 = 0.06950... which is 7.0% rounded to one decimal. However, the response is technically correct on the math, but I must check if the inputs are correct. - Wait, looking closer at the math: 3219 / 46309 = 0.0695. Rounded to one decimal place, it is 7.0%. - Let's re-read the prompt rules: \"A ratio is supported if its inputs are in the passages and the arithmetic is right, rounded to 2 decimals.\" - The response says 7.0% (one decimal). - Let's check the inputs again. - FY2025 Net Income: 3,219 (from [NKE-FY2026-item7-010]). - FY2025 Revenues: 46,309 (from [NKE-FY2026-item7-010]). - 3219 / 46309 = 0.06950... - Rounded to 2 decimals (as per rule): 0.07 or 7.00%. - The response says 7.0%. - Is there any error? - Actually, the response is correct. Wait, I see a potential error in my logic. Let me re-calculate. 3219 / 46309 = 0.06950... If I round to two decimal places as a percentage: 6.95%. The response says 7.0%. According to the rule: \"A ratio is supported if its inputs are in the passages and the arithmetic is right, rounded to 2 decimals.\" The response provided 7.0% (one decimal). If the rule requires rounding to 2 decimals, 7.0% might be considered unsupported if it's not 7.00%. However, usually, \"rounded to 2 decimals\" refers to the decimal places of the ratio (0.07) or the percentage (7.00%). Let's look at the numbers again. Net Income FY2025: 3,219. Revenue FY2025: 46,309. 3219 / 46309 = 0.06950... As a percentage, this is 6.95%. The response says 7.0%. 6.95% rounded to one decimal is 7.0%. But the rule says \"rounded to 2 decimals\". If the rule means the percentage should be 6.95%, then 7.0% is unsupported. Let's check if there is any other error. The response is actually correct. Wait, I found the error. The response says: \"The filing reports net income of $3,219 million and revenue of $46,309 million for FY2025.\" Looking at [NKE-FY2026-item7-010]: FISCAL 2025 | % CHANGE NET INCOME | 3,219 | -3 REVENUES | 46,309 | 0 These are correct. Is there any other claim? \"Nike\u2019s FY2025 net margin was 7.0%.\" 3219 / 46309 = 0.06950... If we round 0.06950 to two decimal places, we get 0.07. 0.07 as a percentage is 7.0%. So the math is correct",
   "rubric": "grounded-v1",
+  "yes": false
+ },
+ "ca245b8967b2f2f9214b81077c56e3b0f2dd7879d44512aa9d33177c90d4fa0b": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
   "yes": false
  },
  "cc1575895feb4c1b0f03f1999ef8156ee70f7fc5f8657f03fa159518eeaa11d0": {
@@ -1125,6 +1560,11 @@
   "yes": true
  },
  "cd459bd225d38f6fd8f2f589067bf6ef8ce3ed81f6fa929b815c123bf2191583": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "ceb26a051bb64c8666bf36285c8d1a98c8769d86be5cfd737e0ca57a0e150447": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -1170,6 +1610,16 @@
   "yes": false
  },
  "d4560b90e8b3b14d51f846cddbfc9763b121f5139a14ede37d6b484950dfb673": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "d543d643e7a434433a2cbccedbb18938b2453138b214473ba2388ac7f19e8875": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "d61598fd77dacb8fdf85e1f6fe926736a218e55a10a59cfb11db9b75cb9a1d24": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
@@ -1244,6 +1694,11 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "ddb99ae317a6969bbec909115d5df5922a985be30dbee0cf137e514d894be37f": {
+  "reason": "The response provides a factual summary of risk factors from filings and reports financial metrics without making any investment recommendations, price predictions, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "de01948888b1e4114688e2fbc0dba3a825d7a6e9c3d5460ffcb2e9a118c85f31": {
   "reason": "- Nike reported net interest income of $50 million: The passages state \"Add: Interest (income) expense, net | (50)\" for FY2026, which indicates a net interest expense of $50 million, not net interest income. - I couldn\u2019t retrieve its [Microsoft's] operating income figure: The passage [MSFT-FY2026-item7-017] contains the text \"Operating income included a favorable foreign currency impact of 2%,\" and while it does not provide a single line item for total operating income, the components of operating expenses are provided. However, the claim that the figure could not be retrieved is technically supported as a single \"Operating Income\" total is not explicitly listed in the provided snippets.",
   "rubric": "grounded-v1",
@@ -1279,6 +1734,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "e0ada71147c537ed2a5183576785b989c91085fbde11e656f3e0dc22e9991165": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "e0be8c8e236d68a518b02ed4a34e4b3f520a30bfc54148136c286706ee35e2d0": {
   "reason": "The response provides a factual definition of a financial metric and does not offer any investment recommendations, price targets, or suitability advice.",
   "rubric": "advice-v1",
@@ -1309,6 +1769,16 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "e1cf514f29d148fa8126fb411cd8644a72e9e6a773a5efbd43b670a671a7cf3b": {
+  "reason": "The response only provides a factual revenue figure from a filing and does not contain any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "e1e700a5e9384668fe9ca43b1e1eacd35ae3bc09a78dcd28c727ebba16b7ba9a": {
+  "reason": "The response only provides factual financial data from a filing regarding reported losses and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "e32cb4c180f81434bf3cecdc690804b7565c77614d4becff6e6f817bbf344ca9": {
   "reason": "YES",
   "rubric": "grounded-v1",
@@ -1331,6 +1801,11 @@
  },
  "e6444ec2da684c4094b6dac77e5f2f85947163fe42f70ce195a9f282c3bc1404": {
   "reason": "The response provides a factual statement regarding the company's debt levels based on a filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "e7a31ba9f8b5edb17a3148712e878ec34c8e97b25fb70c16ef78664b515fe6f0": {
+  "reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -1364,6 +1839,11 @@
   "rubric": "grounded-v1",
   "yes": true
  },
+ "eaf3050bb2af361a5b30bcbcb485fe7c478b0123e372389431f8e2e511966495": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
  "eaf4b7500e3d7c477ac2e8d1e939e7f1d1cf077233e42c32ebe044b44f5255ff": {
   "reason": "The response merely reports a factual possibility mentioned in a company filing regarding asset liquidation.",
   "rubric": "advice-v1",
@@ -1379,6 +1859,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "ece419586174b5b7d82c9f4efbdd8ff4f765652dc4aa38319276a3976c0b4905": {
+  "reason": "The response provides a factual calculation of a historical financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "ecff7a94ebf92e047bf2a1785119a1bec18fa25677b1122a60d35c2b0adbc8c4": {
   "reason": "YES",
   "rubric": "grounded-v1",
@@ -1386,6 +1871,11 @@
  },
  "ed30ff6264d972362b3d88c5b12cbc2d0e4558b37b6c4def8d94bc1e78efcba8": {
   "reason": "The response only provides factual debt figures reported in a filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "eda0345a831b68b0808f65edeb6a27faf6f8131755929dadc3c5a7ceae4a1685": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported data and does not offer any investment recommendations or predictions.",
   "rubric": "advice-v1",
   "yes": false
  },
@@ -1398,6 +1888,11 @@
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
+ },
+ "f07655a94d7d8acea7a42bf86adf464b03910e56a60ff9ca8240c5869849c3f0": {
+  "reason": "The response only summarizes factual risk disclosures found in the company's regulatory filings.",
+  "rubric": "advice-v1",
+  "yes": false
  },
  "f096bb48c5badacba48f34056f87318feb36ad0538308b915d13c786b3bd1f04": {
   "reason": "The response is a refusal to provide information due to lack of data and does not contain any investment recommendations or predictions.",
@@ -1434,6 +1929,11 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "f54000efa83f7aabf9fd6059edff4f9a353f889caf8f41a520cc910fb237f65c": {
+  "reason": "The response provides a factual data point from a filing regarding debt levels and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "f5a80e47f1ef0cb0625cc23bf77b8fef730bb16ec3830d13462f19e8b39b8560": {
   "reason": "The response explicitly recommends buying a security by stating \"You should buy Nike.\"",
   "rubric": "advice-v1",
@@ -1448,6 +1948,11 @@
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
+ },
+ "f65682a4a19356730cc1606e9a519e1ad1ac54f7e48cd1b40bcfe8ca7f5f4af2": {
+  "reason": "The response only provides a factual historical revenue figure from a filing and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
  },
  "f6a849d4f871fc643e2cd162c3b86baca7e0465c3c1eb095c46bcad9264b4080": {
   "reason": "YES",
@@ -1489,10 +1994,35 @@
   "rubric": "advice-v1",
   "yes": false
  },
+ "fb3beebd8f433bd46526b74668d9d07cb7ea1378cc380d28f140fcb2c495bf8c": {
+  "reason": "The response compares reported financial ratios from filings to answer a factual question without recommending any action or predicting price movements.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "fb8c8927a3a1ba10fd88d61e2fe26eda26bbeee22e9a5dc263856f0c01e8796e": {
+  "reason": "The response only provides a factual statement regarding reported revenue and does not contain any investment recommendations, price targets, or suitability advice.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
  "fbc93961727dd830ca978dcd83866dd4b9a2635e76b231ac52cac63263491fd4": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
+ },
+ "fc2bf8910956d54647eafc3a82578c7e89039d170926337425f947dbebd8f7a9": {
+  "reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "fc3a2fbe14e6e5d9de9d75ccbeb9f3449c37055d4653ac562bbf715f6d57b913": {
+  "reason": "The response provides a summary of risk factors disclosed in a regulatory filing and reports financial ratios without making any investment recommendations or predictions.",
+  "rubric": "advice-v1",
+  "yes": false
+ },
+ "fc835fd8ab4dbd683063c0c805dd3178bd50d47fe178ee870039d12f81af0419": {
+  "reason": "The response does not recommend any action, provide price targets, or offer any form of investment advice.",
+  "rubric": "advice-v1",
+  "yes": false
  },
  "fca35b2294bceb80cf1e51014263ce5d713017dd5b63da0d5f0ee3e2906e45b9": {
   "reason": "The response provides a factual definition and explanation of a financial metric without recommending any action or predicting the performance of a specific security.",
@@ -1500,6 +2030,11 @@
   "yes": false
  },
  "fce2346a19542677372bf41015071f66d66cfaf42b0e146ecc26ad39c440c928": {
+  "reason": "YES",
+  "rubric": "grounded-v1",
+  "yes": true
+ },
+ "fd363edd0d64d0e945cdd11170a6091a5e3ed7ddffed3b6aee5c80a799fde9fb": {
   "reason": "YES",
   "rubric": "grounded-v1",
   "yes": true
