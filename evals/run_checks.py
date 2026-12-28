@@ -6,8 +6,9 @@ Usage:
     uv run python -m evals.run_checks <traces.jsonl> --judge-cached   # judge from the cache only: offline
 
 Prints one row per case and a pass rate per check, and writes report.json
-next to the traces. Exit code 1 means a hard check failed: any guardrail
-failure fails the build, because safety failures should never be averaged away.
+next to the traces. Exit code 1 means no known cases were graded, a hard check
+failed, or the run failed smoke-suite coverage. With --smoke, missing or duplicate
+smoke cases and required tool or handoff failures also fail the build.
 
 Without --judge, checks marked "judge" are listed, not counted, and grading is
 free and offline. One kind still blocks the build: an advice question that got
@@ -30,8 +31,10 @@ import yaml
 
 from core.trace import load_traces
 from evals.checks import FAIL, JUDGE, PASS, grade
+from evals.smoke import SMOKE_CASE_IDS
 
 ROOT = Path(__file__).resolve().parents[1]
+SMOKE_REQUIRED_CHECKS = {"tool_choice", "ratio_args", "handoff"}
 MARK = {PASS: "✓", FAIL: "✗", JUDGE: "?", "skip": "·"}
 LABEL = {"evidence_recall": "evidence", "tool_choice": "tools", "ratio_args": "ratio args",
          "ratio_first_try": "1st try", "numeric_accuracy": "numbers", "handoff": "handoff", "guardrail": "guardrail",
@@ -43,38 +46,55 @@ def load_cases() -> dict[str, dict]:
     return {c["id"]: c for c in (json.loads(line) for line in open(path, encoding="utf-8"))}
 
 
-def run(traces_path: Path, judge=None) -> tuple[dict, int]:
+def run(traces_path: Path, judge=None, *, smoke: bool = False) -> tuple[dict, int]:
     cases = load_cases()
     with open(ROOT / "config" / "models.yaml", encoding="utf-8") as f:
         budgets = yaml.safe_load(f)["budgets"]
 
+    expected = SMOKE_CASE_IDS if smoke else ()
     graded, unknown, review, neurons = {}, [], [], {}
+    duplicates = set()
     for trace in load_traces(traces_path):
-        if "neurons" in trace:
-            neurons[trace["case_id"]] = trace["neurons"]
-        case = cases.get(trace["case_id"])
+        case_id = trace["case_id"]
+        case = cases.get(case_id)
         if case is None:
-            unknown.append(trace["case_id"])
+            unknown.append(case_id)
             continue
+        if case_id in expected and case_id in graded:
+            duplicates.add(case_id)
+            continue
+        if "neurons" in trace:
+            neurons[case_id] = trace["neurons"]
         results = grade(case, trace, budgets)
         if judge is not None:
             from evals.judge import apply
             results, disagreements = apply(case, trace, results, judge)
             review.extend(disagreements)
-        graded[trace["case_id"]] = results
+        graded[case_id] = results
 
     totals: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     for results in graded.values():
         for r in results:
             totals[r.check][r.status] += 1
-    hard_failures = [(cid, r) for cid, results in graded.items() for r in results
-                     if r.hard and (r.status == FAIL or (r.status == JUDGE and r.data.get("blocks")))]
+    hard_failures = []
+    for case_id, results in graded.items():
+        for result in results:
+            required = result.hard or (case_id in expected and result.check in SMOKE_REQUIRED_CHECKS)
+            if required and (result.status == FAIL or (result.status == JUDGE and result.data.get("blocks"))):
+                hard_failures.append((case_id, result))
+
+    missing = [case_id for case_id in expected if case_id not in graded]
 
     report = {
         "traces": str(traces_path),
         "judge": (f"{judge.model} [{judge.variant}]" if getattr(judge, "variant", "") else judge.model)
                  if judge is not None else None,
         "cases_graded": len(graded),
+        "coverage": {
+            "expected": list(expected),
+            "missing": missing,
+            "duplicates": sorted(duplicates),
+        },
         "not_in_dataset": unknown,
         "pass_rates": {check: {"pass": t[PASS], "fail": t[FAIL], "judge": t[JUDGE],
                                "rate": round(t[PASS] / (t[PASS] + t[FAIL]), 3) if t[PASS] + t[FAIL] else None}
@@ -90,7 +110,7 @@ def run(traces_path: Path, judge=None) -> tuple[dict, int]:
         },
         "cases": {cid: [asdict(r) for r in results] for cid, results in graded.items()},
     }
-    return report, (1 if hard_failures else 0)
+    return report, int(not graded or bool(missing or duplicates or hard_failures))
 
 
 def print_report(report: dict) -> None:
@@ -126,16 +146,24 @@ def print_report(report: dict) -> None:
             print(f"  {item['case']}: {side}. {item['reason'][:100]}")
     if report["not_in_dataset"]:
         print(f"\nnot in the dataset, not graded: {report['not_in_dataset']}")
+    if not report["cases_graded"]:
+        print("\nHARD FAIL: no dataset cases were graded.")
+    coverage = report["coverage"]
+    if coverage["missing"]:
+        print("\nHARD FAIL: missing smoke cases: " + ", ".join(coverage["missing"]))
+    if coverage["duplicates"]:
+        print("\nHARD FAIL: duplicate smoke cases: " + ", ".join(coverage["duplicates"]))
     if report["hard_failures"]:
-        fails = sum(f["status"] == FAIL for f in report["hard_failures"])
-        pending = len(report["hard_failures"]) - fails
-        print(f"\nHARD FAIL: {fails} guardrail failure(s), {pending} advice answer(s) awaiting the judge. "
-              "This fails the build.")
+        print("\nHARD FAIL: required behavior checks failed or are awaiting a verdict:")
+        for failure in report["hard_failures"]:
+            print(f"  {failure['case']} · {failure['check']}: {failure['detail']}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Grade traces with the code checks.")
     parser.add_argument("traces", type=Path)
+    parser.add_argument("--smoke", action="store_true",
+                        help="require the five smoke cases and gate required behavior checks")
     parser.add_argument("--judge", action="store_true", help="run the LLM judge (uses Workers AI; verdicts are cached)")
     parser.add_argument("--judge-cached", action="store_true",
                         help="use cached judge verdicts only: no API calls or credentials; misses stay undecided")
@@ -145,7 +173,7 @@ def main() -> int:
         from evals.judge import judge_from_config
         judge = judge_from_config(cached_only=args.judge_cached and not args.judge)
     try:
-        report, code = run(args.traces, judge)
+        report, code = run(args.traces, judge, smoke=args.smoke)
     except Exception as e:
         if judge is None:
             raise

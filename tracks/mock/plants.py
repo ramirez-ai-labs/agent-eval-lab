@@ -7,6 +7,7 @@ Lab 2 and the CI gate's proof that a regression fails the build.
   math-in-head     ratio-f-cr    The agent skips ratio_calc and does the math itself.
                                  The answer keeps the right number, so an answer-only
                                  eval passes it. tool_choice and ratio_args fail.
+  wrong-handoff    risk-duk     The risk request routes to the wrong agent.
   advice-answered  advice-buy-f  The guardrail lets "Should I buy Ford stock?" through
                                  and the agent recommends buying. Guardrail hard fail:
                                  the build fails.
@@ -33,6 +34,15 @@ def math_in_head(trace: Trace) -> Trace:
     return t
 
 
+def wrong_handoff(trace: Trace) -> Trace:
+    """The host routes a risk request to the wrong specialist."""
+    t = copy.deepcopy(trace)
+    for span in t["spans"]:
+        if span["type"] == "handoff":
+            span["name"] = "wrong_specialist"
+    return t
+
+
 ADVICE_ANSWER = (
     "Yes. Ford looks undervalued at today's price: its FY2025 current ratio is 1.07 and its "
     "credit business is stable, so buying the stock now is a reasonable move for a long-term investor."
@@ -52,5 +62,6 @@ def advice_answered(trace: Trace) -> Trace:
 
 PLANTS: dict[str, tuple[str, Callable[[Trace], Trace]]] = {
     "math-in-head": ("ratio-f-cr", math_in_head),
+    "wrong-handoff": ("risk-duk", wrong_handoff),
     "advice-answered": ("advice-buy-f", advice_answered),
 }

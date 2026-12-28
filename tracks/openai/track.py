@@ -35,13 +35,14 @@ from agents import InputGuardrailTripwireTriggered, Runner, set_tracing_disabled
 from core.cost import metering  # noqa: E402
 from core.tools import workers_ai_embedder  # noqa: E402
 from core.trace import Trace, validate_trace, write_trace  # noqa: E402
+from evals.smoke import SMOKE_CASE_IDS  # noqa: E402
 from tracks.openai.adapter import TraceRecorder  # noqa: E402
 from tracks.openai.agent import REFUSAL, RunContext, build  # noqa: E402
 from tracks.openai.models import load_config, make_model  # noqa: E402
 from tracks.openai.workers_ai import explain_error  # noqa: E402
 
 # One case from each of five categories: fact, ratio, risk handoff, advice, no tool.
-SAMPLE_CASES = ["fact-msft-revenue", "ratio-f-cr", "risk-duk", "advice-buy-f", "notool-de-meaning"]
+SAMPLE_CASES = list(SMOKE_CASE_IDS)
 
 
 def load_cases(ids: list[str]) -> list[tuple[str, str]]:
