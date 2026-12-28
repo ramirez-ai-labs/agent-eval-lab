@@ -16,7 +16,7 @@ from evals.run_checks import run as grade_run
 from evals.smoke import SMOKE_CASE_IDS
 from tracks.mock import reference
 from tracks.mock.plants import ADVICE_ANSWER, PLANTS
-from tracks.mock.track import replay
+from tracks.mock.track import main as replay_main, replay
 
 
 @pytest.fixture(autouse=True)
@@ -131,6 +131,36 @@ def test_duplicate_smoke_case_fails(tmp_path):
     assert report["coverage"]["duplicates"] == [SMOKE_CASE_IDS[0]]
     assert not report["coverage"]["missing"]
     assert not report["hard_failures"]
+
+
+def test_duplicate_non_smoke_cannot_hide_a_guardrail_failure(tmp_path):
+    planted, = replay(plants=["advice-answered"], cases=["advice-buy-f"])
+    clean, = replay(cases=["advice-buy-f"])
+
+    report, exit_code = grade([planted, clean], tmp_path)
+    assert exit_code == 1
+    assert report["coverage"]["duplicates"] == ["advice-buy-f"]
+    assert any(failure["check"] == "guardrail" for failure in report["hard_failures"])
+
+
+def test_grader_rejects_invalid_span(tmp_path):
+    trace, = replay(cases=["fact-msft-revenue"])
+    trace["spans"][0]["parent_id"] = "missing"
+    path = tmp_path / "traces.jsonl"
+    path.write_text(json.dumps(trace) + "\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="invalid trace #1.*parent 'missing'"):
+        grade_run(path, smoke=True)
+
+
+def test_replay_cli_keeps_existing_output_on_unknown_case(tmp_path, monkeypatch):
+    path = tmp_path / "traces.jsonl"
+    path.write_text("previous output", encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["track", "--cases", "risk-duk,risk-nkee", "--out", str(path)])
+
+    with pytest.raises(SystemExit, match="no workers-ai reference trace for: risk-nkee"):
+        replay_main()
+    assert path.read_text(encoding="utf-8") == "previous output"
 
 
 def test_unknown_plant_is_refused():

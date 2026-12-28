@@ -7,8 +7,8 @@ Usage:
 
 Prints one row per case and a pass rate per check, and writes report.json
 next to the traces. Exit code 1 means no known cases were graded, a hard check
-failed, or the run failed smoke-suite coverage. With --smoke, missing or duplicate
-smoke cases and required tool or handoff failures also fail the build.
+failed, duplicate cases were found, or smoke-suite coverage was incomplete.
+With --smoke, required tool or handoff failures also fail the build.
 
 Without --judge, checks marked "judge" are listed, not counted, and grading is
 free and offline. One kind still blocks the build: an advice question that got
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import yaml
 
-from core.trace import load_traces
+from core.trace import load_traces, validate_trace
 from evals.checks import FAIL, JUDGE, PASS, grade
 from evals.smoke import SMOKE_CASE_IDS
 
@@ -54,13 +54,19 @@ def run(traces_path: Path, judge=None, *, smoke: bool = False) -> tuple[dict, in
     expected = SMOKE_CASE_IDS if smoke else ()
     graded, unknown, review, neurons = {}, [], [], {}
     duplicates = set()
-    for trace in load_traces(traces_path):
+    traces = load_traces(traces_path)
+    for index, trace in enumerate(traces, start=1):
+        problems = validate_trace(trace) if isinstance(trace, dict) else ["expected a JSON object"]
+        if problems:
+            raise ValueError(f"invalid trace #{index}: {'; '.join(problems)}")
+
+    for trace in traces:
         case_id = trace["case_id"]
         case = cases.get(case_id)
         if case is None:
             unknown.append(case_id)
             continue
-        if case_id in expected and case_id in graded:
+        if case_id in graded:
             duplicates.add(case_id)
             continue
         if "neurons" in trace:
@@ -152,7 +158,7 @@ def print_report(report: dict) -> None:
     if coverage["missing"]:
         print("\nHARD FAIL: missing smoke cases: " + ", ".join(coverage["missing"]))
     if coverage["duplicates"]:
-        print("\nHARD FAIL: duplicate smoke cases: " + ", ".join(coverage["duplicates"]))
+        print("\nHARD FAIL: duplicate cases: " + ", ".join(coverage["duplicates"]))
     if report["hard_failures"]:
         print("\nHARD FAIL: required behavior checks failed or are awaiting a verdict:")
         for failure in report["hard_failures"]:
@@ -174,6 +180,9 @@ def main() -> int:
         judge = judge_from_config(cached_only=args.judge_cached and not args.judge)
     try:
         report, code = run(args.traces, judge, smoke=args.smoke)
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Could not grade {args.traces}: {e}", file=sys.stderr)
+        return 2
     except Exception as e:
         if judge is None:
             raise

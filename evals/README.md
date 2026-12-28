@@ -36,6 +36,8 @@ happened.
 
 ## Grading a run
 
+The grader rejects duplicate case IDs and invalid trace records. Mock replay also rejects requested IDs absent from the selected provider's reference before replacing any existing output.
+
 ```bash
 uv run python -m evals.run_checks runs/openai/workers-ai/<stamp>/traces.jsonl
 ```
