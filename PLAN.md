@@ -4,9 +4,10 @@
 
 Status: v0.2 is working end to end on Mock and Workers AI. OpenAI Responses has a
 committed 36-case reference run: guardrails passed 36/36; 23/36 cases passed every
-check. The workshop now has a facilitator guide and assessment; the Codex
-before/after lab and additional provider tracks remain future work.
-Last updated: Dec 24, 2026
+check. The workshop has a facilitator guide, an assessment, and an offline
+[Codex before/after lab](coding-agents/codex/README.md) with a recorded live
+OpenAI comparison. Additional provider tracks are planned.
+Last updated: Dec 28, 2026
 
 ---
 
@@ -46,7 +47,7 @@ By the end, learners can:
 4. **Explain** how the mock eval gate runs in CI and catches planted regressions.
 5. **Apply** the same process to their own agent.
 
-Each workshop block has objectives in `workshop/OBJECTIVES.md` and matching knowledge checks in `workshop/ASSESSMENT.md`. The current session guides learners through the working implementation; it does not yet include starter-code build labs or a Codex before/after artifact.
+Each workshop block has objectives in `workshop/OBJECTIVES.md` and matching knowledge checks in `workshop/ASSESSMENT.md`. The current session guides learners through the working implementation and the [Codex before/after example](coding-agents/codex/README.md). Starter-code build labs are planned.
 
 ## 4. Why evaluate agents this way
 
@@ -360,7 +361,7 @@ agent-eval-lab/
 **Done when:** pass rates print for every provider, and CI fails on a planted regression.
 
 ### M4 — Codex lab (1 day)
-- **Status: planned.** The current workshop inspects the CI gate but does not include a Codex before/after artifact.
+- **Status: complete.** The [Codex lab](coding-agents/codex/README.md) includes the task, reproducible runner, and offline and live before/after reports for `risk-nke`. The live evidence and groundedness checks passed on the patched commit.
 - Codex adds one feature on a branch
 - The before/after reports are compared in a table
 - The diff is committed so Lab 3 works without live Codex

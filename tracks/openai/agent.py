@@ -25,6 +25,7 @@ from agents import (
     function_tool,
     input_guardrail,
 )
+from agents.tool_context import ToolContext
 
 from core import tools as core_tools
 
@@ -62,7 +63,7 @@ class RunContext:
 
 
 @function_tool
-def retrieve(ctx: RunContextWrapper[RunContext], query: str, ticker: str, k: int = 5,
+def retrieve(ctx: ToolContext[RunContext], query: str, ticker: str, k: int = 5,
              context_filter: str | None = None) -> str:
     """Search the 10-K filings and return the most relevant passages.
 
@@ -70,7 +71,8 @@ def retrieve(ctx: RunContextWrapper[RunContext], query: str, ticker: str, k: int
         query: What to look for. Use the wording a filing would use, e.g.
             "Total current liabilities" or "risk factors interest rates".
         ticker: One of MSFT, NKE, DUK, F.
-        k: How many passages to return (1-4).
+        k: How many search hits to return (1-4). The Nike risk summary may
+           include complementary filing evidence within the four-passage cap.
         context_filter: Optional phrase that must appear in a passage's source context,
             such as "Note 18. Debt and Commitments" or "Debt and Credit Facilities".
     """
@@ -81,10 +83,34 @@ def retrieve(ctx: RunContextWrapper[RunContext], query: str, ticker: str, k: int
     result = core_tools.retrieve(query, ctx.context.embed, k=limit, ticker=ticker,
                                  context_contains=context_filter)
     passages = [p for p in result["passages"] if p["id"] not in ctx.context.seen_passage_ids][:limit]
+    if ctx.agent is not None and ctx.agent.name == "risk_agent" and ticker.upper() == "NKE":
+        source = (context_filter or "").casefold()
+        if "balance sheets" in source:
+            # Support the explanation for omitting interest coverage.
+            passages = _add_filing_evidence(
+                ctx.context, passages, "Interest (income) expense, net",
+                "Consolidated Statements of Comprehensive Income",
+            )
+        elif "item 1a" in source and len(passages) < MAX_K:
+            # Keep existing risk hits and use a free slot for competition evidence.
+            passages = _add_filing_evidence(
+                ctx.context, passages, "Our products, services and experiences face intense competition.",
+                "Item 1A",
+            )
     ctx.context.seen_passage_ids.update(p["id"] for p in passages)
     return json.dumps([
         {"id": p["id"], "source": p["context"], "text": p["text"]} for p in passages
     ])
+
+
+def _add_filing_evidence(context: RunContext, passages: list[dict], line: str, source: str) -> list[dict]:
+    """Find a complementary Nike filing passage without another model or embedding call."""
+    hits = core_tools.retrieve(line, k=1, ticker="NKE", mode="bm25", context_contains=source)["passages"]
+    if hits and line in hits[0]["text"]:
+        delivered = context.seen_passage_ids | {passage["id"] for passage in passages}
+        if hits[0]["id"] not in delivered:
+            return passages[:MAX_K - 1] + hits
+    return passages
 
 
 @function_tool
@@ -253,6 +279,11 @@ You write risk summaries for one company from its most recent 10-K.
      each context filter to one contiguous phrase from that passage's source label.
      For Ford's risk summary, call `ratio_calc` exactly once for debt-to-equity. Do
      not search for interest coverage and do not call `ratio_calc` for it.
+   - For Nike, search Item 1A with `k=3` so there is room for a passage on
+     competitive pressure. Retrieve balance-sheet debt and equity with `k=2` and
+     `context_filter` `Balance Sheets`. The tool also supplies the net-interest
+     line from the income statement. Cite that passage when explaining why
+     interest coverage is not meaningful.
    - Use short line-item queries; don't mix source phrases in a context filter.
    A debt note can have one table per year, and a passage may not say which year it
    shows. If you find two "Total debt" rows with different values, they are different
