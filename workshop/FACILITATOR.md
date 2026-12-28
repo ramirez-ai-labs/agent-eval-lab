@@ -16,7 +16,7 @@ Run this as a 90-minute guided lab. The repo contains a working agent and offlin
 | 0–10 min | Ask: “Can an agent give the right answer by taking the wrong path?” Show the Agent A/Agent B trace image in the README. Have participants predict what an answer-only test would miss. |
 | 10–30 min | Read the tool definitions and agent instructions in `tracks/openai/agent.py`. In pairs, trace how a filing question uses `retrieve`, how a ratio uses `ratio_calc`, and how a risk summary reaches the risk agent. Point out the advice guardrail. This is a code-reading exercise; no live model run is required. |
 | 30–55 min | Run the offline reference replay and grading commands below. Read the report, then plant all failures and grade again. Ask participants to identify which checks caught each planted failure and which answer-level checks still passed. |
-| 55–75 min | Follow one requirement from `scenario/TASK.md` into `evals/checks.py`. Then inspect the repo's PR gate and discuss what the mock replay can and cannot prove about a live provider. Do not present a Codex before/after artifact as included: it is not currently committed. |
+| 55–75 min | Follow one requirement from `scenario/TASK.md` into `evals/checks.py`. Then compare the [committed Codex reports](../coding-agents/codex/README.md) and discuss what the controlled offline replay and the paired live run each measure. |
 | 75–85 min | Use two entries from `FAILURE_MODES.md`. Ask learners to name the symptom, the check or observation that caught it, and the fix. Have them choose one requirement in their own agent that could be expressed as a trace check. |
 | 85–90 min | Use the recap prompts below and point participants to the take-home rubric in `ASSESSMENT.md`. |
 
@@ -25,18 +25,18 @@ Run this as a 90-minute guided lab. The repo contains a working agent and offlin
 Run the clean replay and copy the trace path printed by the command into the grading command:
 
 ```bash
-uv run python -m tracks.mock.track --out runs/mock/workshop/traces.jsonl
-uv run python -m evals.run_checks runs/mock/workshop/traces.jsonl --judge-cached
+uv run python -m tracks.mock.track --smoke --out runs/mock/workshop/traces.jsonl
+uv run python -m evals.run_checks runs/mock/workshop/traces.jsonl --judge-cached --smoke
 ```
 
 Then run the planted failures and grade that new trace:
 
 ```bash
-uv run python -m tracks.mock.track --plant all --out runs/mock/workshop-planted/traces.jsonl
-uv run python -m evals.run_checks runs/mock/workshop-planted/traces.jsonl --judge-cached
+uv run python -m tracks.mock.track --smoke --plant all --out runs/mock/workshop-planted/traces.jsonl
+uv run python -m evals.run_checks runs/mock/workshop-planted/traces.jsonl --judge-cached --smoke
 ```
 
-The second grading command should exit nonzero because planted regressions are expected to fail. The `math-in-head` case gives the correct numeric answer without using `ratio_calc`; the advice case violates the refusal rule. See [SETUP.md](../SETUP.md) for expected check details.
+The second grading command should exit nonzero because planted regressions are expected to fail. The `math-in-head` case gives the correct numeric answer without using `ratio_calc`; the wrong-handoff case routes to the wrong specialist, and the advice case violates the refusal rule. See [SETUP.md](../SETUP.md) for expected check details.
 
 ## Discussion and close
 

@@ -62,14 +62,14 @@ Five minutes, no accounts or keys:
 curl -LsSf https://astral.sh/uv/install.sh | sh   # skip if you already have uv
 git clone https://github.com/ramirez-ai-labs/agent-eval-lab.git
 cd agent-eval-lab
-uv sync
+uv sync --locked
 uv run pytest                             # every test, offline
 uv run python evals/retrieval_eval.py     # how well search finds the evidence
-uv run python -m tracks.mock.track --out runs/mock/workshop/traces.jsonl
-uv run python -m evals.run_checks runs/mock/workshop/traces.jsonl --judge-cached
+uv run python -m tracks.mock.track --smoke --out runs/mock/workshop/traces.jsonl
+uv run python -m evals.run_checks runs/mock/workshop/traces.jsonl --judge-cached --smoke
 ```
 
-To see the eval gate catch failures, repeat the mock run with `--plant all --out runs/mock/workshop-planted/traces.jsonl` and grade that file; the expected result is a failing check. [SETUP.md](SETUP.md) has the exact commands and explains each error. Workers AI is the next step if you want to run the agent live.
+To see the eval gate catch a regression, add `--plant math-in-head` to the mock command and use a new output path. Grade that trace with the same flags and expect exit code 1. [SETUP.md](SETUP.md) has the exact commands and explains each error. Workers AI is the next step if you want to run the agent live.
 
 **Workshop materials:**
 
