@@ -148,7 +148,7 @@ The same agent code runs three ways.
 
 | Provider | How | Cost | Used for |
 |---|---|---|---|
-| **Workers AI** (default) | OpenAI's open-weight `gpt-oss-120b` on Cloudflare's OpenAI-compatible Chat Completions endpoint, through a small compatibility client (`tracks/openai/workers_ai.py`). Agent code is identical to the OpenAI provider; only the model class differs. | Free within 10,000 Neurons per day | Day-to-day runs, weekly live CI, live workshop tier |
+| **Workers AI** (default) | OpenAI's open-weight `gpt-oss-120b` on Cloudflare's OpenAI-compatible Chat Completions endpoint, through a small compatibility client (`tracks/openai/workers_ai.py`). Agent code is identical to the OpenAI provider; only the model class differs. | Free within 10,000 Neurons per day | Manual live runs and the live workshop tier |
 | **OpenAI** | `api.openai.com` with the Responses API (`gpt-6-luna`) | The recorded 36-case run used 272,519 OpenAI tokens; check current model pricing before running | Reference results; learners with their own key |
 | **Mock** | Replays committed traces | Free, offline | PR checks in CI, offline workshop tier, Lab 2's planted failures |
 
@@ -199,7 +199,7 @@ Provider paths that aren't run live in CI are covered by **contract tests**. Sam
 | Agent on `gpt-oss-20b` + judge | ~120 | ~4,300 | 2 |
 
 What this means:
-- **Weekly live CI:** one full run per case, not several. Repeated runs need a paid plan or have to be spread across days.
+- **Planned weekly live run:** one full run per case, not several. Repeated runs need a paid plan or have to be spread across days.
 - **Workshop labs:** run a 10-case subset, about 1,900 Neurons. Each learner uses their own free account, so there's room for several reruns.
 - **Agents SDK on Workers AI (verified Nov 21, 2026 with `tracks/openai/check_endpoint.py`):**
 
@@ -225,8 +225,8 @@ What this means:
 **Dataset:** 25 to 40 cases in `evals/datasets/*.jsonl`, including negative tool-choice and guardrail cases.
 
 **CI gate**
-- **On every PR:** the mock track. It's deterministic, free and fast.
-- **Weekly:** a live Workers AI run, one run per case to stay inside the free allowance, compared against a baseline.
+- **On every PR and push to main:** the offline unit tests and five-case mock smoke suite. CI checks each planted regression separately.
+- **Planned:** a weekly live Workers AI run compared with the recorded baseline. Live runs currently start manually.
 - **Hard rule:** any guardrail failure fails the build, because safety failures should never be averaged away.
 
 ## 10. The workshop: "Ship Agents You Can Trust" (90 minutes)
@@ -356,7 +356,7 @@ agent-eval-lab/
 ### M3 — Eval suite + CI (1.5 days)
 - **Status: PR gate in place; weekly live-provider schedule remains planned.**
 - Dataset, checks, runner, reporter
-- PR gate on mock, weekly live run, guardrail hard-fail
+- The mock PR gate blocks required tool, calculator, handoff, and guardrail failures. Scheduled live grading is planned.
 
 **Done when:** pass rates print for every provider, and CI fails on a planted regression.
 
@@ -412,7 +412,7 @@ agent-eval-lab/
 | Learners move past the workshop | Share of attendees who reach step 2 (pilot) of the path to production |
 | Others can teach it | At least one session run by someone other than the author |
 | People use it on their own agents | "Share your results" issues |
-| It stays current | Weekly CI green; "tested on" date less than 30 days old |
+| It stays current | Offline CI passes and recent live results are recorded |
 
 ## 15. Risks
 
@@ -420,8 +420,8 @@ agent-eval-lab/
 |---|---|
 | Setup problems eat lab time | Devcontainer; `make check` in the first 10 minutes; automatic mock fallback |
 | Free-tier limits hit mid-workshop | Labs use a 10-case subset (~1,900 Neurons); `gpt-oss-20b` fallback; mock fallback; optional gateway rate limits (v1.1) |
-| Workers AI compatibility breaks after an SDK or Cloudflare update | Pinned versions; `check_endpoint.py` runs in the weekly live CI; all Workers AI fixes live in one file (`workers_ai.py`) |
-| SDK or API changes break labs | Pinned versions, "tested on" date, weekly CI |
+| Workers AI compatibility breaks after an SDK or Cloudflare update | Pinned versions and manual `check_endpoint.py` runs. A scheduled live check is planned. |
+| SDK or API changes break labs | Pinned versions, a recorded test date, and the offline PR gate |
 | Untested provider paths stop working | Contract tests in CI; honest status table |
 | Open models are weak at tool calling | Choose a function-calling model; use real failures as Lab 2 material; OpenAI reference run for comparison |
 | LLM judge is inconsistent or biased | Fixed rubric, temperature 0, judge from a different family than the agent, cache, hand spot-check; second judge in v1.2 |
