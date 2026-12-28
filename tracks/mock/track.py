@@ -22,6 +22,7 @@ import argparse
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -50,7 +51,13 @@ def replay(provider: str = "workers-ai", plants: list[str] | None = None, cases:
         if target not in out:
             raise SystemExit(f"plant {name} needs a reference trace for {target}")
         out[target] = {**plant(out[target]), "planted": name}
-    selected = [out[c] for c in (cases or out) if c in out]
+    if cases is not None:
+        unavailable = [case for case in cases if case not in out]
+        if unavailable:
+            raise SystemExit(f"no {provider} reference trace for: {', '.join(unavailable)}")
+        if not cases:
+            raise SystemExit("select at least one case to replay")
+    selected = [out[case] for case in (out if cases is None else cases)]
     for t in selected:
         problems = validate_trace(t)
         if problems:
@@ -75,10 +82,12 @@ def main() -> int:
     traces = replay(args.provider, plants, cases)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = args.out or ROOT / "runs" / "mock" / stamp / "traces.jsonl"
-    if out.exists():
-        out.unlink()  # a rerun replaces the file, so replays stay deterministic
-    for t in traces:
-        write_trace(t, out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent) as folder:
+        temporary = Path(folder) / "traces.jsonl"
+        for trace in traces:
+            write_trace(trace, temporary)
+        temporary.replace(out)
 
     _, manifest = reference.load(args.provider)
     total = len(reference.dataset_ids())
