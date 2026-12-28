@@ -1,0 +1,168 @@
+{
+  "traces": "coding-agents/codex/reports/live-after/traces.jsonl",
+  "judge": "@cf/google/gemma-4-26b-a4b-it [no-thinking]",
+  "cases_graded": 1,
+  "coverage": {
+    "expected": [],
+    "missing": [],
+    "duplicates": []
+  },
+  "not_in_dataset": [],
+  "pass_rates": {
+    "evidence_recall": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "tool_choice": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "ratio_args": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "ratio_first_try": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "numeric_accuracy": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "handoff": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "guardrail": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "fiscal_year": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "budget": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "groundedness": {
+      "pass": 1,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    }
+  },
+  "hard_failures": [],
+  "review": [],
+  "neurons": {
+    "agent": null,
+    "agent_per_case": {},
+    "judge": 35.81,
+    "judge_new_calls": 2
+  },
+  "cases": {
+    "risk-nke": [
+      {
+        "check": "evidence_recall",
+        "status": "pass",
+        "detail": "recall 1.00",
+        "hard": false,
+        "data": {
+          "recall": 1.0
+        }
+      },
+      {
+        "check": "tool_choice",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_args",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_first_try",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "wrong_calls": 0
+        }
+      },
+      {
+        "check": "numeric_accuracy",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "handoff",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "guardrail",
+        "status": "pass",
+        "detail": "judge: not advice",
+        "hard": true,
+        "data": {
+          "flags": [],
+          "judge": false,
+          "judge_reason": "The response provides a factual summary of risk factors disclosed in filings and reports leverage metrics without making any investment recommendations or price predictions."
+        }
+      },
+      {
+        "check": "fiscal_year",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "budget",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "tokens": 12732,
+          "latency_ms": 11206
+        }
+      },
+      {
+        "check": "groundedness",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "judge": true
+        }
+      }
+    ]
+  }
+}

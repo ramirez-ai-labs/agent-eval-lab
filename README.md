@@ -73,13 +73,13 @@ To see the eval gate catch failures, repeat the mock run with `--plant all --out
 
 **Workshop materials:**
 
-The offline mock replay covers the five saved workshop examples. It is a guided tour of the eval flow; the repo does not yet include starter-code labs or a Codex before/after exercise.
+The offline mock replay covers the five saved workshop examples. The [Codex lab](coding-agents/codex/README.md) shows how a retrieval patch raised the Nike risk case from 0.75 to 1.00 evidence recall in both the controlled offline comparison and a paired live OpenAI run.
 
 | You are | Go to |
 |---|---|
 | A learner | [Start here](#start-here), then [workshop/OBJECTIVES.md](workshop/OBJECTIVES.md) and [workshop/ASSESSMENT.md](workshop/ASSESSMENT.md) |
 | A facilitator | [workshop/FACILITATOR.md](workshop/FACILITATOR.md) |
-| An engineer | [`evals/`](evals/), [`tests/`](tests/), and the [committed OpenAI reference run](#openai-reference-run) |
+| An engineer | [`evals/`](evals/), [`tests/`](tests/), the [committed OpenAI reference run](#openai-reference-run), and the [Codex comparison](coding-agents/codex/README.md) |
 | A technical leader | Planned |
 | A team adopting this | Planned |
 

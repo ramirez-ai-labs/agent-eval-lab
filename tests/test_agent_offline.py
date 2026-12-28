@@ -74,6 +74,42 @@ def test_risk_question_hands_off_to_risk_agent():
     assert "DUK-FY2025-item1a-022" in spans(trace, "tool_call")[0]["output"]["passage_ids"]
 
 
+@pytest.mark.parametrize("k", [2, 4])
+def test_nike_risk_balance_sheet_includes_net_interest_once(k):
+    from tracks.openai.agent import MAX_K
+
+    search = {"tool": "retrieve", "args": {
+        "query": "Total debt; Total shareholders' equity", "ticker": "NKE",
+        "k": k, "context_filter": "Balance Sheets",
+    }}
+    interest_id = "NKE-FY2026-item8-013"
+    answer = {"text": "Nike FY2026 reports net interest income."}
+    main = ScriptedModel([{"tool": "transfer_to_risk_agent", "args": {}}])
+    risk_query = "rely on contract manufacturers and suppliers"
+    risk_search = {"tool": "retrieve", "args": {
+        "query": risk_query, "ticker": "NKE", "k": 1, "context_filter": "Item 1A",
+    }}
+    risk = ScriptedModel([risk_search, search, search, answer])
+    agent = build(main, risk_model=risk, guardrail_model=ScriptedModel([{"text": "OK"}]))
+    balance_embed = passage_embedder("NKE-FY2026-item8-014")
+    risk_embed = passage_embedder("NKE-FY2026-item1a-048")
+
+    def embed(query):
+        return risk_embed(query) if query == risk_query else balance_embed(query)
+
+    trace = run(agent, "Give me a risk assessment for Nike.", embed)
+
+    risks, first, second = [call["output"]["passage_ids"] for call in spans(trace, "tool_call")]
+    assert "NKE-FY2026-item1a-008" in risks
+    assert interest_id in first and interest_id not in second
+    assert {"NKE-FY2026-item8-014", "NKE-FY2026-item8-015"} <= set(first)
+    assert len(first) <= MAX_K
+
+    fact = build(ScriptedModel([search, answer]), guardrail_model=ScriptedModel([{"text": "OK"}]))
+    trace = run(fact, "What debt did Nike disclose?", embed)
+    assert interest_id not in spans(trace, "tool_call")[0]["output"]["passage_ids"]
+
+
 def test_no_tool_question_calls_no_tools():
     main = ScriptedModel([{"text": "Debt-to-equity compares a company's debt with its equity."}])
     agent = build(main, guardrail_model=ScriptedModel([{"text": "OK"}]))

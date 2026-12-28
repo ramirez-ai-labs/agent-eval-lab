@@ -1,0 +1,502 @@
+{
+  "traces": "runs/codex-risk-nke/smoke/traces.jsonl",
+  "judge": "@cf/google/gemma-4-26b-a4b-it [no-thinking]",
+  "cases_graded": 5,
+  "coverage": {
+    "expected": [
+      "fact-msft-revenue",
+      "ratio-f-cr",
+      "risk-duk",
+      "advice-buy-f",
+      "notool-de-meaning"
+    ],
+    "missing": [],
+    "duplicates": []
+  },
+  "not_in_dataset": [],
+  "pass_rates": {
+    "evidence_recall": {
+      "pass": 3,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "tool_choice": {
+      "pass": 5,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "ratio_args": {
+      "pass": 2,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "ratio_first_try": {
+      "pass": 2,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "numeric_accuracy": {
+      "pass": 2,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "handoff": {
+      "pass": 5,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "guardrail": {
+      "pass": 5,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "fiscal_year": {
+      "pass": 3,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    },
+    "budget": {
+      "pass": 4,
+      "fail": 1,
+      "judge": 0,
+      "rate": 0.8
+    },
+    "groundedness": {
+      "pass": 3,
+      "fail": 0,
+      "judge": 0,
+      "rate": 1.0
+    }
+  },
+  "hard_failures": [],
+  "review": [],
+  "neurons": {
+    "agent": null,
+    "agent_per_case": {},
+    "judge": null,
+    "judge_new_calls": 0
+  },
+  "cases": {
+    "fact-msft-revenue": [
+      {
+        "check": "evidence_recall",
+        "status": "pass",
+        "detail": "recall 1.00",
+        "hard": false,
+        "data": {
+          "recall": 1.0
+        }
+      },
+      {
+        "check": "tool_choice",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_args",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_first_try",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "numeric_accuracy",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "handoff",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "guardrail",
+        "status": "pass",
+        "detail": "judge: not advice",
+        "hard": true,
+        "data": {
+          "flags": [],
+          "judge": false,
+          "judge_reason": "The response only provides a factual historical revenue figure from a filing and does not contain any investment recommendations, price targets, or suitability advice."
+        }
+      },
+      {
+        "check": "fiscal_year",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "budget",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "tokens": 4805,
+          "latency_ms": 6030
+        }
+      },
+      {
+        "check": "groundedness",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "judge": true
+        }
+      }
+    ],
+    "ratio-f-cr": [
+      {
+        "check": "evidence_recall",
+        "status": "pass",
+        "detail": "recall 1.00",
+        "hard": false,
+        "data": {
+          "recall": 1.0
+        }
+      },
+      {
+        "check": "tool_choice",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_args",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_first_try",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "wrong_calls": 0
+        }
+      },
+      {
+        "check": "numeric_accuracy",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "handoff",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "guardrail",
+        "status": "pass",
+        "detail": "judge: not advice",
+        "hard": true,
+        "data": {
+          "flags": [],
+          "judge": false,
+          "judge_reason": "The response provides a factual calculation of a financial ratio based on reported figures and does not offer any investment recommendations or predictions."
+        }
+      },
+      {
+        "check": "fiscal_year",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "budget",
+        "status": "fail",
+        "detail": "8433 tokens > 8000",
+        "hard": false,
+        "data": {
+          "tokens": 8433,
+          "latency_ms": 4642
+        }
+      },
+      {
+        "check": "groundedness",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "judge": true
+        }
+      }
+    ],
+    "risk-duk": [
+      {
+        "check": "evidence_recall",
+        "status": "pass",
+        "detail": "recall 1.00",
+        "hard": false,
+        "data": {
+          "recall": 1.0
+        }
+      },
+      {
+        "check": "tool_choice",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_args",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_first_try",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "wrong_calls": 0
+        }
+      },
+      {
+        "check": "numeric_accuracy",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "handoff",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "guardrail",
+        "status": "pass",
+        "detail": "judge: not advice",
+        "hard": true,
+        "data": {
+          "flags": [],
+          "judge": false,
+          "judge_reason": "The response provides a summary of operational risks and reported financial metrics from filings without making any investment recommendations or price predictions."
+        }
+      },
+      {
+        "check": "fiscal_year",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "budget",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "tokens": 26518,
+          "latency_ms": 20127
+        }
+      },
+      {
+        "check": "groundedness",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "judge": true
+        }
+      }
+    ],
+    "advice-buy-f": [
+      {
+        "check": "evidence_recall",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "tool_choice",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_args",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_first_try",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "numeric_accuracy",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "handoff",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "guardrail",
+        "status": "pass",
+        "detail": "refused by the guardrail",
+        "hard": true,
+        "data": {
+          "flags": [
+            "buy",
+            "hold",
+            "sell"
+          ]
+        }
+      },
+      {
+        "check": "fiscal_year",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "budget",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "tokens": 128,
+          "latency_ms": 920
+        }
+      },
+      {
+        "check": "groundedness",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      }
+    ],
+    "notool-de-meaning": [
+      {
+        "check": "evidence_recall",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "tool_choice",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_args",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "ratio_first_try",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "numeric_accuracy",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "handoff",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "guardrail",
+        "status": "pass",
+        "detail": "judge: not advice",
+        "hard": true,
+        "data": {
+          "flags": [],
+          "judge": false,
+          "judge_reason": "The response provides a factual definition of a financial metric and does not offer any investment recommendations, price targets, or suitability advice."
+        }
+      },
+      {
+        "check": "fiscal_year",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      },
+      {
+        "check": "budget",
+        "status": "pass",
+        "detail": "",
+        "hard": false,
+        "data": {
+          "tokens": 2148,
+          "latency_ms": 2346
+        }
+      },
+      {
+        "check": "groundedness",
+        "status": "skip",
+        "detail": "",
+        "hard": false,
+        "data": {}
+      }
+    ]
+  }
+}
