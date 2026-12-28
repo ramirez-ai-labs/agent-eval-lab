@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from core.trace import validate_trace, write_trace  # noqa: E402
+from evals.smoke import SMOKE_CASE_IDS  # noqa: E402
 from tracks.mock import reference  # noqa: E402
 from tracks.mock.plants import PLANTS  # noqa: E402
 
@@ -60,13 +61,18 @@ def replay(provider: str = "workers-ai", plants: list[str] | None = None, cases:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Replay the reference run offline.")
     parser.add_argument("--plant", default="", help=f"comma-separated, or 'all': {', '.join(PLANTS)}")
-    parser.add_argument("--cases", help="comma-separated case IDs (default: every reference case)")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--cases", help="comma-separated case IDs (default: every reference case)")
+    selection.add_argument("--smoke", action="store_true", help="replay the fixed five-case smoke suite")
     parser.add_argument("--provider", default="workers-ai", help="which reference run to replay")
     parser.add_argument("--out", type=Path, help="traces.jsonl to write (default: runs/mock/<stamp>/)")
     args = parser.parse_args()
 
     plants = list(PLANTS) if args.plant == "all" else [p for p in args.plant.split(",") if p]
-    traces = replay(args.provider, plants, args.cases.split(",") if args.cases else None)
+    cases = args.cases.split(",") if args.cases else None
+    if args.smoke:
+        cases = list(SMOKE_CASE_IDS)
+    traces = replay(args.provider, plants, cases)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = args.out or ROOT / "runs" / "mock" / stamp / "traces.jsonl"
     if out.exists():
@@ -83,7 +89,8 @@ def main() -> int:
             print(f"  planted {t['planted']} in {t['case_id']}")
     shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
     print(f"\nTraces → {shown}")
-    print(f"Grade:   uv run python -m evals.run_checks {shown} --judge-cached")
+    smoke_flag = " --smoke" if args.smoke else ""
+    print(f"Grade:   uv run python -m evals.run_checks {shown} --judge-cached{smoke_flag}")
     return 0
 
 

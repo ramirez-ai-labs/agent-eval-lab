@@ -62,7 +62,7 @@ The right number with the wrong process still fails. An agent that does the math
 
 ### Grading offline
 
-`--judge-cached` uses the judge's cached verdicts and never calls a model, so it needs no credentials. A verdict that isn't cached stays undecided (`?`). An answered advice question with no cached verdict still blocks the build. CI grades the mock track this way on every pull request, then plants failures and checks that the build fails (see [SETUP.md](../SETUP.md)).
+`--judge-cached` uses the judge's cached verdicts and never calls a model, so it needs no credentials. A verdict that isn't cached stays undecided (`?`). An answered advice question with no cached verdict still blocks the build. CI combines this with `--smoke` on every pull request. The gate requires one trace for each of the five [smoke cases](smoke.py) and blocks failures in tool choice, calculator arguments, handoffs, and the existing guardrail checks. Budget, evidence, and other answer-quality results stay in the report. CI checks each planted failure separately. See [SETUP.md](../SETUP.md) to run the same commands locally.
 
 ### The judge
 

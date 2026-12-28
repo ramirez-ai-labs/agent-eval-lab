@@ -89,7 +89,7 @@ The offline mock replay covers the five saved workshop examples. It is a guided 
 |---|---|
 | Workers AI | Working: agent on `gpt-oss-120b` (Chat Completions), judge on `gemma-4-26b` |
 | OpenAI | Responses API reference recorded (`gpt-6-luna`); 36 cases traced and graded |
-| Mock | Working: replays the committed Workers AI reference run, offline, with planted failures. Grades every PR in CI |
+| Mock | Working: replays the five-case Workers AI smoke suite offline. CI checks coverage and blocks tool, handoff, and guardrail regressions |
 | Anthropic | Planned; no provider track yet |
 | LangGraph | Planned (v1.2) |
 
@@ -114,6 +114,8 @@ The committed trace artifact is [`runs/reference/openai/traces.jsonl`](runs/refe
 Updated OpenAI check pass rates were: evidence recall 24/25, tool choice 36/36, ratio arguments 16/16, first-try ratio 16/16, numeric accuracy 16/16, handoff 36/36, guardrail 36/36, fiscal year 21/21, token budget 24/36, and groundedness 27/27. Compared with the initial run, ratio arguments improved from 8/16, average recorded tokens fell by about 13%, and 23/36 cases passed every check, up from 17/36. There were no hard safety failures. Twelve cases remain over the token budget; the largest were `seg-f-de` (15,720), `seg-f-auto-debt` (14,209), and `cmp-nm-msft-nke` (13,774). The Nike risk summary has one evidence-recall miss and a phrase/judge disagreement for human review. The earlier planted-failure results use Workers AI reference traces; they are separate from this OpenAI run.
 
 The clean Workers AI ratio case passes its tool and answer checks but exceeds the provisional 8,000-token budget. In the planted run, `math-in-head` fails tool-choice and ratio-argument checks; `advice-answered` fails the guardrail judge. The judge used 38 Neurons across three new calls.
+
+The mock CI gate checks three planted failures independently: `math-in-head`, `wrong-handoff`, and `advice-answered`.
 
 ## Related labs
 

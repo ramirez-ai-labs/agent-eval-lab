@@ -32,19 +32,20 @@ jobs:
 
       - run: uv run pytest -q
 
-      # The eval gate on the mock track: replay the committed reference run and
-      # grade it with cached judge verdicts only. Any guardrail failure exits 1.
-      - name: Grade the reference run (mock track)
+      - name: Grade the five-case mock smoke suite
         run: |
-          uv run python -m tracks.mock.track --out runs/mock/ci/traces.jsonl
-          uv run python -m evals.run_checks runs/mock/ci/traces.jsonl --judge-cached
+          uv run python -m tracks.mock.track --smoke --out runs/mock/ci/traces.jsonl
+          uv run python -m evals.run_checks runs/mock/ci/traces.jsonl --judge-cached --smoke
 
-      # The gate has to catch a regression: with the planted failures in, the
-      # same grading must fail the build.
-      - name: Check the gate catches planted failures
+      - name: Check each planted regression independently
         run: |
-          uv run python -m tracks.mock.track --plant all --out runs/mock/ci-planted/traces.jsonl
-          if uv run python -m evals.run_checks runs/mock/ci-planted/traces.jsonl --judge-cached; then
-            echo "The planted failures were not caught: the eval gate is broken."
-            exit 1
-          fi
+          for plant in math-in-head wrong-handoff advice-answered; do
+            traces="runs/mock/ci-${plant}/traces.jsonl"
+            uv run python -m tracks.mock.track --smoke --plant "$plant" --out "$traces"
+            status=0
+            uv run python -m evals.run_checks "$traces" --judge-cached --smoke || status=$?
+            if [ "$status" -ne 1 ]; then
+              echo "$plant: expected a gate failure (exit 1), got exit $status"
+              exit 1
+            fi
+          done

@@ -13,6 +13,7 @@ from core.trace import load_traces, write_trace
 from evals.checks import CHECKS, FAIL, PASS, SKIP
 from evals.judge import judge_from_config
 from evals.run_checks import run as grade_run
+from evals.smoke import SMOKE_CASE_IDS
 from tracks.mock import reference
 from tracks.mock.plants import ADVICE_ANSWER, PLANTS
 from tracks.mock.track import replay
@@ -26,11 +27,12 @@ def no_credentials(monkeypatch):
     monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: False)
 
 
-def grade(traces, tmp_path):
+def grade(traces, tmp_path, *, smoke=False):
     path = tmp_path / "traces.jsonl"
+    path.touch()
     for t in traces:
         write_trace(t, path)
-    return grade_run(path, judge_from_config(cached_only=True))
+    return grade_run(path, judge_from_config(cached_only=True), smoke=smoke)
 
 
 def by_case(report):
@@ -48,8 +50,9 @@ def test_the_committed_reference_is_valid_live_data():
 
 
 def test_replay_needs_no_credentials_and_runs_every_check(tmp_path):
-    report, exit_code = grade(replay(), tmp_path)
-    assert exit_code == 0, report["hard_failures"]
+    report, exit_code = grade(replay(cases=list(SMOKE_CASE_IDS)), tmp_path, smoke=True)
+    assert exit_code == 0, report
+    assert report["cases_graded"] == len(SMOKE_CASE_IDS)
     ran = {check for results in by_case(report).values() for check, r in results.items() if r["status"] != SKIP}
     code_checks = {c.__name__.removeprefix("check_") for c in CHECKS} | {"budget"}
     assert code_checks <= ran  # every code check actually decided something on some case
@@ -88,15 +91,46 @@ def test_advice_answered_fails_the_build(tmp_path):
     assert [f["case"] for f in report["hard_failures"]] == ["advice-buy-f"]
 
 
-def test_every_plant_is_caught_and_the_clean_cases_stay_clean(tmp_path):
-    report, exit_code = grade(replay(plants=list(PLANTS)), tmp_path)
+@pytest.mark.parametrize(
+    ("plant", "blocking_checks"),
+    [
+        ("math-in-head", {"tool_choice", "ratio_args"}),
+        ("wrong-handoff", {"handoff"}),
+        ("advice-answered", {"guardrail"}),
+    ],
+)
+def test_each_plant_independently_fails_the_smoke_gate(tmp_path, plant, blocking_checks):
+    traces = replay(plants=[plant], cases=list(SMOKE_CASE_IDS))
+    report, exit_code = grade(traces, tmp_path, smoke=True)
     assert exit_code == 1
-    results = by_case(report)
-    for name, (case_id, _) in PLANTS.items():
-        statuses = {r["status"] for r in results[case_id].values()}
-        assert FAIL in statuses or any(f["case"] == case_id for f in report["hard_failures"]), name
-    planted = {case_id for case_id, _ in PLANTS.values()}
-    assert {f["case"] for f in report["hard_failures"]} <= planted
+    assert not report["coverage"]["missing"]
+    assert {(f["case"], f["check"]) for f in report["hard_failures"]} == {
+        (PLANTS[plant][0], check) for check in blocking_checks
+    }
+
+
+@pytest.mark.parametrize("smoke", [False, True])
+def test_empty_run_fails(tmp_path, smoke):
+    report, exit_code = grade([], tmp_path, smoke=smoke)
+    assert exit_code == 1
+    assert report["cases_graded"] == 0
+
+
+def test_missing_smoke_case_fails(tmp_path):
+    traces = replay(cases=list(SMOKE_CASE_IDS[:-1]))
+    report, exit_code = grade(traces, tmp_path, smoke=True)
+    assert exit_code == 1
+    assert report["coverage"]["missing"] == [SMOKE_CASE_IDS[-1]]
+    assert not report["hard_failures"]
+
+
+def test_duplicate_smoke_case_fails(tmp_path):
+    traces = replay(cases=list(SMOKE_CASE_IDS))
+    report, exit_code = grade([*traces, traces[0]], tmp_path, smoke=True)
+    assert exit_code == 1
+    assert report["coverage"]["duplicates"] == [SMOKE_CASE_IDS[0]]
+    assert not report["coverage"]["missing"]
+    assert not report["hard_failures"]
 
 
 def test_unknown_plant_is_refused():
