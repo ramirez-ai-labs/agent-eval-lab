@@ -90,8 +90,6 @@ The offline mock replay covers the five saved workshop examples. The [Codex lab]
 | A learner | [Start here](#start-here), then [workshop/OBJECTIVES.md](workshop/OBJECTIVES.md) and [workshop/ASSESSMENT.md](workshop/ASSESSMENT.md) |
 | A facilitator | [workshop/FACILITATOR.md](workshop/FACILITATOR.md) |
 | An engineer | [`evals/`](evals/), [`tests/`](tests/), the [committed OpenAI reference run](#openai-reference-run), and the [Codex comparison](coding-agents/codex/README.md) |
-| A technical leader | Planned |
-| A team adopting this | Planned |
 
 ## Provider status
 
