@@ -1,5 +1,7 @@
 # Codex lab: fix Nike risk-summary retrieval
 
+For a separate grader regression, see [When a duplicate trace hid a guardrail failure](DUPLICATE_TRACE.md).
+
 Codex investigated `risk-nke`, a case in the committed OpenAI Responses run. The agent spent its four searches on risk factors and debt/equity, then stated the net-interest conclusion without fetching the income-statement row. The trace also missed both Item 1A alternatives required by the evidence check.
 
 The [task prompt](TASK.md) fixes the scope. The patch adds an exact filing lookup to the Nike risk agent's balance-sheet search for net interest and uses a free slot on an Item 1A search for competition evidence. Both are local keyword lookups. The number of tool calls stays the same, and every search returns at most four passages.
