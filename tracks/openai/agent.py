@@ -149,7 +149,9 @@ Duke Energy files with its subsidiaries; use Duke Energy Corporation's own state
 MAIN_BASE = f"""\
 Use latest 10-Ks: MSFT/NKE FY2026; DUK/F FY2025. Retrieve and cite evidence once.
 Ratios require `ratio_calc`. Hand off risk summaries only; answer factual risk questions
-directly. State fiscal year, note missing data, and never give stock advice.
+directly. Don't retrieve definitions such as Item 1A; answer that it is Risk Factors.
+For other companies, state that filings aren't available and don't guess. State fiscal
+year, note missing data, and never give stock advice.
 """
 
 MAIN_FORMULAS = {
@@ -164,7 +166,8 @@ Duke: use parent-company statements, not subsidiaries. In one assistant message,
 call `retrieve` twice: parent debt query `Total debt 4.41 weighted-average interest
 rate`, k=2, filter `table for December 31, 2025` ($89,836 million is parent debt);
 and equity query `Total Duke Energy Corporation stockholders' equity`, k=1, filter
-`Duke Energy Corporation · Consolidated Balance Sheets`."""
+`Duke Energy Corporation · Consolidated Balance Sheets`. Use reported total debt of
+$89,836 million as the numerator; do not search for or subtract leases."""
 
 FORD_YEAR_GUIDANCE = "Ford: balance-sheet FY2025 values are the second column; income-statement values are the third."
 FORD_DE_GUIDANCE = """\
@@ -206,7 +209,9 @@ ratio once.""",
     "current ratio": """\
 For Nike vs Ford current ratios, retrieve `Total current assets Total current
 liabilities` once per company with k=2 and filter `Consolidated Balance Sheets`.
-Use Nike's FY2026 first values and Ford's FY2025 second values; call both ratios.""",
+Use Nike's FY2026 first values. Ford's columns are December 2024 then December 2025:
+use $123,487M / $114,890M (the second values), not $124,474M / $106,859M. Call both
+ratios in one turn.""",
     "debt-to-equity": """\
 In one message retrieve DUK `Total debt 4.41 weighted-average interest rate` (k=1,
 `table for December 31, 2025`), DUK parent equity (k=1, `Duke Energy Corporation ·
