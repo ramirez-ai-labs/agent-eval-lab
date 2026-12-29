@@ -1,8 +1,10 @@
 # agent-eval-lab
 
-**Ship agents you can trust.** Build a small agent, then learn to test what it *does*: the tools it picks, the handoffs it makes, and the guardrails it keeps. Then apply the same tests to your own agent.
+**Ship agents you can trust.** Explore a working agent and learn to test what it *does*: the tools it picks, the handoffs it makes, and the guardrails it keeps. Then apply the same tests to your own agent.
 
 > **v0.2: working end to end on Mock and Workers AI; OpenAI Responses reference run recorded.** See [PLAN.md](PLAN.md) for the design and milestones.
+
+[20-minute learner exercise](workshop/LEARNER_EXERCISE.md) · [2-minute walkthrough and runbook](workshop/DEMO_RUNBOOK.md)
 
 ## Why this exists
 
