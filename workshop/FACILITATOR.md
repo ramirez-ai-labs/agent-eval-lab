@@ -2,6 +2,8 @@
 
 Run this as a 90-minute guided lab. The repo contains a working agent and offline traces, so participants can focus on observing behavior and learning what the checks measure. No API key is needed.
 
+For a shorter self-paced session, use the [20-minute learner exercise](LEARNER_EXERCISE.md). For a quick preview, use the [two-minute demo runbook](DEMO_RUNBOOK.md).
+
 ## Before the session
 
 - Ask participants to install Python 3.12+ and `uv`, then follow the offline steps in [SETUP.md](../SETUP.md).
@@ -45,4 +47,6 @@ The second grading command should exit nonzero because planted regressions are e
 - What extra evidence would you need before treating an offline result as proof about a live model?
 - What is one rule from your own agent that could be checked from a trace?
 
-Use [ASSESSMENT.md](ASSESSMENT.md) for the knowledge checks and take-home rubric. Collect timing and unresolved setup issues after the session; this material has not yet been validated in a live workshop.
+Use [ASSESSMENT.md](ASSESSMENT.md) for the knowledge checks and take-home rubric.
+
+To pilot the self-paced exercise, give an engineer only the learner link. Record their time to first successful replay, where they got stuck, and whether their PR review cites the missing `ratio_calc` call. Collect timing and unresolved setup issues after the session; this material has not yet been validated in a live workshop.
