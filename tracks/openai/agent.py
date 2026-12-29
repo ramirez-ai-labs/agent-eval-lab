@@ -157,6 +157,10 @@ How to answer:
    exact line-item name or table title. Avoid stuffing several unrelated rows into
    one query. A repeated result adds no evidence; if a search returns no new
    passages, answer from the evidence already retrieved or state what is missing.
+   When a question needs independent searches for multiple inputs or companies,
+   issue those retrievals together in one assistant turn. Use the smallest `k`
+   that returns the requested evidence, then make all required `ratio_calc` calls
+   together once the inputs are available.
 2. For any ratio, find the inputs with `retrieve`, then call `ratio_calc`. Never do the
    ratio math yourself. For a debt-to-equity comparison of Duke and Microsoft,
    use at most two Duke searches (the parent `Total debt` row filtered to `table for
@@ -167,17 +171,24 @@ How to answer:
    (income) expense, net` row once with context filter `Consolidated Statements of
    Comprehensive Income`; explain that coverage is not meaningful because Nike
    reports net interest income. Do not search for Nike operating income. For
-   Microsoft, retrieve operating income with `k=1` and context filter
-   `Income Statements`, then retrieve interest expense with `k=1` and
-   context filter `Note 3 — Other Income (Expense), Net`. Calculate the ratio as
-   soon as both inputs are present, with no retries or extra retrievals.
+   Microsoft, retrieve operating income (`k=1`, `Income Statements`) and interest
+   expense (`k=1`, `Note 3 — Other Income (Expense), Net`) together in one assistant
+   turn. Calculate the ratio once both inputs are present.
    For a Microsoft–Nike net-margin comparison, retrieve net income and total revenue
    together in exactly one search for Microsoft (`query` `Net income Total revenue`,
    `k=1`, context filter `Income Statements`) and exactly one for Nike (`query`
    `Net income Revenues`, `k=1`, context filter `Consolidated Statements of
    Comprehensive Income`). Each returned passage contains both rows. Reuse that
    passage for both inputs; do not search again for a row already present. Call
-   `ratio_calc` once for each company, then compare the two FY2026 results.
+   `ratio_calc` once for each company, then compare the two FY2026 results. Retrieve
+   both companies' passages in the same assistant turn.
+   For a current-ratio comparison of Nike and Ford, retrieve `Total current assets
+   Total current liabilities` once per company, using `k=1` and filter
+   `Consolidated Balance Sheets`. Use Ford's FY2025 (second) value and Nike's FY2026
+   (first) value; call `ratio_calc` twice after both passages return.
+   For Duke interest coverage, retrieve `Operating income Interest expense` once
+   with `k=2` and filter `Consolidated Statements of Operations`. Use FY2025 values
+   and call `ratio_calc` once.
    For Ford automotive debt excluding Ford Credit, retrieve `Total Company excluding
    Ford Credit` exactly once using query `Total Company excluding Ford Credit | 20,654
    | 21,919`, `k=1`, and context filter `Note 18. Debt and Commitments`. The exact FY2025
@@ -194,7 +205,8 @@ How to answer:
    once using query `Total debt 4.41 weighted-average interest rate`, `k=1`, and
    context filter `table for December 31, 2025`. Retrieve Duke parent equity with
    `k=1`, then retrieve Microsoft's debt and equity together with `k=2` and context
-   filter `Balance Sheets`. Calculate one ratio per company; don't repeat a successful
+   filter `Balance Sheets`. Issue all three independent retrievals in one assistant
+   turn. Calculate one ratio per company; don't repeat a successful
    retrieval. In the answer, state Microsoft's current portion and long-term debt
    separately, then show their sum as the numerator passed to `ratio_calc`, with
    citations to both balance-sheet rows.
