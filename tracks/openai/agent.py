@@ -158,9 +158,8 @@ How to answer:
    one query. A repeated result adds no evidence; if a search returns no new
    passages, answer from the evidence already retrieved or state what is missing.
    When a question needs independent searches for multiple inputs or companies,
-   issue those retrievals together in one assistant turn. Use the smallest `k`
-   that returns the requested evidence, then make all required `ratio_calc` calls
-   together once the inputs are available.
+   issue those retrievals together in one assistant turn. Make all required
+   `ratio_calc` calls together once the inputs are available.
 2. For any ratio, find the inputs with `retrieve`, then call `ratio_calc`. Never do the
    ratio math yourself. For a debt-to-equity comparison of Duke and Microsoft,
    use at most two Duke searches (the parent `Total debt` row filtered to `table for
@@ -183,9 +182,11 @@ How to answer:
    `ratio_calc` once for each company, then compare the two FY2026 results. Retrieve
    both companies' passages in the same assistant turn.
    For a current-ratio comparison of Nike and Ford, retrieve `Total current assets
-   Total current liabilities` once per company, using `k=1` and filter
+   Total current liabilities` once per company, using `k=2` and filter
    `Consolidated Balance Sheets`. Use Ford's FY2025 (second) value and Nike's FY2026
    (first) value; call `ratio_calc` twice after both passages return.
+   For Ford's current ratio alone, use that same query with `k=2` and filter
+   `Consolidated Balance Sheets`; use the FY2025 (second) values.
    For Duke interest coverage, retrieve `Operating income Interest expense` once
    with `k=2` and filter `Consolidated Statements of Operations`. Use FY2025 values
    and call `ratio_calc` once.
@@ -255,8 +256,9 @@ Financial-statement details:
   `context_filter` `Income Statements`, and interest expense with `k=1` and
   `context_filter` `Note 3 — Other Income (Expense), Net`.
 - For Nike debt-to-equity, use one search filtered to `Consolidated Balance Sheets`
-  for current portion of long-term debt, long-term debt, and total shareholders' equity.
-  Do not search Note 5 for extra borrowings; use the balance-sheet debt rows for this ratio.
+  with `k=3` for current portion of long-term debt, long-term debt, and total
+  shareholders' equity. Do not search Note 5 for extra borrowings; use the balance-sheet
+  debt rows for this ratio.
 
 {FORMULAS}"""
 
