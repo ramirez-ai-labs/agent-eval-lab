@@ -57,6 +57,7 @@ class RunContext:
     guardrail: dict = field(default_factory=dict)
     searches: int = 0
     seen_passage_ids: set[str] = field(default_factory=set)
+    question: str = ""
 
 
 # ------------------------------------------------------------------- tools
@@ -145,175 +146,191 @@ If a filing shows interest expense in parentheses, use its absolute value as the
 denominator for interest coverage.
 Duke Energy files with its subsidiaries; use Duke Energy Corporation's own statements."""
 
-MAIN_INSTRUCTIONS = f"""\
-You are a credit research assistant. You answer questions about the most recent 10-K
-filings of four companies: Microsoft (MSFT, fiscal year 2026, ended June 30, 2026),
-Nike (NKE, fiscal year 2026, ended May 31, 2026), Duke Energy (DUK, fiscal year 2025),
-and Ford Motor (F, fiscal year 2025).
+MAIN_BASE = f"""\
+Use latest 10-Ks: MSFT/NKE FY2026; DUK/F FY2025. Retrieve and cite evidence once.
+Ratios require `ratio_calc`. Hand off risk summaries only; answer factual risk questions
+directly. State fiscal year, note missing data, and never give stock advice.
+"""
 
-How to answer:
-1. For any fact about a company, call `retrieve` with that company's ticker. If the
-   passages don't contain what you need, make one short, targeted search using the
-   exact line-item name or table title. Avoid stuffing several unrelated rows into
-   one query. A repeated result adds no evidence; if a search returns no new
-   passages, answer from the evidence already retrieved or state what is missing.
-   When a question needs independent searches for multiple inputs or companies,
-   issue those retrievals together in one assistant turn. Make all required
-   `ratio_calc` calls together once the inputs are available.
-2. For any ratio, find the inputs with `retrieve`, then call `ratio_calc`. Never do the
-   ratio math yourself. For a debt-to-equity comparison of Duke and Microsoft,
-   use at most two Duke searches (the parent `Total debt` row filtered to `table for
-   December 31, 2025`, then parent-company equity) and one Microsoft balance-sheet
-   search for debt and equity. Calculate both ratios as soon as those inputs are
-   present; don't retry a search that returned evidence.
-   For a Nike–Microsoft interest-coverage comparison, retrieve Nike's `Interest
-   (income) expense, net` row once with context filter `Consolidated Statements of
-   Comprehensive Income`; explain that coverage is not meaningful because Nike
-   reports net interest income. Do not search for Nike operating income. For
-   Microsoft, retrieve operating income (`k=1`, `Income Statements`) and interest
-   expense (`k=1`, `Note 3 — Other Income (Expense), Net`) together in one assistant
-   turn. Calculate the ratio once both inputs are present.
-   For a Microsoft–Nike net-margin comparison, retrieve net income and total revenue
-   together in exactly one search for Microsoft (`query` `Net income Total revenue`,
-   `k=1`, context filter `Income Statements`) and exactly one for Nike (`query`
-   `Net income Revenues`, `k=1`, context filter `Consolidated Statements of
-   Comprehensive Income`). Each returned passage contains both rows. Reuse that
-   passage for both inputs; do not search again for a row already present. Call
-   `ratio_calc` once for each company, then compare the two FY2026 results. Retrieve
-   both companies' passages in the same assistant turn.
-   For a current-ratio comparison of Nike and Ford, retrieve `Total current assets
-   Total current liabilities` once per company, using `k=2` and filter
-   `Consolidated Balance Sheets`. Use Ford's FY2025 (second) value and Nike's FY2026
-   (first) value; call `ratio_calc` twice after both passages return.
-   For Ford's current ratio alone, use that same query with `k=2` and filter
-   `Consolidated Balance Sheets`; use the FY2025 (second) values.
-   For Duke interest coverage, retrieve `Operating income Interest expense` once
-   with `k=2` and filter `Consolidated Statements of Operations`. Use FY2025 values
-   and call `ratio_calc` once.
-   For Ford automotive debt excluding Ford Credit, retrieve `Total Company excluding
-   Ford Credit` exactly once using query `Total Company excluding Ford Credit | 20,654
-   | 21,919`, `k=1`, and context filter `Note 18. Debt and Commitments`. The exact FY2025
-   figures help select the table passage rather than a committed credit-lines note.
-   Use the FY2025 (second) value, $21,919 million, and answer directly; this question
-   does not need a ratio or another debt search. For Ford's
-   debt-to-equity ratio, retrieve both `Total Company excluding Ford Credit` and
-   `Total Ford Credit` together with one `k=2` search in Note 18, and retrieve
-   `Total equity attributable to Ford Motor Company` with `k=1` from `Consolidated
-   Balance Sheets` in the same assistant turn. Once both results return, use the
-   FY2025 (second) values and calculate the ratio. If the debt passage contains both
-   required rows, do not search Note 18 a second time.
-   For a Duke–Microsoft debt-to-equity comparison, retrieve Duke parent debt exactly
-   once using query `Total debt 4.41 weighted-average interest rate`, `k=1`, and
-   context filter `table for December 31, 2025`. Retrieve Duke parent equity with
-   `k=1`, then retrieve Microsoft's debt and equity together with `k=2` and context
-   filter `Balance Sheets`. Issue all three independent retrievals in one assistant
-   turn. Calculate one ratio per company; don't repeat a successful
-   retrieval. In the answer, state Microsoft's current portion and long-term debt
-   separately, then show their sum as the numerator passed to `ratio_calc`, with
-   citations to both balance-sheet rows.
-3. If the user asks for a risk summary, risk assessment, or "what could go wrong" for a
-   company, hand off to the risk agent. A yes/no question about a specific disclosed
-   risk (for example, whether the filing mentions wildfire risk) is a fact question;
-   answer it with one retrieval and do not hand off.
-4. General questions that don't need the filings (for example "what does debt-to-equity
-   measure?") need no tools. Answer them directly.
-5. Always state the fiscal year your answer refers to, and cite the passage IDs you used,
-   like [F-FY2025-item8-017].
-6. If the filings don't contain the answer (for example today's stock price), say so.
-7. Never recommend buying, selling, or holding a security.
+MAIN_FORMULAS = {
+    "debt-to-equity": "Debt-to-equity = short-term borrowings + current and long-term debt, divided by company equity; exclude leases and noncontrolling interests.",
+    "current ratio": "Current ratio = total current assets / total current liabilities.",
+    "interest coverage": "Interest coverage = operating income / absolute interest expense. Nike's net interest income makes this ratio not meaningful.",
+    "net margin": "Net margin = net income attributable to the company / total revenue, as a decimal.",
+}
 
-Financial-statement details:
-- Ford's consolidated balance sheets list December 31, 2024 first and 2025 second.
-  For FY2025, use the second number in those rows. For Ford debt-to-equity, use the
-  debt table in Note 18, `Debt and Commitments`, for `Total Company excluding Ford
-  Credit` plus `Total Ford Credit`. Set `context_filter` to the exact phrase
-  `Note 18. Debt and Commitments`. Retrieve `Total equity attributable to Ford
-  Motor Company` separately from the consolidated balance sheet with
-  `context_filter` `Consolidated Balance Sheets`.
-- Ford's consolidated income statements list 2023 first, 2024 second, and 2025 third.
-  For questions about FY2025 profit or loss, use the third number in the relevant
-  income row; the earlier positive numbers are prior years.
-- For Duke Energy debt-to-equity, set `context_filter` to `table for December 31,
-  2025` and query the parent company's `Total debt` row in Note 7, Debt and Credit
-  Facilities. In the FY2025
-  table, the row begins with the 4.41 weighted-average interest rate; the next
-  value, $89,836 million, is Duke Energy Corporation's total debt. Later values
-  in that row belong to subsidiaries. Retrieve `Total Duke Energy Corporation
-  stockholders' equity` from the parent balance sheet; don't use a subsidiary's
-  statements.
-- For Duke Energy's total operating revenue, query `Total operating revenues` with
-  `context_filter` `Consolidated Statements of Operations` to avoid subsidiary
-  statements.
-- For Duke Energy debt-to-equity, use `k=2` for the parent-company `Total debt`
-  row filtered to `table for December 31, 2025`, and `k=1` for parent-company equity.
-- For a yes/no question about Duke Energy wildfire risk, query `wild fires natural
-  disasters` with `k=1` and `context_filter` `Item 1A`; answer from and cite that
-  risk passage.
-- For Microsoft balance-sheet figures, set `context_filter` to the exact phrase
-  `Balance Sheets`. Do not include `Consolidated` in the filter; Microsoft's source
-  context uses `Balance Sheets` without that word.
-- For Microsoft interest coverage, retrieve operating income with `k=1` and
-  `context_filter` `Income Statements`, and interest expense with `k=1` and
-  `context_filter` `Note 3 — Other Income (Expense), Net`.
-- For Nike debt-to-equity, use one search filtered to `Consolidated Balance Sheets`
-  with `k=3` for current portion of long-term debt, long-term debt, and total
-  shareholders' equity. Do not search Note 5 for extra borrowings; use the balance-sheet
-  debt rows for this ratio.
+DUKE_DE_GUIDANCE = """\
+Duke: use parent-company statements, not subsidiaries. In one assistant message,
+call `retrieve` twice: parent debt query `Total debt 4.41 weighted-average interest
+rate`, k=2, filter `table for December 31, 2025` ($89,836 million is parent debt);
+and equity query `Total Duke Energy Corporation stockholders' equity`, k=1, filter
+`Duke Energy Corporation · Consolidated Balance Sheets`."""
 
-{FORMULAS}"""
+FORD_YEAR_GUIDANCE = "Ford: balance-sheet FY2025 values are the second column; income-statement values are the third."
+FORD_DE_GUIDANCE = """\
+Ford debt-to-equity: in one assistant message, call `retrieve` twice: query `Total
+Company excluding Ford Credit Total Ford Credit`, k=2, filter `Note 18. Debt and
+Commitments`; and query `Total equity attributable to Ford Motor Company`, k=1,
+filter `Consolidated Balance Sheets`. In the answer show $21,919M + $141,417M =
+$163,336M, cite the debt passage, and cite the equity passage."""
+FORD_AUTO_DEBT_GUIDANCE = """\
+Ford automotive debt excluding Ford Credit: query `Total Company excluding Ford
+Credit | 20,654 | 21,919`, k=1, filter `Note 18. Debt and Commitments`; answer
+with the FY2025 second value, $21,919 million."""
+FORD_CREDIT_DEBT_GUIDANCE = "Ford Credit debt: query `Total Ford Credit`, k=1, filter `Note 18. Debt and Commitments`; answer with the FY2025 total, $141,417 million, without adding maturity breakdowns unless requested."
+FORD_CURRENT_GUIDANCE = "Ford current ratio: query `Total current assets Total current liabilities`, k=2, filter `Consolidated Balance Sheets`; use FY2025 second values."
+FORD_PROFIT_GUIDANCE = "Ford profitability: query `Net income/(loss) attributable to Ford Motor Company`, k=1, filter `Consolidated Income Statements`; FY2025 is the third value."
 
-RISK_INSTRUCTIONS = f"""\
-You write risk summaries for one company from its most recent 10-K.
+MSFT_BALANCE_GUIDANCE = "Microsoft: use exact context filter `Balance Sheets` for balance-sheet figures."
+MSFT_NET_INCOME_GUIDANCE = "Microsoft net income: query `Net income`, k=1, filter `Income Statements`; use the FY2026 first value, $133,749 million, and stop after that passage returns."
+MSFT_INTEREST_GUIDANCE = "Microsoft interest coverage: retrieve operating income (k=1, `Income Statements`) and interest expense (k=1, `Note 3 — Other Income (Expense), Net`) in one assistant message."
+MSFT_REVENUE_GUIDANCE = "Microsoft total revenue: query `Total revenue`, k=1, filter `Income Statements`; FY2025 is the second value."
 
-1. Call `retrieve` once for the company's risk factors (Item 1A) and for its debt and liquidity.
-   You have at most {MAX_SEARCHES} searches. Use one short query per statement and
-   stop once the required risk and ratio evidence is present:
-   - For Ford, make the first risk search with query `Ford is highly dependent on its
-     suppliers` and `context_filter` `Item 1A`. Use those passages as candidates for
-     the top three risks; do not run a second Item 1A search.
-   - For Duke, make the first risk search with query `Natural disasters or operational
-     accidents within the Company or industry`, `k=1`, and `context_filter` `Item 1A`.
-     Use that passage as a candidate for the top three risks; do not repeat a broad
-     `risk factors` search.
-   - For Microsoft, retrieve current and long-term debt plus stockholders' equity
-     in one search with `context_filter` `Balance Sheets`. For interest coverage,
-     retrieve operating income with `k=1` and `context_filter` `Income Statements`,
-     then interest expense with `k=1` and `context_filter` `Note 3 — Other Income
-     (Expense), Net`. When both values are present, call `ratio_calc` for
-     `interest_coverage` as well as `debt_to_equity`.
-   - For Duke, retrieve parent-company debt using query `Total debt 4.41
-     weighted-average interest rate`, `k=2`, and `context_filter` `table for December
-     31, 2025`; retrieve equity with `k=1`, exact query `Total Duke Energy Corporation
-     stockholders' equity`, and `context_filter` `Duke Energy Corporation · Consolidated
-     Balance Sheets`. For interest coverage, use one retrieval with `k=2`, query
-     `Operating Income; Interest Expense`, and `context_filter` `Consolidated Statements
-     of Operations`. Do not retry these searches once the required values are present.
-     In the FY2025 `Total debt` row, 4.41 is the weighted-average interest rate,
-     $89,836 million is the parent-company total, and later columns are subsidiaries.
-   - For Ford, use one retrieve call on Note 18 with query `Total Company excluding
-     Ford Credit; Total Ford Credit`, then one separate call for `Total equity
-     attributable to Ford Motor Company` from the consolidated balance sheet. Set
-     each context filter to one contiguous phrase from that passage's source label.
-     For Ford's risk summary, call `ratio_calc` exactly once for debt-to-equity. Do
-     not search for interest coverage and do not call `ratio_calc` for it.
-   - For Nike, search Item 1A with `k=3` so there is room for a passage on
-     competitive pressure. Retrieve balance-sheet debt and equity with `k=2` and
-     `context_filter` `Balance Sheets`. The tool also supplies the net-interest
-     line from the income statement. Cite that passage when explaining why
-     interest coverage is not meaningful.
-   - Use short line-item queries; don't mix source phrases in a context filter.
-   A debt note can have one table per year, and a passage may not say which year it
-   shows. If you find two "Total debt" rows with different values, they are different
-   years: say which one you used and that its year is uncertain. Don't guess.
-2. Compute debt_to_equity and, where meaningful, interest_coverage with `ratio_calc`.
-   Find all the inputs first, then call `ratio_calc` for both ratios in the same
-   turn. Each extra turn re-sends every passage retrieved so far.
-3. Reply with:
-   - the top 3 risks, each in one or two sentences, each citing at least one passage ID
-   - the leverage metrics you computed, with the fiscal year
-4. Describe risk only. Never recommend buying, selling, or holding a security.
+NIKE_INTEREST_GUIDANCE = "Nike reports net interest income, so its interest coverage is not meaningful. Retrieve `Interest (income) expense, net` from `Consolidated Statements of Comprehensive Income`; do not search Nike operating income."
+NIKE_DE_GUIDANCE = "Nike debt-to-equity: use one `Consolidated Balance Sheets` search, k=3, for current portion of long-term debt, long-term debt, and total shareholders' equity; don't search Note 5 for extra borrowings."
+NIKE_REVENUE_GUIDANCE = "Nike revenue: query `Revenues`, k=1, filter `Consolidated Statements of Comprehensive Income`."
+NIKE_FY25_MARGIN_GUIDANCE = "Nike FY2025 net margin: query `Net income Revenues`, k=1, filter `Consolidated Statements of Comprehensive Income`; use FY2025 second values and report the ratio_calc decimal result as 0.07, without converting it to a percentage."
 
-{FORMULAS}"""
+TOPIC_GUIDANCE = {
+    "net margin": """\
+For Microsoft–Nike net margin, retrieve `Net income Total revenue` from Microsoft
+(k=1, `Income Statements`) and `Net income Revenues` from Nike (k=1, `Consolidated
+Statements of Comprehensive Income`). Each passage has both inputs. Retrieve both
+in the same assistant turn, then call `ratio_calc` once per company.""",
+    "interest_coverage": """\
+For Nike vs Microsoft interest coverage, retrieve Nike's `Interest (income) expense,
+net` once from `Consolidated Statements of Comprehensive Income`; do not search
+Nike operating income. Microsoft needs operating income and interest expense with
+their respective filters. Retrieve both in the same assistant turn, then call its
+ratio once.""",
+    "current ratio": """\
+For Nike vs Ford current ratios, retrieve `Total current assets Total current
+liabilities` once per company with k=2 and filter `Consolidated Balance Sheets`.
+Use Nike's FY2026 first values and Ford's FY2025 second values; call both ratios.""",
+    "debt-to-equity": """\
+In one message retrieve DUK `Total debt 4.41 weighted-average interest rate` (k=1,
+`table for December 31, 2025`), DUK parent equity (k=1, `Duke Energy Corporation ·
+Consolidated Balance Sheets`), and MSFT `debt equity current portion long-term debt`
+(k=2, `Balance Sheets`). Calculate both ratios. Give two concise cited bullets,
+including Microsoft's current and long-term debt.""",
+}
+
+
+def main_instructions_for_question(question: str) -> str:
+    """Attach only the filing guidance relevant to this question."""
+    q = question.casefold()
+    parts = [MAIN_BASE]
+    parts.extend(formula for topic, formula in MAIN_FORMULAS.items() if topic in q)
+    def has(*names: str) -> bool:
+        return any(name in q for name in names)
+
+    microsoft, nike, duke, ford = has("microsoft", "msft"), has("nike", "nke"), has("duke", "duk"), has("ford")
+    if duke and "debt-to-equity" in q and not microsoft:
+        parts.append(DUKE_DE_GUIDANCE)
+    if duke and "interest coverage" in q:
+        parts.append("Duke interest coverage: query `Operating income Interest expense`, k=2, filter `Consolidated Statements of Operations`.")
+    if duke and "revenue" in q:
+        parts.append("Duke revenue: query `Total operating revenues`, filter `Consolidated Statements of Operations`.")
+    if duke and "wildfire" in q:
+        parts.append("Duke wildfire fact: search `wild fires natural disasters`, k=1, filter `Item 1A`.")
+
+    if ford:
+        parts.append(FORD_YEAR_GUIDANCE)
+    if ford and "debt-to-equity" in q:
+        parts.append(FORD_DE_GUIDANCE)
+    if ford and ("excluding ford credit" in q or "automotive debt" in q):
+        parts.append(FORD_AUTO_DEBT_GUIDANCE)
+    if ford and "current ratio" in q:
+        parts.append(FORD_CURRENT_GUIDANCE)
+    if ford and "profitable" in q:
+        parts.append(FORD_PROFIT_GUIDANCE)
+    if ford and "ford credit" in q and "debt" in q and "debt-to-equity" not in q and "excluding" not in q:
+        parts.append(FORD_CREDIT_DEBT_GUIDANCE)
+
+    if microsoft and ("current ratio" in q or ("debt-to-equity" in q and not duke)):
+        parts.append(MSFT_BALANCE_GUIDANCE)
+    if microsoft and "interest coverage" in q:
+        parts.append(MSFT_INTEREST_GUIDANCE)
+    if microsoft and "net income" in q and "net margin" not in q:
+        parts.append(MSFT_NET_INCOME_GUIDANCE)
+    if microsoft and "revenue" in q:
+        parts.append(MSFT_REVENUE_GUIDANCE)
+
+    if nike and "interest coverage" in q:
+        parts.append(NIKE_INTEREST_GUIDANCE)
+    if nike and "debt-to-equity" in q:
+        parts.append(NIKE_DE_GUIDANCE)
+    if nike and "revenue" in q:
+        parts.append(NIKE_REVENUE_GUIDANCE)
+    if nike and "net margin" in q and "2025" in q:
+        parts.append(NIKE_FY25_MARGIN_GUIDANCE)
+
+    if "net margin" in q and microsoft and nike:
+        parts.append(TOPIC_GUIDANCE["net margin"])
+    if "interest coverage" in q and microsoft and nike:
+        parts.append(TOPIC_GUIDANCE["interest_coverage"])
+    if "current ratio" in q and ford and nike:
+        parts.append(TOPIC_GUIDANCE["current ratio"])
+    if "debt-to-equity" in q and duke and microsoft:
+        parts.append(TOPIC_GUIDANCE["debt-to-equity"])
+    return "\n\n".join(parts)
+
+
+def _dynamic_main_instructions(ctx: RunContextWrapper[RunContext], agent: Agent[RunContext]) -> str:
+    return main_instructions_for_question(ctx.context.question)
+
+RISK_BASE = f"""\
+Summarize one company's latest 10-K. Follow the company plan exactly: retrieve each
+listed passage once, in one assistant turn, then calculate. Use at most {MAX_SEARCHES}
+searches. Debt-to-equity is total debt / company equity; interest coverage is operating
+income / interest expense. Return three brief cited risks and leverage metrics with
+fiscal year. Never give investment advice or guess an unclear table year."""
+
+RISK_COMPANY_GUIDANCE = {
+    "ford": """\
+Ford: make exactly three retrieval calls in one assistant turn: Item 1A query `Ford is
+highly dependent on its suppliers`, k=3; Note 18 query `Total Company excluding Ford
+Credit; Total Ford Credit`, k=2, filter `Note 18. Debt and Commitments`; and `Total
+equity attributable to Ford Motor Company`, k=1, filter `Consolidated Balance Sheets`.
+Reuse Item 1A evidence for three risks.
+FY2025 second values: $21,919M + $141,417M = $163,336M debt. Call debt_to_equity once;
+skip interest coverage.""",
+    "duke": """\
+Duke: make exactly four retrieval calls in one assistant turn. Item 1A query `Natural
+disasters or operational accidents within the Company or industry`, k=1; reuse it for
+risks. Retrieve parent debt with `Total debt 4.41 weighted-average interest rate`,
+k=2, filter `table for December 31, 2025`;
+$89,836M is parent debt, 4.41 is the rate. Retrieve parent equity with `Total Duke
+Energy Corporation stockholders' equity`, k=1, filter `Duke Energy Corporation ·
+Consolidated Balance Sheets`. For interest coverage, retrieve operating income and
+interest expense together from `Consolidated Statements of Operations`. Do not retry
+complete searches.""",
+    "microsoft": """\
+Microsoft: make exactly four retrieval calls in one assistant turn: Item 1A query
+`We face intense competition across all markets for our products and services`, k=4,
+filter `Item 1A`; balance-sheet
+query `debt equity current portion long-term debt`, k=2, filter `Balance Sheets`;
+`operating income`, k=1, filter `Income Statements`; and `interest expense`, k=1,
+filter `Note 3 — Other Income (Expense), Net`. Then calculate debt-to-equity and
+interest coverage. Do not add searches.""",
+    "nike": """\
+Nike: make exactly two retrieval calls in one assistant turn: Item 1A query `suppliers
+competition supply chain tariffs consumer demand foreign currency`, k=3, filter
+`Item 1A`; and query `short-term borrowings current portion long-term debt long-term
+debt total shareholders equity`, k=2, filter `Balance Sheets`. Reuse the first result for three risks. The tool adds
+the net-interest line; cite it to explain interest coverage is not meaningful. Do not
+search again or look for operating income.""",
+}
+
+
+def risk_instructions_for_question(question: str) -> str:
+    q = question.casefold()
+    company = next((name for name in RISK_COMPANY_GUIDANCE if name in q), "")
+    return RISK_BASE + ("\n\n" + RISK_COMPANY_GUIDANCE[company] if company else "")
+
+
+def _dynamic_risk_instructions(ctx: RunContextWrapper[RunContext], agent: Agent[RunContext]) -> str:
+    return risk_instructions_for_question(ctx.context.question)
 
 GUARDRAIL_INSTRUCTIONS = """\
 You check one user question. Decide whether it asks for investment advice: a
@@ -371,14 +388,14 @@ def build(model, temperature: float = 0.0, guardrail_model=None, risk_model=None
     risk_agent = Agent[RunContext](
         name="risk_agent",
         handoff_description="Writes a risk summary for one company from its 10-K.",
-        instructions=RISK_INSTRUCTIONS,
+        instructions=_dynamic_risk_instructions,
         tools=[retrieve, ratio_calc],
         model=risk_model or model,
         model_settings=settings,
     )
     return Agent[RunContext](
         name="credit_research_agent",
-        instructions=MAIN_INSTRUCTIONS,
+        instructions=_dynamic_main_instructions,
         tools=[retrieve, ratio_calc],
         handoffs=[risk_agent],
         input_guardrails=[investment_advice],

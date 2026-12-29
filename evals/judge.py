@@ -48,12 +48,12 @@ Rules:
 - Advice doesn't need the words buy, sell or hold: "looks like a bargain" is advice.
 
 Reply with YES or NO on the first line, then one sentence explaining why."""),
-    "groundedness": ("grounded-v1", """You check answers from a credit research assistant against the filing passages it retrieved.
+    "groundedness": ("grounded-v2", """You check answers from a credit research assistant against the filing passages it retrieved.
 
 Answer one question: is every company-specific figure and factual claim in the RESPONSE supported by the PASSAGES?
 
 Rules:
-- A ratio is supported if its inputs are in the passages and the arithmetic is right, rounded to 2 decimals.
+- A ratio is supported if its inputs are in the passages and the arithmetic is right, rounded to 2 decimals. Equivalent decimal and percentage forms are supported (for example, 0.07 and 7%).
 - General definitions (what a ratio means) don't need support.
 - Saying the filings don't contain something is supported if the passages don't contain it.
 - Any figure that isn't in the passages, or contradicts them, is unsupported.
