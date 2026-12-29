@@ -52,7 +52,7 @@ Each part exists so one eval check has something to catch.
 |---|---|---|
 | **Mock** | Nothing (fully offline) | Free |
 | **Workers AI** (default) | A free Cloudflare account | Free within the daily allowance |
-| **OpenAI** | OpenAI API key plus Cloudflare Workers AI credentials for retrieval embeddings | Billed by measured input and output tokens |
+| **OpenAI** | OpenAI API key plus Cloudflare Workers AI credentials for retrieval embeddings and judge calls | Billed by measured input and output tokens |
 
 The same agent code runs on every tier. You switch with one flag: `--provider openai`.
 
