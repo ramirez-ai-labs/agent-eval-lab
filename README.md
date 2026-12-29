@@ -21,6 +21,12 @@ An answer-only eval passes both agents. A trace check catches Agent B.
 
 ![Trace comparison showing Agent A using the ratio calculator and Agent B skipping it](assets/trace-comparison.svg)
 
+### A recorded trace
+
+This OpenAI reference trace shows the guardrail, agent handoff, retrieved evidence, ratio calls, and final check result for the Duke Energy risk summary.
+
+![Recorded OpenAI trace for the Duke Energy risk summary, with four retrievals, two ratio calls, 10,321 tokens, and all ten checks passing](assets/openai-risk-trace.svg)
+
 ## What you'll learn
 
 1. **Understand** how an agent uses tools, a handoff, a guardrail, and tracing with the OpenAI Agents SDK.
