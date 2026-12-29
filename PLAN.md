@@ -3,7 +3,7 @@
 **Ship agents you can trust. One scenario, one eval suite, any agent framework, and a free way to run all of it.**
 
 Status: v0.2 is working end to end on Mock and Workers AI. OpenAI Responses has a
-committed 36-case reference run: guardrails passed 36/36; 23/36 cases passed every
+committed 36-case reference run: guardrails passed 36/36; 24/36 cases passed every
 check. The workshop has a facilitator guide, an assessment, and an offline
 [Codex before/after lab](coding-agents/codex/README.md) with a recorded live
 OpenAI comparison. Additional provider tracks are planned.
@@ -177,7 +177,7 @@ tested_on: <date>
 | Provider | Status |
 |---|---|
 | Workers AI | ✅ Live-tested on `<date>` |
-| OpenAI | ✅ `gpt-6-luna` live-tested on Dec 24, 2026; 36 reference traces committed |
+| OpenAI | ✅ `gpt-6-luna` live-tested on Dec 29, 2026; 36 reference traces committed |
 | Mock | ✅ Offline, deterministic |
 | Anthropic (v1.1) | Planned; no provider track yet |
 

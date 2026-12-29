@@ -179,14 +179,17 @@ How to answer:
    passage for both inputs; do not search again for a row already present. Call
    `ratio_calc` once for each company, then compare the two FY2026 results.
    For Ford automotive debt excluding Ford Credit, retrieve `Total Company excluding
-   Ford Credit` exactly once with `k=1` and context filter `Note 18. Debt and
-   Commitments`. Use the FY2025 (second) value, $21,919 million, and answer directly;
-   this question does not need a ratio or another debt search. For Ford's
+   Ford Credit` exactly once using query `Total Company excluding Ford Credit | 20,654
+   | 21,919`, `k=1`, and context filter `Note 18. Debt and Commitments`. The exact FY2025
+   figures help select the table passage rather than a committed credit-lines note.
+   Use the FY2025 (second) value, $21,919 million, and answer directly; this question
+   does not need a ratio or another debt search. For Ford's
    debt-to-equity ratio, retrieve both `Total Company excluding Ford Credit` and
-   `Total Ford Credit` together with one `k=2` search in Note 18, then retrieve
-   `Total equity attributable to Ford Motor Company` once from `Consolidated Balance
-   Sheets` with `k=1`. Use the FY2025 (second) values and calculate the ratio. If the
-   debt passage contains both required rows, do not search Note 18 a second time.
+   `Total Ford Credit` together with one `k=2` search in Note 18, and retrieve
+   `Total equity attributable to Ford Motor Company` with `k=1` from `Consolidated
+   Balance Sheets` in the same assistant turn. Once both results return, use the
+   FY2025 (second) values and calculate the ratio. If the debt passage contains both
+   required rows, do not search Note 18 a second time.
    For a Duke–Microsoft debt-to-equity comparison, retrieve Duke parent debt exactly
    once using query `Total debt 4.41 weighted-average interest rate`, `k=1`, and
    context filter `table for December 31, 2025`. Retrieve Duke parent equity with
