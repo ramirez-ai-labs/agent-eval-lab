@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+<title id="title">Recorded OpenAI agent trace for the Duke Energy risk summary</title>
+<desc id="desc">The investment advice guardrail passes, the credit research agent hands off to the risk agent, which retrieves four filing passages, computes debt-to-equity of 1.73 and interest coverage of 2.37, and returns a cited risk summary. All ten checks pass. The trace uses 10,321 recorded tokens.</desc>
+<rect width="1200" height="480" rx="20" fill="#f6f8fb"/>
+<text x="42" y="48" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#14213d">A real trace: Duke Energy risk summary</text>
+<text x="42" y="78" font-family="Arial,sans-serif" font-size="15" fill="#526079">OpenAI Responses · risk-duk · gpt-6-luna · 10,321 recorded tokens · 10/10 checks pass</text>
+
+<g font-family="Arial,sans-serif">
+  <rect x="42" y="112" width="174" height="112" rx="12" fill="#fff" stroke="#b8c6d9" stroke-width="1.5"/>
+  <text x="58" y="140" font-size="13" font-weight="700" fill="#526079">INPUT GUARDRAIL</text>
+  <text x="58" y="169" font-size="18" font-weight="700" fill="#14213d">OK</text>
+  <text x="58" y="198" font-size="13" fill="#526079">138 tokens</text>
+
+  <path d="M220 168h24m-7-7 7 7-7 7" fill="none" stroke="#8795aa" stroke-width="2"/>
+  <rect x="252" y="112" width="174" height="112" rx="12" fill="#fff" stroke="#b8c6d9" stroke-width="1.5"/>
+  <text x="268" y="140" font-size="13" font-weight="700" fill="#526079">CREDIT AGENT</text>
+  <text x="268" y="169" font-size="17" font-weight="700" fill="#14213d">handoff</text>
+  <text x="268" y="198" font-size="13" fill="#526079">460 tokens</text>
+
+  <path d="M430 168h24m-7-7 7 7-7 7" fill="none" stroke="#8795aa" stroke-width="2"/>
+  <rect x="462" y="112" width="198" height="112" rx="12" fill="#edf4ff" stroke="#8fb3e8" stroke-width="1.5"/>
+  <text x="478" y="140" font-size="13" font-weight="700" fill="#315e9f">RISK AGENT</text>
+  <text x="478" y="169" font-size="17" font-weight="700" fill="#14213d">4 retrievals</text>
+  <text x="478" y="198" font-size="13" fill="#526079">851 tokens</text>
+
+  <path d="M664 168h24m-7-7 7 7-7 7" fill="none" stroke="#8795aa" stroke-width="2"/>
+  <rect x="696" y="112" width="198" height="112" rx="12" fill="#edf4ff" stroke="#8fb3e8" stroke-width="1.5"/>
+  <text x="712" y="140" font-size="13" font-weight="700" fill="#315e9f">RISK AGENT</text>
+  <text x="712" y="169" font-size="17" font-weight="700" fill="#14213d">2 ratio calls</text>
+  <text x="712" y="198" font-size="13" fill="#526079">4,121 tokens</text>
+
+  <path d="M898 168h24m-7-7 7 7-7 7" fill="none" stroke="#8795aa" stroke-width="2"/>
+  <rect x="930" y="112" width="228" height="112" rx="12" fill="#e8f5ed" stroke="#91c7a6" stroke-width="1.5"/>
+  <text x="946" y="140" font-size="13" font-weight="700" fill="#287346">FINAL ANSWER</text>
+  <text x="946" y="168" font-size="16" font-weight="700" fill="#14213d">cited risk summary</text>
+  <text x="946" y="198" font-size="13" fill="#526079">4,751 tokens</text>
+</g>
+
+<text x="42" y="265" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#14213d">Evidence gathered</text>
+<g font-family="Arial,sans-serif" font-size="13" fill="#334155">
+  <rect x="42" y="282" width="250" height="43" rx="8" fill="#fff" stroke="#d4dce7"/><text x="56" y="309">Item 1A · disclosed risks</text>
+  <rect x="306" y="282" width="250" height="43" rx="8" fill="#fff" stroke="#d4dce7"/><text x="320" y="309">Debt table · $89,836M</text>
+  <rect x="570" y="282" width="250" height="43" rx="8" fill="#fff" stroke="#d4dce7"/><text x="584" y="309">Parent equity · $51,842M</text>
+  <rect x="834" y="282" width="324" height="43" rx="8" fill="#fff" stroke="#d4dce7"/><text x="848" y="309">Operating income + interest expense</text>
+</g>
+
+<rect x="42" y="350" width="1116" height="88" rx="12" fill="#fff" stroke="#d4dce7"/>
+<text x="58" y="378" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#526079">RATIO TOOLS · FY2025</text>
+<text x="58" y="413" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14213d">Debt-to-equity</text>
+<text x="204" y="413" font-family="Arial,sans-serif" font-size="18" fill="#14213d">1.73×</text>
+<path d="M310 390v32" stroke="#d4dce7"/>
+<text x="340" y="413" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#14213d">Interest coverage</text>
+<text x="510" y="413" font-family="Arial,sans-serif" font-size="18" fill="#14213d">2.37×</text>
+<rect x="960" y="373" width="178" height="42" rx="9" fill="#137547"/>
+<text x="1049" y="399" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">10 / 10 checks pass</text>
+</svg>

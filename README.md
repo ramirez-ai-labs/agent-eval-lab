@@ -21,6 +21,12 @@ An answer-only eval passes both agents. A trace check catches Agent B.
 
 ![Trace comparison showing Agent A using the ratio calculator and Agent B skipping it](assets/trace-comparison.svg)
 
+### A recorded trace
+
+This OpenAI reference trace shows the guardrail, agent handoff, retrieved evidence, ratio calls, and final check result for the Duke Energy risk summary.
+
+![Recorded OpenAI trace for the Duke Energy risk summary, with four retrievals, two ratio calls, 10,321 tokens, and all ten checks passing](assets/openai-risk-trace.svg)
+
 ## What you'll learn
 
 1. **Understand** how an agent uses tools, a handoff, a guardrail, and tracing with the OpenAI Agents SDK.
@@ -46,7 +52,7 @@ Each part exists so one eval check has something to catch.
 |---|---|---|
 | **Mock** | Nothing (fully offline) | Free |
 | **Workers AI** (default) | A free Cloudflare account | Free within the daily allowance |
-| **OpenAI** | OpenAI API key plus Cloudflare Workers AI credentials for retrieval embeddings | Billed by measured input and output tokens |
+| **OpenAI** | OpenAI API key plus Cloudflare Workers AI credentials for retrieval embeddings and judge calls | Billed by measured input and output tokens |
 
 The same agent code runs on every tier. You switch with one flag: `--provider openai`.
 
