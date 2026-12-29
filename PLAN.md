@@ -3,11 +3,12 @@
 **Ship agents you can trust. One scenario, one eval suite, any agent framework, and a free way to run all of it.**
 
 Status: v0.2 is working end to end on Mock and Workers AI. OpenAI Responses has a
-committed 36-case reference run: guardrails passed 36/36; 24/36 cases passed every
-check. The workshop has a facilitator guide, an assessment, and an offline
+committed 36-case reference run: all evidence, tool, ratio, guardrail, fiscal-year,
+and groundedness checks passed; 23/36 cases passed every check including the
+provisional token budget. The workshop has a facilitator guide, an assessment, and an offline
 [Codex before/after lab](coding-agents/codex/README.md) with a recorded live
 OpenAI comparison. Additional provider tracks are planned.
-Last updated: Dec 28, 2026
+Last updated: Dec 29, 2026
 
 ---
 
@@ -149,7 +150,7 @@ The same agent code runs three ways.
 | Provider | How | Cost | Used for |
 |---|---|---|---|
 | **Workers AI** (default) | OpenAI's open-weight `gpt-oss-120b` on Cloudflare's OpenAI-compatible Chat Completions endpoint, through a small compatibility client (`tracks/openai/workers_ai.py`). Agent code is identical to the OpenAI provider; only the model class differs. | Free within 10,000 Neurons per day | Manual live runs and the live workshop tier |
-| **OpenAI** | `api.openai.com` with the Responses API (`gpt-6-luna`) | The recorded 36-case run used 272,519 OpenAI tokens; check current model pricing before running | Reference results; learners with their own key |
+| **OpenAI** | `api.openai.com` with the Responses API (`gpt-6-luna`) | The recorded 36-case run used 293,520 OpenAI tokens; check current model pricing before running | Reference results; learners with their own key |
 | **Mock** | Replays committed traces | Free, offline | PR checks in CI, offline workshop tier, Lab 2's planted failures |
 
 Every model is pinned in `config/models.yaml`:
