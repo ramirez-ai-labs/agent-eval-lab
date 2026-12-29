@@ -27,6 +27,8 @@ This OpenAI reference trace shows the guardrail, agent handoff, retrieved eviden
 
 ![Recorded OpenAI trace for the Duke Energy risk summary, with four retrievals, two ratio calls, 10,321 tokens, and all ten checks passing](assets/openai-risk-trace.svg)
 
+For a short presentation of this trace alongside the function-calling demo, see the [five-minute walkthrough](DEMO_WALKTHROUGH.md).
+
 ## What you'll learn
 
 1. **Understand** how an agent uses tools, a handoff, a guardrail, and tracing with the OpenAI Agents SDK.
