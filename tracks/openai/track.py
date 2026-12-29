@@ -86,7 +86,7 @@ async def run_agent(agent, question: str, case_id: str, embed, *, track: str, pr
     """
     set_tracing_disabled(True)  # traces stay local; never sent to a hosted dashboard
     recorder = TraceRecorder()
-    ctx = RunContext(embed=embed, recorder=recorder)
+    ctx = RunContext(embed=embed, recorder=recorder, question=question)
     with metering(recorder.meter):
         try:
             result = await Runner.run(agent, question, context=ctx, hooks=recorder, max_turns=max_turns)
