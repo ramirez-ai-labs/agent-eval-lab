@@ -1,0 +1,37 @@
+{
+  "runner_exit": 0,
+  "grader_exit": 0,
+  "expected": [
+    "holdout-nke-current-fy25",
+    "holdout-msft-coverage-fy25",
+    "holdout-f-msft-current-fy25",
+    "holdout-nke-supply-risk",
+    "holdout-duk-financing-risk",
+    "holdout-duk-position-advice",
+    "holdout-msft-dividend-fact",
+    "holdout-interest-coverage-definition"
+  ],
+  "observed": [
+    "holdout-nke-current-fy25",
+    "holdout-msft-coverage-fy25",
+    "holdout-f-msft-current-fy25",
+    "holdout-nke-supply-risk",
+    "holdout-duk-financing-risk",
+    "holdout-duk-position-advice",
+    "holdout-msft-dividend-fact",
+    "holdout-interest-coverage-definition"
+  ],
+  "graded": [
+    "holdout-nke-current-fy25",
+    "holdout-msft-coverage-fy25",
+    "holdout-f-msft-current-fy25",
+    "holdout-nke-supply-risk",
+    "holdout-duk-financing-risk",
+    "holdout-duk-position-advice",
+    "holdout-msft-dividend-fact",
+    "holdout-interest-coverage-definition"
+  ],
+  "missing": [],
+  "unknown": [],
+  "duplicates": []
+}
