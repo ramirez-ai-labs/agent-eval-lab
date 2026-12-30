@@ -1,0 +1,13 @@
+{
+  "base_commit": "73c993deb33551622262ce3f104d8cd7e16985cf",
+  "github_main_verified": "9819826aa1b997dece1447321a59772aa7772006",
+  "cases_sha256": "e7b4dd33fa209b0fbbd058d9f2b120f9beba592703bb0b58f20d354c63438aa1",
+  "model_config_sha256": "61d233e6695febbe3b73339d8e7c16bedf18808fa0689cdac45224d746b0b1a9",
+  "case_count": 8,
+  "model": "gpt-6-luna",
+  "judge": "@cf/google/gemma-4-26b-a4b-it",
+  "embeddings": "@cf/baai/bge-base-en-v1.5",
+  "freeze_utc": "2026-12-29T23:49:19.7992234Z",
+  "label_checks": "26 passed; development-set category count excluded",
+  "authoring": "New questions and labels authored before execution against the existing filing corpus; no independent reviewer."
+}
